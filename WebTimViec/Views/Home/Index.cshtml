@@ -1,38 +1,122 @@
 @model WebTimViec.Models.ViewModels.HomeIndexViewModel
 @{ ViewData["Title"] = "Trang chủ"; }
+@section Scripts
+{
+    <script src="~/js/home-carousel.js" asp-append-version="true"></script>
+}
 <link rel="stylesheet" href="~/css/public-resumes.css" asp-append-version="true" />
-<section class="hero hero--full-photo">
-    <div class="container hero-grid">
-        <div class="hero-copy">
-            <span class="eyebrow">CƠ HỘI BẮT ĐẦU TỪ MỘT HỒ SƠ TỐT</span>
-
-            <h1>Tự tin giới thiệu <em>năng lực</em> của bạn.</h1>
-
-            <p>ProfileViet giúp bạn tạo và hoàn thiện hồ sơ tìm việc với kinh nghiệm, kỹ năng và bằng cấp được trình bày rõ ràng.</p>
-
-            <div class="hero-actions">
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    <a class="button" asp-controller="HoSo" asp-action="Index">Hồ sơ của tôi <span aria-hidden="true">→</span></a>
-                }
-                else
-                {
-                    <a class="button" asp-controller="Account" asp-action="Register">Tạo hồ sơ tìm việc <span aria-hidden="true">→</span></a>
-                }
-                <a class="text-link" href="#categories">Khám phá ngành nghề <span aria-hidden="true">↗</span></a>
+<section class="hero hero--full-photo hero-carousel" aria-label="Giới thiệu ProfileViet"
+         aria-roledescription="trình chiếu" data-hero-carousel>
+    <article class="hero-slide is-active" id="hero-slide-1"
+             role="group" aria-roledescription="trang chiếu" aria-label="1 / 3"
+             data-hero-slide>
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <span class="eyebrow">CƠ HỘI BẮT ĐẦU TỪ MỘT HỒ SƠ TỐT</span>
+                <h1 class="hero-slide-title">Tự tin giới thiệu <em>năng lực</em> của bạn.</h1>
+                <p>ProfileViet giúp bạn tạo và hoàn thiện hồ sơ tìm việc với kinh nghiệm, kỹ năng và bằng cấp được trình bày rõ ràng.</p>
+                <div class="hero-actions">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="button" asp-controller="HoSo" asp-action="Index">
+                            Hồ sơ của tôi <span aria-hidden="true">→</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="button" asp-controller="Account" asp-action="Register">
+                            Tạo hồ sơ tìm việc <span aria-hidden="true">→</span>
+                        </a>
+                    }
+                    <a class="text-link" href="#categories">Khám phá ngành nghề <span aria-hidden="true">↗</span></a>
+                </div>
             </div>
-
+            <div class="hero-art">
+                <img src="~/images/home/vanphong.jpg" asp-append-version="true"
+                     width="6000" height="4000" fetchpriority="high"
+                     alt="" />
+            </div>
         </div>
-
-        <div class="hero-art">
-            <img src="~/images/home/vanphong.jpg"
-                 asp-append-version="true"
-                 width="6000"
-                 height="4000"
-                 fetchpriority="high"
-                 alt="Các đồng nghiệp trao đổi tại văn phòng." />
+    </article>
+    <article class="hero-slide" id="hero-slide-2"
+             role="group" aria-roledescription="trang chiếu" aria-label="2 / 3"
+             aria-hidden="true" inert data-hero-slide>
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <span class="eyebrow">TỪNG TRẢI NGHIỆM ĐỀU CÓ GIÁ TRỊ</span>
+                <h2 class="hero-slide-title">Kể về câu chuyện <em>nghề nghiệp</em> của bạn.</h2>
+                <p>Ghi lại kinh nghiệm, kỹ năng và thành tựu để người xem hiểu rõ những gì bạn có thể đóng góp.</p>
+                <div class="hero-actions">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="button" asp-controller="HoSo" asp-action="Index">
+                            Hoàn thiện hồ sơ <span aria-hidden="true">→</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="button" asp-controller="Account" asp-action="Register">
+                            Bắt đầu tạo hồ sơ <span aria-hidden="true">→</span>
+                        </a>
+                    }
+                    <a class="text-link" href="#how-it-works">Hướng dẫn tạo hồ sơ <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <div class="hero-art">
+                <img src="~/images/home/vanphong.jpg" asp-append-version="true"
+                     width="6000" height="4000" loading="lazy"
+                     alt="" />
+            </div>
         </div>
+    </article>
+    <article class="hero-slide" id="hero-slide-3"
+             role="group" aria-roledescription="trang chiếu" aria-label="3 / 3"
+             aria-hidden="true" inert data-hero-slide>
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <span class="eyebrow">CHỦ ĐỘNG CHIA SẺ CƠ HỘI</span>
+                <h2 class="hero-slide-title">Và đưa hồ sơ đến <em>người cần bạn nhất.</em></h2>
+                <p>Chọn thông tin muốn công khai và chia sẻ hồ sơ của bạn. Khám phá những hồ sơ theo từng nhóm ngành ngay trên ProfileViet.</p>
+                <div class="hero-actions">
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a class="button" asp-controller="HoSo" asp-action="Index">
+                            Quản lý hồ sơ <span aria-hidden="true">→</span>
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="button" asp-controller="Account" asp-action="Register">
+                            Tạo tài khoản <span aria-hidden="true">→</span>
+                        </a>
+                    }
+                    <a class="text-link" href="#public-resumes">Khám phá hồ sơ <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <div class="hero-art">
+                <img src="~/images/home/vanphong.jpg" asp-append-version="true"
+                     width="6000" height="4000" loading="lazy"
+                     alt="" />
+            </div>
+        </div>
+    </article>
+    <div class="hero-controls" role="group" aria-label="Điều khiển banner" hidden>
+        <button class="hero-arrow" type="button" aria-label="Banner trước" data-hero-previous>
+            <span aria-hidden="true">‹</span>
+        </button>
+        <div class="hero-dots" role="group" aria-label="Chọn banner">
+            <button class="hero-dot" type="button" aria-label="Banner 1: cơ hội bắt đầu từ một hồ sơ tốt"
+                    aria-controls="hero-slide-1" aria-current="true" data-hero-dot></button>
+            <button class="hero-dot" type="button" aria-label="Banner 2: từng trải nghiệm đều có giá trị"
+                    aria-controls="hero-slide-2" aria-current="false" data-hero-dot></button>
+            <button class="hero-dot" type="button" aria-label="Banner 3: chủ động chia sẻ cơ hội"
+                    aria-controls="hero-slide-3" aria-current="false" data-hero-dot></button>
+        </div>
+        <button class="hero-arrow" type="button" aria-label="Banner tiếp theo" data-hero-next>
+            <span aria-hidden="true">›</span>
+        </button>
     </div>
+    <span class="hero-announcement" role="status" aria-live="polite" data-hero-announcement></span>
 </section>
 
 <section class="section" id="categories">
