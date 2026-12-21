@@ -139,3 +139,250 @@
     padding:35px
   }
 }
+:is(.login-page, .register-page) {
+    padding-block: clamp(28px, 5vw, 56px);
+}
+
+:is(.login-page, .register-page) .auth-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+:is(.login-page, .register-page) .auth-intro {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    padding: clamp(28px, 4vw, 48px);
+}
+
+.login-intro-image {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 76% center;
+}
+
+.register-page .auth-panel {
+    max-width: 1080px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.register-page .login-intro-image {
+    object-position: center;
+}
+
+.register-page .auth-intro .benefit-list {
+    margin: 0;
+    gap: 16px;
+}
+
+.register-page .auth-form-wrap form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+}
+
+.register-page .login-field {
+    min-width: 0;
+    align-content: start;
+}
+
+.register-wide {
+    grid-column: 1 / -1;
+}
+
+.register-page .terms {
+    margin: 0;
+    align-items: flex-start;
+    line-height: 1.6;
+}
+
+.register-page .terms input {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+    .register-page .auth-form-wrap form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .register-page .auth-intro .benefit-list {
+        display: none;
+    }
+
+    .register-page .auth-intro {
+        min-height: 260px;
+    }
+
+    .register-page .login-intro-image {
+        object-position: center 35%;
+    }
+}
+
+:is(.login-page, .register-page) .auth-intro::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(155deg, rgb(12 26 48 / 86%), rgb(12 26 48 / 38%) 65%, rgb(12 26 48 / 90%));
+    content: "";
+}
+
+:is(.login-page, .register-page) .auth-intro h1 {
+    font-size: clamp(28px, 3vw, 36px);
+    line-height: 1.35;
+    margin-block: 18px;
+}
+
+:is(.login-page, .register-page) .auth-intro p {
+    color: #e2e8f0;
+    margin: 0;
+}
+
+:is(.login-page, .register-page) .auth-quote {
+    margin: 0;
+}
+
+:is(.login-page, .register-page) .auth-form-wrap {
+    min-width: 0;
+    padding: clamp(24px, 4vw, 48px);
+}
+
+:is(.login-page, .register-page) .form-heading p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+:is(.login-page, .register-page) .auth-form-wrap form {
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.login-field {
+    display: grid;
+    gap: 8px;
+}
+
+:is(.login-page, .register-page) .login-field input {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.login-password {
+    position: relative;
+}
+
+:is(.login-page, .register-page) .login-password input {
+    padding-right: 48px;
+}
+
+:is(.login-page, .register-page) .login-password input::-ms-reveal {
+    display: none;
+}
+
+.login-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.login-password-toggle:hover {
+    background: var(--light);
+    color: var(--primary);
+}
+
+.login-password-toggle:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+:is(.login-page, .register-page) [hidden],
+:is(.login-page, .register-page) .field-error:empty,
+:is(.login-page, .register-page) .validation-summary-valid {
+    display: none;
+}
+
+:is(.login-page, .register-page) .field-error:not(:empty),
+:is(.login-page, .register-page) .validation-summary-errors {
+    padding: 10px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fff1f2;
+    color: #9f1239;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+:is(.login-page, .register-page) .validation-summary ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+:is(.login-page, .register-page) .login-field .input-validation-error {
+    border-color: #e11d48;
+}
+
+:is(.login-page, .register-page) .success-message {
+    margin-top: 18px;
+    padding: 10px 12px;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    background: #f0fdf4;
+    color: #166534;
+    font-size: 13px;
+}
+
+:is(.login-page, .register-page) .form-options {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+}
+
+:is(.login-page, .register-page) .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+:is(.login-page, .register-page) .check input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+}
+
+:is(.login-page, .register-page) .form-switch {
+    margin-top: 0;
+}
+
+@media (max-width: 700px) {
+    :is(.login-page, .register-page) .auth-panel {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    :is(.login-page, .register-page) .auth-intro {
+        padding: 24px;
+    }
+
+    :is(.login-page, .register-page) .auth-quote {
+        display: none;
+    }
+}

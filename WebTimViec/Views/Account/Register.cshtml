@@ -5,12 +5,16 @@
 
 <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
 
-<section class="auth-page">
+<section class="auth-page register-page">
     <div class="auth-panel">
         <div class="auth-intro">
-            <span class="eyebrow">BẮT ĐẦU HÀNH TRÌNH MỚI</span>
-            <h1>Tạo hồ sơ, mở rộng cơ hội.</h1>
-            <p>Tham gia ProfileViet để lưu trữ và giới thiệu năng lực của bạn một cách chuyên nghiệp.</p>
+            <img class="login-intro-image" src="~/images/home/dang-ky.jpg" asp-append-version="true"
+                 width="2000" height="3000" alt="" />
+            <div>
+                <span class="eyebrow">BẮT ĐẦU MỘT HÀNH TRÌNH MỚI</span>
+                <h1>Tạo hồ sơ và mở rộng thật nhiều cơ hội.</h1>
+                <p>Tham gia ProfileViet để lưu trữ và giới thiệu năng lực của bạn một cách bài bản và chuyên nghiệp.</p>
+            </div>
             <div class="benefit-list">
                 <span>✓ Quản lý hồ sơ tập trung</span>
                 <span>✓ Sắp xếp kỹ năng, bằng cấp rõ ràng</span>
@@ -20,42 +24,84 @@
 
         <div class="auth-form-wrap">
             <div class="form-heading">
-                <img class="brand-logo auth-logo" src="~/images/branding/logo-full.svg" alt="WebTimViec" />
+                <img class="brand-logo auth-logo" src="~/images/branding/logo-full.svg" alt="ProfileViet" />
                 <h2>Tạo tài khoản</h2>
-                <p>Điền thông tin để bắt đầu</p>
             </div>
 
-            <form asp-action="Register" method="post">
-                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <form asp-action="Register" method="post" novalidate data-register-form>
+                <div asp-validation-summary="ModelOnly" class="validation-summary register-wide" role="alert"></div>
 
-                <label asp-for="HoTen"></label>
-                <input asp-for="HoTen" placeholder="Nhập họ và tên" />
-                <span asp-validation-for="HoTen" class="field-error"></span>
+                <div class="login-field">
+                    <label asp-for="HoTen"></label>
+                    <input asp-for="HoTen" placeholder="Nhập họ và tên" autocomplete="name"
+                           aria-describedby="HoTen-error" required />
+                    <span asp-validation-for="HoTen" class="field-error" id="HoTen-error" aria-live="polite"></span>
+                </div>
 
-                <label asp-for="TenDangNhap"></label>
-                <input asp-for="TenDangNhap" placeholder="Nhập tên đăng nhập" />
-                <span asp-validation-for="TenDangNhap" class="field-error"></span>
+                <div class="login-field">
+                    <label asp-for="TenDangNhap"></label>
+                    <input asp-for="TenDangNhap" placeholder="Nhập tên đăng nhập" autocomplete="username" minlength="3" maxlength="50" autocapitalize="none" spellcheck="false"
+                           aria-describedby="TenDangNhap-error" required />
+                    <span asp-validation-for="TenDangNhap" class="field-error" id="TenDangNhap-error" aria-live="polite"></span>
+                </div>
 
-                <label asp-for="Email"></label>
-                <input asp-for="Email" placeholder="Nhập địa chỉ email" />
-                <span asp-validation-for="Email" class="field-error"></span>
+                <div class="login-field register-wide">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" placeholder="Nhập địa chỉ email" autocomplete="email" maxlength="150" autocapitalize="none" spellcheck="false"
+                           aria-describedby="Email-error" required />
+                    <span asp-validation-for="Email" class="field-error" id="Email-error" aria-live="polite"></span>
+                </div>
 
-                <label asp-for="MatKhau"></label>
-                <input asp-for="MatKhau" placeholder="Tối thiểu 6 ký tự" />
-                <span asp-validation-for="MatKhau" class="field-error"></span>
+                <div class="login-field register-wide">
+                    <label asp-for="MatKhau"></label>
+                    <div class="login-password">
+                        <input asp-for="MatKhau" placeholder="Tối thiểu 6 ký tự" autocomplete="new-password" minlength="6" maxlength="100"
+                           aria-describedby="MatKhau-error" required />
+                        <button type="button" class="login-password-toggle" aria-controls="MatKhau" aria-label="Hiện mật khẩu" aria-pressed="false" data-password-toggle>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" data-password-show>
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" data-password-hide hidden>
+                                <path d="m3 3 18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3 3.8M6 6.2A19 19 0 0 0 2 12s3.5 7 10 7a12 12 0 0 0 5-1.2M10 10a3 3 0 0 0 4 4" />
+                            </svg>
+                        </button>
+                    </div>
+                    <span asp-validation-for="MatKhau" class="field-error" id="MatKhau-error" aria-live="polite"></span>
+                </div>
 
-                <label asp-for="XacNhanMatKhau"></label>
-                <input asp-for="XacNhanMatKhau" placeholder="Nhập lại mật khẩu" />
-                <span asp-validation-for="XacNhanMatKhau" class="field-error"></span>
+                <div class="login-field register-wide">
+                    <label asp-for="XacNhanMatKhau"></label>
+                    <div class="login-password">
+                        <input asp-for="XacNhanMatKhau" placeholder="Nhập lại mật khẩu" autocomplete="new-password"
+                           aria-describedby="XacNhanMatKhau-error" required />
+                        <button type="button" class="login-password-toggle" aria-controls="XacNhanMatKhau" aria-label="Hiện mật khẩu" aria-pressed="false" data-password-toggle>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" data-password-show>
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true" data-password-hide hidden>
+                                <path d="m3 3 18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3 3.8M6 6.2A19 19 0 0 0 2 12s3.5 7 10 7a12 12 0 0 0 5-1.2M10 10a3 3 0 0 0 4 4" />
+                            </svg>
+                        </button>
+                    </div>
+                    <span asp-validation-for="XacNhanMatKhau" class="field-error" id="XacNhanMatKhau-error" aria-live="polite"></span>
+                </div>
 
-                <label class="check terms">
-                    <input asp-for="DongYDieuKhoan" /> Tôi đã đọc và đồng ý với Điều khoản sử dụng.
-                </label>
-                <span asp-validation-for="DongYDieuKhoan" class="field-error"></span>
+                <div class="login-field register-wide">
+                    <label class="check terms">
+                        <input asp-for="DongYDieuKhoan" aria-describedby="DongYDieuKhoan-error" />
+                        <span>Tôi đã đọc và đồng ý với Điều khoản sử dụng.</span>
+                    </label>
+                    <span asp-validation-for="DongYDieuKhoan" class="field-error" id="DongYDieuKhoan-error" aria-live="polite"></span>
+                </div>
 
-                <button class="button form-button" type="submit">Tạo tài khoản</button>
-                <p class="form-switch">Đã có tài khoản? <a asp-action="Login">Đăng nhập</a></p>
+                <button class="button form-button register-wide" type="submit">Tạo tài khoản</button>
+                <p class="form-switch register-wide">Đã có tài khoản? <a asp-action="Login">Đăng nhập</a></p>
             </form>
         </div>
     </div>
 </section>
+
+@section Scripts
+{
+    <script src="~/js/register.js" asp-append-version="true"></script>
+}

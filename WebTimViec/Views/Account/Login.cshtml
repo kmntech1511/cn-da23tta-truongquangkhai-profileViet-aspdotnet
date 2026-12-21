@@ -5,46 +5,77 @@
 
 <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
 
-<section class="auth-page">
+<section class="auth-page login-page">
     <div class="auth-panel">
         <div class="auth-intro">
-            <span class="eyebrow">CHÀO MỪNG BẠN TRỞ LẠI</span>
-            <h1>Tiếp tục hành trình tìm việc của bạn.</h1>
-            <p>Đăng nhập để quản lý hồ sơ và cập nhật thông tin năng lực của bạn.</p>
+            <img class="login-intro-image" src="~/images/home/rename.jpg" asp-append-version="true"
+                 width="6000" height="4000" alt="" />
+            <div class="login-intro-content">
+                <span class="eyebrow">CHÀO MỪNG BẠN TRỞ LẠI</span>
+                <h1>Tiếp tục hành trình tìm việc của bạn.</h1>
+                <p>Đăng nhập để quản lý hồ sơ và cập nhật thông tin năng lực của bạn.</p>
+            </div>
             <div class="auth-quote">“Một hồ sơ rõ ràng là bước đầu tiên để mở ra cơ hội phù hợp.”</div>
         </div>
 
         <div class="auth-form-wrap">
             <div class="form-heading">
-                <img class="brand-logo auth-logo" src="~/images/branding/logo-full.svg" alt="WebTimViec" />
+                <img class="brand-logo auth-logo" src="~/images/branding/logo-full.svg" alt="ProfileViet" />
                 <h2>Đăng nhập</h2>
-                <p>Nhập thông tin tài khoản của bạn</p>
             </div>
 
             @if (TempData["SuccessMessage"] is string successMessage)
             {
-            <div class="success-message">@successMessage</div>
-        }
+                <div class="success-message" role="status">@successMessage</div>
+            }
 
-        <form asp-action="Login" method="post">
-            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+            <form asp-action="Login" method="post" novalidate data-login-form>
+                <div asp-validation-summary="ModelOnly" class="validation-summary" role="alert"></div>
 
-            <label asp-for="Identifier"></label>
-            <input asp-for="Identifier" placeholder="Nhập email hoặc tên đăng nhập" />
-            <span asp-validation-for="Identifier" class="field-error"></span>
+                <div class="login-field">
+                    <label asp-for="Identifier"></label>
+                    <input asp-for="Identifier" placeholder="Nhập email hoặc tên đăng nhập"
+                           autocomplete="username" autocapitalize="none" spellcheck="false"
+                           aria-describedby="identifier-error" required />
+                    <span asp-validation-for="Identifier" class="field-error" id="identifier-error" aria-live="polite"></span>
+                </div>
 
-            <label asp-for="MatKhau"></label>
-            <input asp-for="MatKhau" placeholder="Nhập mật khẩu" />
-            <span asp-validation-for="MatKhau" class="field-error"></span>
+                <div class="login-field">
+                    <label asp-for="MatKhau"></label>
+                    <div class="login-password">
+                        <input asp-for="MatKhau" placeholder="Nhập mật khẩu"
+                               autocomplete="current-password" aria-describedby="password-error" required />
+                        <button class="login-password-toggle" type="button" aria-label="Hiện mật khẩu"
+                                aria-pressed="false" aria-controls="MatKhau" data-password-toggle>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                                 aria-hidden="true" data-password-show>
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
+                                 aria-hidden="true" data-password-hide hidden>
+                                <path d="m3 3 18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3 3.8M6 6.2A19 19 0 0 0 2 12s3.5 7 10 7a12 12 0 0 0 5-1.2M10 10a3 3 0 0 0 4 4" />
+                            </svg>
+                        </button>
+                    </div>
+                    <span asp-validation-for="MatKhau" class="field-error" id="password-error" aria-live="polite"></span>
+                </div>
 
-            <div class="form-options">
-                <label class="check"><input asp-for="GhiNhoDangNhap" /> Ghi nhớ đăng nhập</label>
-                <a href="#">Quên mật khẩu?</a>
-            </div>
+                <div class="form-options">
+                    <label class="check"><input asp-for="GhiNhoDangNhap" /> Ghi nhớ đăng nhập</label>
+                    <a href="#">Quên mật khẩu?</a>
+                </div>
 
-            <button class="button form-button" type="submit">Đăng nhập</button>
-            <p class="form-switch">Chưa có tài khoản? <a asp-action="Register">Đăng ký ngay</a></p>
-        </form>
+                <button class="button form-button" type="submit">Đăng nhập</button>
+                <p class="form-switch">Chưa có tài khoản? <a asp-action="Register">Đăng ký ngay</a></p>
+            </form>
+        </div>
     </div>
-</div>
 </section>
+
+@section Scripts
+{
+    <script src="~/js/login.js" asp-append-version="true"></script>
+}
