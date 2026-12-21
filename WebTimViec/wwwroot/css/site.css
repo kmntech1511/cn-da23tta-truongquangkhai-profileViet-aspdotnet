@@ -249,7 +249,7 @@ input[type="reset"] {
 .hero--full-photo .hero-art img {
     height: 100%;
     object-fit: cover;
-    object-position: center 57%;
+    object-position: var(--hero-image-position, center 57%);
     border-radius: 0;
     mask-image: none;
 }
@@ -277,7 +277,7 @@ input[type="reset"] {
     }
 
     .hero--full-photo .hero-art img {
-        object-position: 58% center;
+        object-position: var(--hero-image-position-mobile, 58% center);
     }
 }
 
@@ -304,6 +304,16 @@ input[type="reset"] {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+}
+
+#hero-slide-2 {
+    --hero-image-position: center 40%;
+    --hero-image-position-mobile: 78% center;
+}
+
+#hero-slide-3 {
+    --hero-image-position: center 60%;
+    --hero-image-position-mobile: 60% center;
 }
 
 .hero-carousel .hero-grid {
