@@ -1,56 +1,77 @@
 @model WebTimViec.Models.HoSo.KyNangViewModel
 @{
     ViewData["Title"] = "Thêm kỹ năng";
+    var skills = ((IEnumerable<WebTimViec.Models.Entities.KyNang>)ViewBag.Skills).ToList();
+    var levels = new[]
+    {
+        ("Cơ bản", "Biết nền tảng, đôi khi cần hướng dẫn."),
+        ("Khá", "Tự thực hiện được các công việc quen thuộc."),
+        ("Tốt", "Làm việc độc lập, xử lý được tình huống khó."),
+        ("Thành thạo", "Vận dụng linh hoạt, có thể hướng dẫn người khác.")
+    };
 }
 
 <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
 
-<section class="profile-page compact-resume-page">
+<section class="profile-page compact-resume-page resume-editor skill-editor">
     <div class="container form-page-container">
         <div class="profile-heading">
             <div>
+                <span class="eyebrow">NĂNG LỰC CHUYÊN MÔN</span>
                 <h1>Thêm kỹ năng</h1>
-                <p>Chọn kỹ năng và mức độ sử dụng của bạn.</p>
+                <p>Làm nổi bật thế mạnh phù hợp với công việc bạn đang tìm kiếm.</p>
             </div>
+            <a class="outline-button" asp-action="Skills" asp-route-id="@Model.MaHoSo">← Danh sách kỹ năng</a>
         </div>
         <div class="resume-form-card">
-            <form asp-action="AddSkill" method="post" class="resume-form">
+            <form asp-action="AddSkill" method="post" class="resume-form" data-resume-editor>
                 <input asp-for="MaHoSo" type="hidden" />
                 <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+                <div class="form-section-title">
+                    <h2><span class="editor-step" aria-hidden="true">01</span> Chọn kỹ năng</h2>
+                    <p>Gõ tên hoặc nhóm kỹ năng, sau đó chọn một kết quả phù hợp.</p>
+                </div>
                 <div class="compact-resume-field">
                     <label asp-for="MaKyNang">Kỹ năng <span class="compact-resume-required">(bắt buộc)</span></label>
-                    <select asp-for="MaKyNang" required>
+                    <select asp-for="MaKyNang" required data-skill-select aria-describedby="skill-choice-hint skill-choice-error">
                         <option value="">Chọn kỹ năng</option>
-                        @foreach (var skill in (IEnumerable<WebTimViec.Models.Entities.KyNang>)ViewBag.Skills)
+                        @foreach (var skill in skills)
                         {
                             <option value="@skill.MaKyNang">@skill.TenKyNang@(string.IsNullOrWhiteSpace(skill.LoaiKyNang) ? "" : $" - {skill.LoaiKyNang}")</option>
                         }
                     </select>
-                    <span asp-validation-for="MaKyNang" class="field-error"></span>
+                    <p id="skill-choice-hint" class="form-hint">@(skills.Count > 0 ? "Có thể gõ không dấu !" : "Chưa có kỹ năng để lựa chọn. Vui lòng quay lại sau.")</p>
+                    <span asp-validation-for="MaKyNang" id="skill-choice-error" data-choice-error class="field-error" aria-live="polite"></span>
                 </div>
 
-                <div class="compact-resume-grid">
-                    <div class="compact-resume-field">
-                        <label asp-for="MucDo">Mức độ <span class="compact-resume-required">(bắt buộc)</span></label>
-                        <select asp-for="MucDo" required>
-                            <option value="">Chọn mức độ</option>
-                            <option>Cơ bản</option>
-                            <option>Khá</option>
-                            <option>Tốt</option>
-                            <option>Thành thạo</option>
-                        </select>
-                        <span asp-validation-for="MucDo" class="field-error"></span>
+                <fieldset class="skill-level-fieldset">
+                    <legend><span class="editor-step" aria-hidden="true">02</span> Mức độ sử dụng <span class="compact-resume-required">(bắt buộc)</span></legend>
+                    <p class="form-hint" id="skill-level-hint">Chọn mức độ phản ánh khả năng hiện tại của bạn, không chỉ dựa vào thời gian sử dụng.</p>
+                    <div class="skill-level-options">
+                        @for (int index = 0; index < levels.Length; index++)
+                        {
+                            <label class="skill-level-choice">
+                                <input asp-for="MucDo" type="radio" value="@levels[index].Item1" id="skill-level-@index" required aria-describedby="skill-level-hint skill-level-error" />
+                                <span><strong>@levels[index].Item1</strong><small>@levels[index].Item2</small></span>
+                            </label>
+                        }
                     </div>
+                    <span asp-validation-for="MucDo" id="skill-level-error" class="field-error"></span>
+                </fieldset>
+
+                <details class="skill-extra" open="@(Model.SoNamSuDung.HasValue || ViewData.ModelState[nameof(Model.SoNamSuDung)]?.Errors.Count > 0)">
+                    <summary>Thêm thời gian sử dụng <span>Không bắt buộc</span></summary>
                     <div class="compact-resume-field">
                         <label asp-for="SoNamSuDung">Số năm sử dụng <span class="compact-resume-required">(không bắt buộc)</span></label>
-                        <input asp-for="SoNamSuDung" type="number" min="0" max="80" step="0.5" placeholder="Ví dụ: 2.5" />
-                        <span asp-validation-for="SoNamSuDung" class="field-error"></span>
+                        <input asp-for="SoNamSuDung" type="number" min="0" max="80" step="0.1" inputmode="decimal" placeholder="Ví dụ: 2.5" data-skill-years aria-describedby="skill-years-hint skill-years-error" />
+                        <p id="skill-years-hint" class="form-hint">Ví dụ: 0.5 tương đương 6 tháng. Và nếu không chắc thời gian sử dụng bạn có thể để trống.</p>
+                        <span asp-validation-for="SoNamSuDung" id="skill-years-error" class="field-error"></span>
                     </div>
-                </div>
+                </details>
 
                 <div class="form-actions">
                     <a class="outline-button" asp-action="Skills" asp-route-id="@Model.MaHoSo">Hủy</a>
-                    <button class="button" type="submit">Lưu kỹ năng</button>
+                    <button class="button" type="submit" disabled="@(skills.Count == 0)">Lưu kỹ năng</button>
                 </div>
             </form>
         </div>

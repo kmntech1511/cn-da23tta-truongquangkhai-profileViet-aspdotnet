@@ -7,9 +7,11 @@ public class KyNangViewModel
     public int MaHoSo { get; set; }
 
     [Required(ErrorMessage = "Vui lòng chọn kỹ năng.")]
+    [Range(1, int.MaxValue, ErrorMessage = "Vui lòng chọn kỹ năng trong danh sách.")]
     public int MaKyNang { get; set; }
 
     [Required(ErrorMessage = "Vui lòng chọn mức độ.")]
+    [RegularExpression("^(Cơ bản|Khá|Tốt|Thành thạo)$", ErrorMessage = "Vui lòng chọn mức độ hợp lệ.")]
     [Display(Name = "Mức độ")]
     public string MucDo { get; set; } = string.Empty;
 

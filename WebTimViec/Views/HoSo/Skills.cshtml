@@ -41,7 +41,7 @@
                 </div>
                 <div class="skill-level">
                     <strong>@(skill.MucDo ?? "Chưa cập nhật")</strong>
-                    <small>@(skill.SoNamSuDung?.ToString("0.#") ?? "0") năm sử dụng</small>
+                    <small>@(skill.SoNamSuDung is decimal years ? $"{years:0.#} năm sử dụng" : "Chưa bổ sung thời gian")</small>
                 </div>
                 <form asp-action="DeleteSkill" method="post" onsubmit="return confirm('Bạn có chắc muốn xóa kỹ năng này?');">
                     <input type="hidden" name="id" value="@skill.MaKyNang" />

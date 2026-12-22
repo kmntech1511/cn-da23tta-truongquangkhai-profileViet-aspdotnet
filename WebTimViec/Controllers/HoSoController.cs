@@ -557,6 +557,11 @@ public class HoSoController(AppDbContext context) : Controller
             ModelState.AddModelError(nameof(model.MaKyNang), "Kỹ năng này đã có trong hồ sơ.");
         }
 
+        if (!await context.KyNangs.AnyAsync(x => x.MaKyNang == model.MaKyNang && x.TrangThai))
+        {
+            ModelState.AddModelError(nameof(model.MaKyNang), "Vui lòng chọn kỹ năng đang hoạt động trong danh sách.");
+        }
+
         if (!ModelState.IsValid)
         {
             ViewBag.Skills = await context.KyNangs
