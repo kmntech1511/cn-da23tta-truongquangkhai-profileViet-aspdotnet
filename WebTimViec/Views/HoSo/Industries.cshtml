@@ -1,29 +1,55 @@
 @model WebTimViec.Models.HoSo.NganhNgheViewModel
-@{ ViewData["Title"] = "Ngành nghề mong muốn"; }
+@{
+    ViewData["Title"] = "Ngành nghề mong muốn";
+    var groups = Model.NganhNghes.Select(x => x.TenNhomNganh).Where(x => !string.IsNullOrWhiteSpace(x)).Distinct().ToList();
+}
 <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
-<section class="profile-page compact-resume-page">
+<section class="profile-page compact-resume-page resume-editor industry-editor">
     <div class="container form-page-container">
         <div class="profile-heading">
             <div>
+                <span class="eyebrow">ĐỊNH HƯỚNG NGHỀ NGHIỆP</span>
                 <h1>Ngành nghề mong muốn</h1>
                 <p>@ViewBag.ResumeTitle</p>
             </div>
+            <a class="outline-button" asp-action="Details" asp-route-id="@Model.MaHoSo">← Xem hồ sơ</a>
         </div>
         <div class="resume-form-card">
-            <form asp-action="Industries" method="post" class="resume-form">
+            <form asp-action="Industries" method="post" class="resume-form" data-industry-form>
                 <input asp-for="MaHoSo" type="hidden" />
                 <div class="form-section-title">
-                    <h2>Chọn ngành nghề phù hợp</h2>
-                    <p>Bạn có thể chọn nhiều ngành nghề để thể hiện định hướng tìm việc.</p>
+                    <h2><span class="editor-step" aria-hidden="true">01</span> Chọn ngành nghề phù hợp</h2>
+                    <p>Bấm vào thẻ để chọn hoặc bỏ chọn. Bạn có thể chọn nhiều ngành nghề phù hợp với định hướng tìm việc.</p>
                 </div>
-                <div class="industry-grid">
+                <div class="industry-toolbar" data-industry-toolbar hidden>
+                    <div class="compact-resume-field">
+                        <label for="industry-search">Tìm ngành nghề</label>
+                        <input id="industry-search" type="search" placeholder="Tìm ngành nghề, có thể gõ không dấu" autocomplete="off" data-industry-search aria-controls="industry-options" />
+                    </div>
+                    <div class="compact-resume-field">
+                        <label for="industry-group">Nhóm ngành</label>
+                        <select id="industry-group" data-industry-group aria-controls="industry-options">
+                            <option value="">Tất cả nhóm ngành</option>
+                            @foreach (var group in groups)
+                            {
+                                <option value="@group">@group</option>
+                            }
+                        </select>
+                    </div>
+                    <button class="outline-button" type="button" data-industry-reset>Xóa bộ lọc</button>
+                </div>
+                <div class="industry-results" role="status" aria-live="polite" aria-atomic="true">
+                    <span data-industry-results>@Model.NganhNghes.Count ngành nghề</span>
+                    <span class="industry-selected-count" data-industry-selected>Đã chọn @Model.NganhNghes.Count(x => x.DaChon) ngành nghề</span>
+                </div>
+                <div class="industry-grid" id="industry-options">
                     @foreach (var item in Model.NganhNghes)
                     {
-                        <label class="industry-option">
+                        <label class="industry-option" data-industry-name="@item.TenNganh" data-industry-category="@item.TenNhomNganh">
                             <span class="industry-option-image" aria-hidden="true">
                                 @if (!string.IsNullOrWhiteSpace(item.AnhDaiDien))
                                 {
-                                    <img src="@Url.Content(item.AnhDaiDien)" alt="" loading="lazy" width="56" height="48" />
+                                    <img src="@Url.Content(item.AnhDaiDien)" alt="" loading="lazy" decoding="async" width="800" height="600" />
                                 }
                                 else
                                 {
@@ -39,9 +65,15 @@
                     }
                 </div>
 
-                <div class="form-actions">
-                    <a class="outline-button" asp-action="Index">Hủy</a>
-                    <button class="button" type="submit">Lưu ngành nghề</button>
+                <p class="industry-empty" data-industry-empty hidden>Không tìm thấy ngành nghề phù hợp. Hãy thử từ khóa khác hoặc xóa bộ lọc.</p>
+                @if (Model.NganhNghes.Count == 0)
+                {
+                    <p class="industry-empty">Chưa có ngành nghề để lựa chọn. Vui lòng quay lại sau.</p>
+                }
+                <div class="form-actions industry-save-actions">
+                    <p class="form-hint">Lựa chọn chỉ được cập nhật khi bạn bấm Lưu ngành nghề.</p>
+                    <a class="outline-button" asp-action="Details" asp-route-id="@Model.MaHoSo">Hủy</a>
+                    <button class="button" type="submit" disabled="@(Model.NganhNghes.Count == 0)">Lưu ngành nghề</button>
                 </div>
             </form>
         </div>

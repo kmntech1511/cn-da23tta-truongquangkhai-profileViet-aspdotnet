@@ -481,5 +481,16 @@ $RECYCLE.BIN/
 # Vim temporary swap files
 *.swp
 /WebTimViec/wwwroot/uploads/avatars/
-/WebTimViec/wwwroot/uploads/industries/
+/WebTimViec/wwwroot/uploads/industries/*
+# Curated photos included with the industry catalog; other uploads stay local.
+!/WebTimViec/wwwroot/uploads/industries/lap-trinh-vien-web.jpg
+!/WebTimViec/wwwroot/uploads/industries/lap-trinh-vien-mobile.jpg
+!/WebTimViec/wwwroot/uploads/industries/kiem-thu-phan-mem.webp
+!/WebTimViec/wwwroot/uploads/industries/quan-tri-co-so-du-lieu.jpg
+!/WebTimViec/wwwroot/uploads/industries/nhan-vien-kinh-doanh.jpg
+!/WebTimViec/wwwroot/uploads/industries/cham-soc-khach-hang.jpg
+!/WebTimViec/wwwroot/uploads/industries/ke-toan-tong-hop.jpg
+!/WebTimViec/wwwroot/uploads/industries/digital-marketing.jpg
+!/WebTimViec/wwwroot/uploads/industries/giao-vien.jpg
+!/WebTimViec/wwwroot/uploads/industries/ky-su-dien.jpg
 /WebTimViec/wwwroot/uploads/industry-groups/

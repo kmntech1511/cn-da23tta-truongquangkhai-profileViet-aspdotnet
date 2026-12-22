@@ -310,20 +310,20 @@ INSERT INTO NhomNganh (TenNhomNganh, MoTa, ThuTuHienThi) VALUES
     (N'Cơ khí - Điện - Điện tử', N'Cơ khí chế tạo, điện công nghiệp, điện tử', 6);
 GO
 
-INSERT INTO NganhNghe (MaNhomNganh, TenNganh, MoTa)
-SELECT n.MaNhomNganh, v.TenNganh, v.MoTa
+INSERT INTO NganhNghe (MaNhomNganh, TenNganh, MoTa, HinhAnhSmall)
+SELECT n.MaNhomNganh, v.TenNganh, v.MoTa, v.HinhAnh
 FROM (VALUES
-    (N'Công nghệ thông tin', N'Lập trình viên Web',      N'Phát triển website front-end và back-end'),
-    (N'Công nghệ thông tin', N'Lập trình viên Mobile',   N'Phát triển ứng dụng di động'),
-    (N'Công nghệ thông tin', N'Kiểm thử phần mềm',       N'Kiểm thử thủ công và tự động'),
-    (N'Công nghệ thông tin', N'Quản trị cơ sở dữ liệu',  N'Thiết kế, vận hành và tối ưu cơ sở dữ liệu'),
-    (N'Kinh doanh - Bán hàng', N'Nhân viên kinh doanh',  N'Tìm kiếm và chăm sóc khách hàng'),
-    (N'Kinh doanh - Bán hàng', N'Chăm sóc khách hàng',   N'Hỗ trợ và giải đáp khách hàng'),
-    (N'Kế toán - Tài chính', N'Kế toán tổng hợp',        N'Hạch toán, báo cáo tài chính'),
-    (N'Marketing - Truyền thông', N'Digital Marketing',  N'Quảng cáo trực tuyến, SEO, mạng xã hội'),
-    (N'Giáo dục - Đào tạo', N'Giáo viên',                N'Giảng dạy các cấp'),
-    (N'Cơ khí - Điện - Điện tử', N'Kỹ sư điện',          N'Thiết kế và vận hành hệ thống điện')
-) AS v(TenNhom, TenNganh, MoTa)
+    (N'Công nghệ thông tin', N'Lập trình viên Web',      N'Phát triển website front-end và back-end', N'/uploads/industries/lap-trinh-vien-web.jpg'),
+    (N'Công nghệ thông tin', N'Lập trình viên Mobile',   N'Phát triển ứng dụng di động', N'/uploads/industries/lap-trinh-vien-mobile.jpg'),
+    (N'Công nghệ thông tin', N'Kiểm thử phần mềm',       N'Kiểm thử thủ công và tự động', N'/uploads/industries/kiem-thu-phan-mem.webp'),
+    (N'Công nghệ thông tin', N'Quản trị cơ sở dữ liệu',  N'Thiết kế, vận hành và tối ưu cơ sở dữ liệu', N'/uploads/industries/quan-tri-co-so-du-lieu.jpg'),
+    (N'Kinh doanh - Bán hàng', N'Nhân viên kinh doanh',  N'Tìm kiếm và chăm sóc khách hàng', N'/uploads/industries/nhan-vien-kinh-doanh.jpg'),
+    (N'Kinh doanh - Bán hàng', N'Chăm sóc khách hàng',   N'Hỗ trợ và giải đáp khách hàng', N'/uploads/industries/cham-soc-khach-hang.jpg'),
+    (N'Kế toán - Tài chính', N'Kế toán tổng hợp',        N'Hạch toán, báo cáo tài chính', N'/uploads/industries/ke-toan-tong-hop.jpg'),
+    (N'Marketing - Truyền thông', N'Digital Marketing',  N'Quảng cáo trực tuyến, SEO, mạng xã hội', N'/uploads/industries/digital-marketing.jpg'),
+    (N'Giáo dục - Đào tạo', N'Giáo viên',                N'Giảng dạy các cấp', N'/uploads/industries/giao-vien.jpg'),
+    (N'Cơ khí - Điện - Điện tử', N'Kỹ sư điện',          N'Thiết kế và vận hành hệ thống điện', N'/uploads/industries/ky-su-dien.jpg')
+) AS v(TenNhom, TenNganh, MoTa, HinhAnh)
 JOIN NhomNganh n ON n.TenNhomNganh = v.TenNhom;
 GO
 

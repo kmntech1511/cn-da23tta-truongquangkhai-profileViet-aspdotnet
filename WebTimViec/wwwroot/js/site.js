@@ -208,6 +208,44 @@ document.addEventListener('DOMContentLoaded', () => {
         validateLocation(Boolean(select.selectedOptions[0]?.hasAttribute('data-legacy-location')));
     });
 
+    const industryForm = document.querySelector('[data-industry-form]');
+    if (industryForm) {
+        const cards = [...industryForm.querySelectorAll('.industry-option')];
+        const search = industryForm.querySelector('[data-industry-search]');
+        const group = industryForm.querySelector('[data-industry-group]');
+        const fold = value => value.normalize('NFD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLowerCase().trim().replace(/\s+/g, ' ');
+        const searchableCards = cards.map(card => ({
+            card,
+            text: fold(`${card.dataset.industryName} ${card.dataset.industryCategory}`)
+        }));
+        const filter = () => {
+            const keyword = fold(search.value);
+            let visible = 0;
+            searchableCards.forEach(({ card, text }) => {
+                card.hidden = !text.includes(keyword) || (group.value !== '' && card.dataset.industryCategory !== group.value);
+                if (!card.hidden) visible++;
+            });
+            industryForm.querySelector('[data-industry-results]').textContent = `Hiển thị ${visible} / ${cards.length} ngành nghề`;
+            industryForm.querySelector('[data-industry-empty]').hidden = visible > 0 || cards.length === 0;
+        };
+        const updateSelected = () => {
+            const count = cards.filter(card => card.querySelector('input[type="checkbox"]').checked).length;
+            industryForm.querySelector('[data-industry-selected]').textContent = `Đã chọn ${count} ngành nghề`;
+        };
+        search.addEventListener('input', filter);
+        group.addEventListener('change', filter);
+        industryForm.addEventListener('change', updateSelected);
+        industryForm.querySelector('[data-industry-reset]').addEventListener('click', () => {
+            search.value = '';
+            group.value = '';
+            filter();
+            search.focus();
+        });
+        industryForm.querySelector('[data-industry-toolbar]').hidden = cards.length === 0;
+        filter();
+        updateSelected();
+    }
+
     const photoPicker = document.querySelector('.profile-photo-picker');
     if (photoPicker) {
         const photoInput = photoPicker.querySelector('input[type="file"]');

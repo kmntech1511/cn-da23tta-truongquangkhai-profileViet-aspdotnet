@@ -98,4 +98,19 @@ WebTimViec/
 └── wwwroot/             CSS, JavaScript, hình ảnh giao diện và ảnh tải lên
 ```
 
-Ảnh đại diện và ảnh danh mục do người dùng tải lên được lưu trong `WebTimViec/wwwroot/uploads/`. Các thư mục tải lên được Git bỏ qua, vì vậy khi chuyển dữ liệu sang máy khác cần sao chép ảnh cùng với cơ sở dữ liệu nếu muốn giữ các ảnh đã tải.
+Ảnh đại diện và ảnh danh mục do người dùng tải lên được lưu trong `WebTimViec/wwwroot/uploads/`. Các ảnh tải lên được Git bỏ qua, ngoại trừ 10 ảnh ngành nghề mẫu dưới đây. Khi chuyển dữ liệu sang máy khác cần sao chép các ảnh tải lên khác cùng với cơ sở dữ liệu.
+
+### Ảnh ngành nghề mẫu
+
+Ảnh nằm trong `WebTimViec/wwwroot/uploads/industries/`, đặt tên tiếng Việt không dấu theo ngành nghề. Script khởi tạo cơ sở dữ liệu đã gắn đường dẫn ảnh cho 10 ngành nghề mẫu. Hai ảnh `kiem-thu-phan-mem.webp` và `ky-su-dien.jpg` được giữ từ ảnh sẵn có của dự án. Tám ảnh chụp còn lại lấy từ Pexels theo [giấy phép Pexels](https://www.pexels.com/license/):
+
+| Tệp ảnh | Nguồn ảnh |
+|---|---|
+| `lap-trinh-vien-web.jpg` | [Bibek ghosh — màn hình HTML](https://www.pexels.com/photo/programming-data-on-a-computer-14553707/) |
+| `lap-trinh-vien-mobile.jpg` | [Christina Morillo — lập trình với laptop và điện thoại](https://www.pexels.com/photo/person-holding-smartphone-while-using-laptop-1181244/) |
+| `quan-tri-co-so-du-lieu.jpg` | [panumas nikhomkhai — vận hành máy chủ](https://www.pexels.com/photo/it-technician-working-in-data-center-server-room-37605911/) |
+| `nhan-vien-kinh-doanh.jpg` | [Pavel Danilyuk — gặp gỡ đối tác](https://www.pexels.com/photo/three-people-working-in-the-office-7654594/) |
+| `cham-soc-khach-hang.jpg` | [MART PRODUCTION — nhân viên hỗ trợ với tai nghe](https://www.pexels.com/photo/a-woman-talking-on-a-headset-while-working-7709091/) |
+| `ke-toan-tong-hop.jpg` | [Mikhail Nilov — kiểm tra chứng từ và máy tính](https://www.pexels.com/photo/a-person-examining-documents-8296970/) |
+| `digital-marketing.jpg` | [Atlantic Ambience — theo dõi số liệu website](https://www.pexels.com/photo/close-up-shot-of-a-laptop-computer-12969403/) |
+| `giao-vien.jpg` | [C.T. PHAT — giảng dạy tại lớp học Việt Nam](https://www.pexels.com/photo/teacher-with-learners-in-classroom-18395403/) |
