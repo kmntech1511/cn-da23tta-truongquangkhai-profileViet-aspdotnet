@@ -496,6 +496,9 @@ public class HoSoController(AppDbContext context) : Controller
         if (await context.CoBangCaps.AnyAsync(x => x.MaHoSo == model.MaHoSo && x.MaBangCap == model.MaBangCap))
             ModelState.AddModelError(nameof(model.MaBangCap), "Bằng cấp này đã có trong hồ sơ.");
 
+        if (!await context.BangCaps.AnyAsync(x => x.MaBangCap == model.MaBangCap && x.TrangThai))
+            ModelState.AddModelError(nameof(model.MaBangCap), "Vui lòng chọn bằng cấp đang hoạt động trong danh sách.");
+
         if (!ModelState.IsValid)
         {
             ViewBag.Degrees = await context.BangCaps.Where(x => x.TrangThai).OrderBy(x => x.TenBangCap).ToListAsync();

@@ -1,17 +1,27 @@
 @model WebTimViec.Models.HoSo.BangCapViewModel
 @{
     ViewData["Title"] = "Thêm bằng cấp";
+    var degreeOrder = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Trung cấp"] = 0, ["Cao đẳng"] = 1, ["Đại học"] = 2, ["Thạc sĩ"] = 3, ["Tiến sĩ"] = 4
+    };
+    var degrees = ((IEnumerable<WebTimViec.Models.Entities.BangCap>)ViewBag.Degrees)
+        .OrderBy(x => degreeOrder.GetValueOrDefault(x.TenBangCap.Trim(), int.MaxValue))
+        .ThenBy(x => x.TenBangCap)
+        .ToList();
 }
 
 <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
 
-<section class="profile-page compact-resume-page">
+<section class="profile-page compact-resume-page resume-editor">
     <div class="container form-page-container">
         <div class="profile-heading">
             <div>
+                <span class="eyebrow">HỌC VẤN &amp; ĐÀO TẠO</span>
                 <h1>Thêm bằng cấp</h1>
-                <p>Chọn bằng cấp. Bạn có thể bổ sung thông tin đào tạo nếu có.</p>
+                <p>Bổ sung quá trình học tập và chuyên môn của bạn vào hồ sơ.</p>
             </div>
+            <a class="outline-button" asp-action="Degrees" asp-route-id="@Model.MaHoSo">← Danh sách bằng cấp</a>
         </div>
 
         <div class="resume-form-card">
@@ -19,38 +29,57 @@
                 <input asp-for="MaHoSo" type="hidden" />
                 <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
 
+                <div class="form-section-title">
+                    <h2><span class="editor-step" aria-hidden="true">01</span> Thông tin bằng cấp</h2>
+                    <p>Chọn trình độ phù hợp với bằng bạn đã được cấp.</p>
+                </div>
                 <div class="compact-resume-grid">
                     <div class="compact-resume-field">
                         <label asp-for="MaBangCap">Bằng cấp <span class="compact-resume-required">(bắt buộc)</span></label>
-                        <select asp-for="MaBangCap" required>
+                        <select asp-for="MaBangCap" required aria-describedby="degree-choice-hint degree-choice-error">
                             <option value="">Chọn bằng cấp</option>
-                            @foreach (var degree in (IEnumerable<WebTimViec.Models.Entities.BangCap>)ViewBag.Degrees)
+                            @foreach (var degree in degrees)
                             {
-                                <option value="@degree.MaBangCap">@degree.TenBangCap@(string.IsNullOrWhiteSpace(degree.CapDo) ? "" : $" - {degree.CapDo}")</option>
+                                var name = degree.TenBangCap.Trim();
+                                var level = degree.CapDo?.Trim();
+                                var label = string.IsNullOrWhiteSpace(level) || string.Equals(name, level, StringComparison.OrdinalIgnoreCase)
+                                    ? name : $"{name} - {level}";
+                                <option value="@degree.MaBangCap">@label</option>
                             }
                         </select>
-                        <span asp-validation-for="MaBangCap" class="field-error"></span>
+                        <p id="degree-choice-hint" class="form-hint">@(degrees.Count > 0 ? "Chọn bằng cấp trong danh sách hiện có." : "Chưa có bằng cấp để lựa chọn. Vui lòng quay lại sau.")</p>
+                        <span asp-validation-for="MaBangCap" id="degree-choice-error" class="field-error"></span>
                     </div>
                     <div class="compact-resume-field">
+                        <label asp-for="NamTotNghiep">Năm tốt nghiệp <span class="compact-resume-required">(không bắt buộc)</span></label>
+                        <input asp-for="NamTotNghiep" type="number" min="1950" max="2100" step="1" inputmode="numeric" placeholder="Ví dụ: 2023" aria-describedby="degree-year-hint degree-year-error" />
+                        <p id="degree-year-hint" class="form-hint">Nhập năm có 4 chữ số theo thông tin trên bằng.</p>
+                        <span asp-validation-for="NamTotNghiep" id="degree-year-error" class="field-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-section-title compact-resume-summary">
+                    <h2><span class="editor-step" aria-hidden="true">02</span> Trường và chuyên ngành</h2>
+                    <p>Các thông tin dưới đây không bắt buộc. Nhập theo văn bằng hoặc hồ sơ đào tạo của bạn.</p>
+                </div>
+                <div class="compact-resume-grid">
+                    <div class="compact-resume-field">
                         <label asp-for="TruongDaoTao"></label>
-                        <input asp-for="TruongDaoTao" maxlength="200" placeholder="Ví dụ: Đại học Trà Vinh" />
-                        <span asp-validation-for="TruongDaoTao" class="field-error"></span>
+                        <input asp-for="TruongDaoTao" maxlength="200" placeholder="Ví dụ: Trường Đại học Trà Vinh" aria-describedby="degree-school-hint degree-school-error" />
+                        <p id="degree-school-hint" class="form-hint">Ghi tên đầy đủ của trường; có thể thêm cơ sở hoặc phân hiệu nếu cần.</p>
+                        <span asp-validation-for="TruongDaoTao" id="degree-school-error" class="field-error"></span>
                     </div>
                     <div class="compact-resume-field">
                         <label asp-for="ChuyenNganh"></label>
-                        <input asp-for="ChuyenNganh" maxlength="150" placeholder="Ví dụ: Công nghệ thông tin" />
-                        <span asp-validation-for="ChuyenNganh" class="field-error"></span>
-                    </div>
-                    <div class="compact-resume-field">
-                        <label asp-for="NamTotNghiep"></label>
-                        <input asp-for="NamTotNghiep" type="number" min="1950" max="2100" placeholder="Ví dụ: 2026" />
-                        <span asp-validation-for="NamTotNghiep" class="field-error"></span>
+                        <input asp-for="ChuyenNganh" maxlength="150" placeholder="Ví dụ: Quản trị nhân lực" aria-describedby="degree-major-hint degree-major-error" />
+                        <p id="degree-major-hint" class="form-hint">Ghi ngành hoặc chuyên ngành bạn đã được đào tạo.</p>
+                        <span asp-validation-for="ChuyenNganh" id="degree-major-error" class="field-error"></span>
                     </div>
                 </div>
 
                 <div class="form-actions">
                     <a class="outline-button" asp-action="Degrees" asp-route-id="@Model.MaHoSo">Hủy</a>
-                    <button class="button" type="submit">Lưu bằng cấp</button>
+                    <button class="button" type="submit" disabled="@(degrees.Count == 0)">Lưu bằng cấp</button>
                 </div>
             </form>
         </div>

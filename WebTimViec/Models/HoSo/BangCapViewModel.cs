@@ -7,13 +7,14 @@ public class BangCapViewModel
     public int MaHoSo { get; set; }
 
     [Required(ErrorMessage = "Vui lòng chọn bằng cấp.")]
+    [Range(1, int.MaxValue, ErrorMessage = "Vui lòng chọn bằng cấp trong danh sách.")]
     public int MaBangCap { get; set; }
 
-    [StringLength(200)]
+    [StringLength(200, ErrorMessage = "Tên trường không được vượt quá 200 ký tự.")]
     [Display(Name = "Trường đào tạo")]
     public string? TruongDaoTao { get; set; }
 
-    [StringLength(150)]
+    [StringLength(150, ErrorMessage = "Chuyên ngành không được vượt quá 150 ký tự.")]
     [Display(Name = "Chuyên ngành")]
     public string? ChuyenNganh { get; set; }
 
