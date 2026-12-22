@@ -378,10 +378,13 @@ public class HoSoController(AppDbContext context) : Controller
     public async Task<IActionResult> AddCertificate(ChungChiViewModel model)
     {
         if (!await OwnsResume(model.MaHoSo)) return NotFound();
-        if (model.NgayCap.HasValue && model.NgayHetHan.HasValue && model.NgayHetHan < model.NgayCap)
-            ModelState.AddModelError(nameof(model.NgayHetHan), "Ngày hết hạn phải sau ngày cấp.");
+        if (model.NgayCap.HasValue && model.NgayHetHan.HasValue && model.NgayHetHan <= model.NgayCap)
+            ModelState.AddModelError(nameof(model.NgayHetHan), "Ngày hết hạn phải sau ngày cấp, không được trùng ngày.");
         if (await context.DatChungChis.AnyAsync(x => x.MaHoSo == model.MaHoSo && x.MaChungChi == model.MaChungChi))
             ModelState.AddModelError(nameof(model.MaChungChi), "Chứng chỉ này đã có trong hồ sơ.");
+
+        if (!await context.ChungChis.AnyAsync(x => x.MaChungChi == model.MaChungChi && x.TrangThai))
+            ModelState.AddModelError(nameof(model.MaChungChi), "Vui lòng chọn chứng chỉ đang hoạt động trong danh sách.");
 
         if (!ModelState.IsValid)
         {
@@ -622,9 +625,9 @@ public class HoSoController(AppDbContext context) : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> AddExperience(KinhNghiemViewModel model)
     {
-        if (model.DenNgay.HasValue && model.DenNgay < model.TuNgay)
+        if (model.DenNgay.HasValue && model.DenNgay <= model.TuNgay)
         {
-            ModelState.AddModelError(nameof(model.DenNgay), "Ngày kết thúc phải sau ngày bắt đầu.");
+            ModelState.AddModelError(nameof(model.DenNgay), "Ngày kết thúc phải sau ngày bắt đầu, không được trùng ngày.");
         }
 
         if (!ModelState.IsValid || !await OwnsResume(model.MaHoSo))
@@ -676,9 +679,9 @@ public class HoSoController(AppDbContext context) : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> EditExperience(KinhNghiemViewModel model)
     {
-        if (model.DenNgay.HasValue && model.DenNgay < model.TuNgay)
+        if (model.DenNgay.HasValue && model.DenNgay <= model.TuNgay)
         {
-            ModelState.AddModelError(nameof(model.DenNgay), "Ngày kết thúc phải sau ngày bắt đầu.");
+            ModelState.AddModelError(nameof(model.DenNgay), "Ngày kết thúc phải sau ngày bắt đầu, không được trùng ngày.");
         }
 
         int userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);

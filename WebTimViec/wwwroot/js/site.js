@@ -52,15 +52,17 @@ document.addEventListener('DOMContentLoaded', () => {
             if (event.target.matches('[data-skill-years]')) event.target.closest('details').open = true;
         }, true);
 
-        const select = form.querySelector('[data-province-select], [data-skill-select]');
+        const select = form.querySelector('[data-province-select], [data-skill-select], [data-certificate-select]');
         if (!select) return;
         const isSkill = select.hasAttribute('data-skill-select');
-        const subject = isSkill ? 'kỹ năng' : 'tỉnh, thành';
+        const isCertificate = select.hasAttribute('data-certificate-select');
+        const isCatalogChoice = isSkill || isCertificate;
+        const subject = isCertificate ? 'chứng chỉ' : isSkill ? 'kỹ năng' : 'tỉnh, thành';
         const error = form.querySelector('[data-choice-error], [data-location-error]') || form.querySelector('#resume-location-error');
         const options = [...select.options].filter(option => option.value && !option.hasAttribute('data-legacy-location'));
-        const labelOf = option => isSkill ? option.textContent.trim() : option.value;
+        const labelOf = option => isCatalogChoice ? option.textContent.trim() : option.value;
         const fold = value => value.normalize('NFD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLowerCase().trim().replace(/\s+/g, ' ');
-        const nameOnly = value => isSkill ? fold(value) : fold(value).replace(/^thanh pho /, '');
+        const nameOnly = value => isCatalogChoice ? fold(value) : fold(value).replace(/^thanh pho /, '');
         const id = select.id;
         const wrapper = document.createElement('div');
         wrapper.className = 'province-picker';
@@ -133,8 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const render = (query = input.value) => {
             const key = nameOnly(query);
             matches = options.filter(option => nameOnly(labelOf(option)).includes(key)
-                || (!isSkill && key === 'thanh pho' && fold(option.value).startsWith('thanh pho '))
-                || (!isSkill && nameOnly(option.value) === 'ho chi minh' && ['hcm', 'tphcm', 'tp hcm'].includes(key)));
+                || (!isCatalogChoice && key === 'thanh pho' && fold(option.value).startsWith('thanh pho '))
+                || (!isCatalogChoice && nameOnly(option.value) === 'ho chi minh' && ['hcm', 'tphcm', 'tp hcm'].includes(key)));
             list.replaceChildren();
             active = -1;
             input.removeAttribute('aria-activedescendant');

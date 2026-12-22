@@ -8,9 +8,10 @@ public class ChungChiViewModel
     public int MaHoSo { get; set; }
 
     [Required(ErrorMessage = "Vui lòng chọn chứng chỉ.")]
+    [Range(1, int.MaxValue, ErrorMessage = "Vui lòng chọn chứng chỉ trong danh sách.")]
     public int MaChungChi { get; set; }
 
-    [StringLength(100)]
+    [StringLength(100, ErrorMessage = "Số hiệu không được vượt quá 100 ký tự.")]
     [Display(Name = "Số hiệu")]
     public string? SoHieu { get; set; }
 
@@ -22,7 +23,7 @@ public class ChungChiViewModel
     [ModelBinder(BinderType = typeof(DayMonthYearDateBinder))]
     public DateOnly? NgayHetHan { get; set; }
 
-    [StringLength(200)]
+    [StringLength(200, ErrorMessage = "Nơi cấp không được vượt quá 200 ký tự.")]
     [Display(Name = "Nơi cấp")]
     public string? NoiCap { get; set; }
 }

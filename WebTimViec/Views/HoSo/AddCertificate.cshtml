@@ -1,63 +1,78 @@
 @model WebTimViec.Models.HoSo.ChungChiViewModel
 @{
     ViewData["Title"] = "Thêm chứng chỉ";
+    var certificates = ((IEnumerable<WebTimViec.Models.Entities.ChungChi>)ViewBag.Certificates).ToList();
 }
 
 <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
 
-<section class="profile-page compact-resume-page">
+<section class="profile-page compact-resume-page resume-editor">
     <div class="container form-page-container">
         <div class="profile-heading">
             <div>
+                <span class="eyebrow">CHỨNG CHỈ &amp; NĂNG LỰC</span>
                 <h1>Thêm chứng chỉ</h1>
-                <p>Chọn chứng chỉ. Các thông tin còn lại có thể bổ sung nếu có.</p>
+                <p>Bổ sung chứng chỉ để thể hiện rõ hơn chuyên môn và quá trình học tập của bạn.</p>
             </div>
+            <a class="outline-button" asp-action="Certificates" asp-route-id="@Model.MaHoSo">← Danh sách chứng chỉ</a>
         </div>
 
         <div class="resume-form-card">
-            <form asp-action="AddCertificate" method="post" class="resume-form">
+            <form asp-action="AddCertificate" method="post" class="resume-form" data-resume-editor>
                 <input asp-for="MaHoSo" type="hidden" />
                 <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
 
+                <div class="form-section-title">
+                    <h2><span class="editor-step" aria-hidden="true">01</span> Chọn chứng chỉ</h2>
+                    <p>Tìm theo tên hoặc loại chứng chỉ, rồi chọn kết quả phù hợp.</p>
+                </div>
                 <div class="compact-resume-field">
                     <label asp-for="MaChungChi">Chứng chỉ <span class="compact-resume-required">(bắt buộc)</span></label>
-                    <select asp-for="MaChungChi" required>
+                    <select asp-for="MaChungChi" required data-certificate-select aria-describedby="certificate-choice-hint certificate-choice-error">
                         <option value="">Chọn chứng chỉ</option>
-                        @foreach (var certificate in (IEnumerable<WebTimViec.Models.Entities.ChungChi>)ViewBag.Certificates)
+                        @foreach (var certificate in certificates)
                         {
                             <option value="@certificate.MaChungChi">@certificate.TenChungChi@(string.IsNullOrWhiteSpace(certificate.LoaiChungChi) ? "" : $" - {certificate.LoaiChungChi}")</option>
                         }
                     </select>
-                    <span asp-validation-for="MaChungChi" class="field-error"></span>
+                    <p id="certificate-choice-hint" class="form-hint">@(certificates.Count > 0 ? "Có thể tìm không dấu, ví dụ: tin hoc hoặc ngoai ngu." : "Chưa có chứng chỉ để lựa chọn. Vui lòng quay lại sau.")</p>
+                    <span asp-validation-for="MaChungChi" id="certificate-choice-error" data-choice-error class="field-error" aria-live="polite"></span>
                 </div>
 
+                <div class="form-section-title compact-resume-summary">
+                    <h2><span class="editor-step" aria-hidden="true">02</span> Thông tin cấp chứng chỉ</h2>
+                    <p>Các thông tin dưới đây không bắt buộc. Nhập theo chứng chỉ bạn đã được cấp.</p>
+                </div>
                 <div class="compact-resume-grid">
                     <div class="compact-resume-field">
                         <label asp-for="SoHieu"></label>
-                        <input asp-for="SoHieu" maxlength="100" placeholder="Ví dụ: ABC-2026-001" />
-                        <span asp-validation-for="SoHieu" class="field-error"></span>
+                        <input asp-for="SoHieu" maxlength="100" placeholder="Ví dụ: ABC-2026-001" aria-describedby="certificate-number-hint certificate-number-error" />
+                        <p id="certificate-number-hint" class="form-hint">Ghi số hiệu hoặc mã chứng chỉ nếu có.</p>
+                        <span asp-validation-for="SoHieu" id="certificate-number-error" class="field-error"></span>
                     </div>
                     <div class="compact-resume-field">
                         <label asp-for="NoiCap"></label>
-                        <input asp-for="NoiCap" maxlength="200" placeholder="Ví dụ: Trung tâm đào tạo ABC" />
-                        <span asp-validation-for="NoiCap" class="field-error"></span>
+                        <input asp-for="NoiCap" maxlength="200" placeholder="Ví dụ: Trung tâm đào tạo ABC" aria-describedby="certificate-issuer-hint certificate-issuer-error" />
+                        <p id="certificate-issuer-hint" class="form-hint">Nhập tên đơn vị hoặc tổ chức cấp chứng chỉ.</p>
+                        <span asp-validation-for="NoiCap" id="certificate-issuer-error" class="field-error"></span>
                     </div>
                     <div class="compact-resume-field">
                         <label asp-for="NgayCap"></label>
-                        <input asp-for="NgayCap" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" />
-                        <span asp-validation-for="NgayCap" class="field-error"></span>
+                        <input asp-for="NgayCap" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" aria-describedby="certificate-issued-hint certificate-issued-error" />
+                        <p id="certificate-issued-hint" class="form-hint">Ngày / tháng / năm, ví dụ: 15/06/2025.</p>
+                        <span asp-validation-for="NgayCap" id="certificate-issued-error" class="field-error"></span>
                     </div>
                     <div class="compact-resume-field">
                         <label asp-for="NgayHetHan"></label>
-                        <input asp-for="NgayHetHan" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" aria-describedby="certificate-expiry-hint" />
-                        <p id="certificate-expiry-hint" class="form-hint">Để trống nếu chứng chỉ không có ngày hết hạn.</p>
-                        <span asp-validation-for="NgayHetHan" class="field-error"></span>
+                        <input asp-for="NgayHetHan" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" aria-describedby="certificate-expiry-hint certificate-expiry-error" />
+                        <p id="certificate-expiry-hint" class="form-hint">Phải sau ngày cấp. Để trống nếu chứng chỉ không có ngày hết hạn.</p>
+                        <span asp-validation-for="NgayHetHan" id="certificate-expiry-error" class="field-error"></span>
                     </div>
                 </div>
 
                 <div class="form-actions">
                     <a class="outline-button" asp-action="Certificates" asp-route-id="@Model.MaHoSo">Hủy</a>
-                    <button class="button" type="submit">Lưu chứng chỉ</button>
+                    <button class="button" type="submit" disabled="@(certificates.Count == 0)">Lưu chứng chỉ</button>
                 </div>
             </form>
         </div>

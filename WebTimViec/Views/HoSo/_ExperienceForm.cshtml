@@ -47,7 +47,7 @@
             <div class="compact-resume-field">
                 <label asp-for="DenNgay">Ngày kết thúc</label>
                 <input asp-for="DenNgay" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" aria-describedby="experience-end-hint" />
-                <p id="experience-end-hint" class="form-hint">Để trống nếu bạn vẫn đang làm.</p>
+                <p id="experience-end-hint" class="form-hint">Phải sau ngày bắt đầu. Để trống nếu bạn vẫn đang làm.</p>
                 <span asp-validation-for="DenNgay" class="field-error"></span>
             </div>
         </div>
