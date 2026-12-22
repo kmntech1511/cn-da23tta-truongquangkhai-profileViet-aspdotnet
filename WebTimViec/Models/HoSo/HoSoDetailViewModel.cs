@@ -1,3 +1,5 @@
+using WebTimViec.Models.Entities;
+
 namespace WebTimViec.Models.HoSo;
 
 public class HoSoDetailViewModel
@@ -22,6 +24,58 @@ public class HoSoDetailViewModel
     public List<CredentialDetailViewModel> BangCaps { get; set; } = [];
     public List<CredentialDetailViewModel> ChungChis { get; set; } = [];
     public List<string> NganhNghes { get; set; } = [];
+
+    // Both CV pages use the same mapping so full public content matches the owner's CV.
+    public static HoSoDetailViewModel FromResume(HoSoTimViec resume, bool isPublicView = false)
+    {
+        bool full = !isPublicView || resume.CongKhaiChiTiet;
+        var user = resume.MaNguoiDungNavigation;
+        return new HoSoDetailViewModel
+        {
+            MaHoSo = resume.MaHoSo,
+            IsPublicView = isPublicView,
+            ShowAdditionalSections = full,
+            HoTen = user.HoTen,
+            AvatarUrl = user.AnhDaiDienSmall,
+            Email = full ? user.Email : string.Empty,
+            Sdt = full ? user.Sdt : null,
+            TieuDe = resume.TieuDe,
+            GioiThieuBanThan = resume.GioiThieuBanThan,
+            MucTieuNgheNghiep = full ? resume.MucTieuNgheNghiep : null,
+            HinhThucLamViec = resume.HinhThucLamViec,
+            MucLuongMongMuon = full ? resume.MucLuongMongMuon : null,
+            DiaDiemMongMuon = resume.DiaDiemMongMuon,
+            NgayTao = full ? resume.NgayTao : default,
+            NgayCapNhat = full ? resume.NgayCapNhat : null,
+            KinhNghiems = full ? resume.KinhNghiemLamViecs.OrderByDescending(x => x.TuNgay)
+                .Select(x => new ExperienceDetailViewModel
+                {
+                    ChucDanh = x.ChucDanh, TenCongTy = x.TenCongTy, DiaDiem = x.DiaDiemLamViec,
+                    TuNgay = x.TuNgay, DenNgay = x.DenNgay, MoTa = x.MoTaCongViec
+                }).ToList() : [],
+            KyNangs = resume.CoKyNangs.Where(x => full || x.MaKyNangNavigation.TrangThai)
+                .OrderBy(x => x.MaKyNangNavigation.TenKyNang)
+                .Select(x => new SkillDetailViewModel
+                {
+                    TenKyNang = x.MaKyNangNavigation.TenKyNang,
+                    MucDo = full ? x.MucDo : null,
+                    SoNamSuDung = full ? x.SoNamSuDung : null
+                }).ToList(),
+            BangCaps = full ? resume.CoBangCaps.OrderByDescending(x => x.NamTotNghiep).ThenBy(x => x.MaBangCap)
+                .Select(x => new CredentialDetailViewModel
+                {
+                    Ten = x.MaBangCapNavigation.TenBangCap, PhuDe = x.MaBangCapNavigation.CapDo,
+                    NoiCap = x.TruongDaoTao, ChuyenNganh = x.ChuyenNganh, NamTotNghiep = x.NamTotNghiep
+                }).ToList() : [],
+            ChungChis = full ? resume.DatChungChis.OrderByDescending(x => x.NgayCap).ThenBy(x => x.MaChungChi)
+                .Select(x => new CredentialDetailViewModel
+                {
+                    Ten = x.MaChungChiNavigation.TenChungChi, PhuDe = x.MaChungChiNavigation.LoaiChungChi,
+                    NoiCap = x.NoiCap, NgayCap = x.NgayCap, NgayHetHan = x.NgayHetHan
+                }).ToList() : [],
+            NganhNghes = full ? resume.MaNganhs.OrderBy(x => x.TenNganh).Select(x => x.TenNganh).ToList() : []
+        };
+    }
 }
 
 public class ExperienceDetailViewModel

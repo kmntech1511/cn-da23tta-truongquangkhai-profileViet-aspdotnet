@@ -1,7 +1,14 @@
 @model WebTimViec.Models.HoSo.HoSoDetailViewModel
-@{ ViewData["Title"] = "Chi tiết hồ sơ"; }
+@{
+    ViewData["Title"] = Model.TieuDe;
+    bool showFullContent = !Model.IsPublicView || Model.ShowAdditionalSections;
+    bool showMain = showFullContent || !string.IsNullOrWhiteSpace(Model.GioiThieuBanThan)
+        || (Model.ShowAdditionalSections && (!string.IsNullOrWhiteSpace(Model.MucTieuNgheNghiep) || Model.KinhNghiems.Count > 0));
+    bool showSide = showFullContent || Model.KyNangs.Count > 0
+        || (Model.ShowAdditionalSections && (Model.BangCaps.Count > 0 || Model.ChungChis.Count > 0 || Model.NganhNghes.Count > 0));
+}
 <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
-<section class="profile-page">
+<section class="profile-page candidate-resume">
     <div class="container detail-container">
         <div class="detail-actions">
             @if (Model.IsPublicView)
@@ -19,215 +26,252 @@
                 <div class="detail-avatar" aria-hidden="true">
                     @if (!string.IsNullOrWhiteSpace(Model.AvatarUrl))
                     {
-                        <img src="@Model.AvatarUrl" alt="" width="82" height="82" />
+                        <img src="@Model.AvatarUrl" alt="" width="210" height="210" />
                     }
                     else
                     {
                         @Model.HoTen.FirstOrDefault()
                     }
                 </div>
-                <div>
+                <div class="detail-identity">
                     <span class="eyebrow">HỒ SƠ TÌM VIỆC</span>
                     <h1>@Model.TieuDe</h1>
                     <h2>@Model.HoTen</h2>
                     <div class="contact-line">
-                        @if (!Model.IsPublicView)
+                        @if (showFullContent)
                         {
-                            <span>✉ @Model.Email</span>
+                            @if (!string.IsNullOrWhiteSpace(Model.Email))
+                            {
+                                <a href="mailto:@Model.Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 6 9 7 9-7" /></svg> @Model.Email</a>
+                            }
                             @if (!string.IsNullOrWhiteSpace(Model.Sdt))
                             {
-                                <span>☎ @Model.Sdt</span>
+                                <a href="tel:@Model.Sdt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 3 3 5-3 3a18 18 0 0 0 6 6l3-3 5 3-1 4C10 23 1 14 3 4Z" /></svg> @Model.Sdt</a>
                             }
                         }
-                        @if (!string.IsNullOrWhiteSpace(Model.DiaDiemMongMuon) || !Model.IsPublicView)
+                        @if (!string.IsNullOrWhiteSpace(Model.DiaDiemMongMuon) || showFullContent)
                         {
-                            <span>⌖ @(Model.DiaDiemMongMuon ?? "Chưa cập nhật địa điểm")</span>
+                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.5" /></svg> @(string.IsNullOrWhiteSpace(Model.DiaDiemMongMuon) ? "Chưa cập nhật địa điểm" : Model.DiaDiemMongMuon)</span>
                         }
                     </div>
                 </div>
             </header>
 
-            @if (!Model.IsPublicView || !string.IsNullOrWhiteSpace(Model.HinhThucLamViec))
+            @if (showFullContent || !string.IsNullOrWhiteSpace(Model.HinhThucLamViec))
             {
-                <div class="detail-meta">
-                    <span>@(Model.HinhThucLamViec ?? "Chưa cập nhật hình thức")</span>
-                    @if (!Model.IsPublicView)
+                <div class="detail-meta @(!showFullContent ? "detail-meta-public" : "")">
+                    <div><span class="cv-meta-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span><span>Hình thức làm việc</span><strong>@(string.IsNullOrWhiteSpace(Model.HinhThucLamViec) ? "Chưa cập nhật" : Model.HinhThucLamViec)</strong></div>
+                    @if (showFullContent)
                     {
                         @if (Model.MucLuongMongMuon is decimal salary)
                         {
-                            <span>Mức lương mong muốn: @salary.ToString("N0") VNĐ</span>
+                            <div><span class="cv-meta-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="15" rx="2" /><path d="M16 11h5v5h-5a2.5 2.5 0 0 1 0-5ZM3 9h18" /></svg></span><span>Mức lương mong muốn</span><strong>@salary.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) <small>VNĐ</small></strong></div>
                         }
-                        <span>Tạo ngày @Model.NgayTao.ToString("dd/MM/yyyy")</span>
+                        else
+                        {
+                            <div><span class="cv-meta-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="15" rx="2" /><path d="M16 11h5v5h-5a2.5 2.5 0 0 1 0-5ZM3 9h18" /></svg></span><span>Mức lương mong muốn</span><strong>Chưa cập nhật</strong></div>
+                        }
+                        <div><span class="cv-meta-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v5M17 3v5M3 11h18m-14 5h3m4 0h3" /></svg></span><span>@(Model.NgayCapNhat.HasValue ? "Cập nhật gần nhất" : "Ngày tạo hồ sơ")</span><strong>@((Model.NgayCapNhat ?? Model.NgayTao).ToString("dd/MM/yyyy"))</strong></div>
                     }
                 </div>
             }
 
-            <div class="detail-body">
-                <div class="detail-main">
-                    @if (!string.IsNullOrWhiteSpace(Model.GioiThieuBanThan))
-                    {
-                        <section class="detail-section">
-                            <h3>Giới thiệu bản thân</h3>
-                            <p class="pre-line">@Model.GioiThieuBanThan</p>
-                        </section>
-                    }
-                    @if (Model.ShowAdditionalSections && !string.IsNullOrWhiteSpace(Model.MucTieuNgheNghiep))
-                    {
-                        <section class="detail-section">
-                            <h3>Mục tiêu nghề nghiệp</h3>
-                            <p class="pre-line">@Model.MucTieuNgheNghiep</p>
-                        </section>
-                    }
-                    @if (Model.ShowAdditionalSections)
-                    {
-                        <section class="detail-section">
-                            <div class="section-title-row">
-                                <h3>Kinh nghiệm làm việc</h3>
-                                @if (!Model.IsPublicView)
-                                {
-                                    <a asp-action="Experiences" asp-route-id="@Model.MaHoSo">Quản lý</a>
-                                }
-                            </div>
-                            @if (Model.KinhNghiems.Count == 0)
-                            {
-                                <p class="muted-text">Chưa cập nhật.</p>
-                            }
-                            else
-                            {
-                                @foreach (var item in Model.KinhNghiems)
-                                {
-                                    <div class="detail-item">
-                                        <h4>@item.ChucDanh</h4>
-                                        <strong>@item.TenCongTy</strong>
-                                        <small>@item.DiaDiem · @item.TuNgay.ToString("dd/MM/yyyy") – @(item.DenNgay?.ToString("dd/MM/yyyy") ?? "Hiện tại")</small>
-                                        @if (!string.IsNullOrWhiteSpace(item.MoTa))
-                                        {
-                                            <p class="pre-line">@item.MoTa</p>
-                                        }
-                                    </div>
-                                }
-                            }
-                        </section>
-                    }
-                </div>
-                <aside class="detail-side">
-                    @if (Model.ShowAdditionalSections || Model.KyNangs.Count > 0)
-                    {
-                        <section class="detail-section">
-                            <div class="section-title-row">
-                                <h3>Kỹ năng</h3>
-                                @if (!Model.IsPublicView)
-                                {
-                                    <a asp-action="Skills" asp-route-id="@Model.MaHoSo">Quản lý</a>
-                                }
-                            </div>
-                            @if (Model.KyNangs.Count == 0)
-                            {
-                                <p class="muted-text">Chưa cập nhật kỹ năng.</p>
-                            }
-                            else
-                            {
-                                <div class="detail-tags">
-                                    @foreach (var skill in Model.KyNangs)
+            <div class="detail-body @(!(showMain && showSide) ? "detail-single-column" : "")">
+                @if (showMain)
+                {
+                    <div class="detail-main">
+                        @if (showFullContent || !string.IsNullOrWhiteSpace(Model.GioiThieuBanThan))
+                        {
+                            <section class="detail-section cv-intro">
+                                <div class="section-title-row">
+                                    <h3><span class="cv-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.5" /><path d="M5 21v-3a7 7 0 0 1 14 0v3M3 3h3M18 3h3" /></svg></span>Giới thiệu bản thân</h3>
+                                    @if (!Model.IsPublicView) { <a asp-action="Edit" asp-route-id="@Model.MaHoSo">Chỉnh sửa</a> }
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(Model.GioiThieuBanThan)) { <p class="pre-line">@Model.GioiThieuBanThan</p> }
+                                else { <p class="muted-text">Thêm vài dòng giới thiệu thế mạnh và công việc bạn đang tìm kiếm.</p> }
+                            </section>
+                        }
+                        @if (Model.ShowAdditionalSections && (showFullContent || !string.IsNullOrWhiteSpace(Model.MucTieuNgheNghiep)))
+                        {
+                            <section class="detail-section cv-goal">
+                                <div class="section-title-row">
+                                    <h3><span class="cv-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><path d="m12 12 8-8M16 4h4v4" /></svg></span>Mục tiêu nghề nghiệp</h3>
+                                    @if (!Model.IsPublicView) { <a asp-action="Edit" asp-route-id="@Model.MaHoSo">Chỉnh sửa</a> }
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(Model.MucTieuNgheNghiep)) { <p class="pre-line">@Model.MucTieuNgheNghiep</p> }
+                                else { <p class="muted-text">Chia sẻ định hướng công việc và những giá trị bạn muốn đóng góp.</p> }
+                            </section>
+                        }
+                        @if (Model.ShowAdditionalSections && (showFullContent || Model.KinhNghiems.Count > 0))
+                        {
+                            <section class="detail-section">
+                                <div class="section-title-row">
+                                    <h3><span class="cv-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a22 22 0 0 0 18 0M10 13h4" /></svg></span>Kinh nghiệm làm việc</h3>
+                                    @if (!Model.IsPublicView)
                                     {
-                                        <span>
-                                            @skill.TenKyNang <small>@skill.MucDo</small>
-                                            @if (Model.IsPublicView && skill.SoNamSuDung is decimal years)
+                                        <a asp-action="Experiences" asp-route-id="@Model.MaHoSo">Quản lý</a>
+                                    }
+                                </div>
+                                @if (Model.KinhNghiems.Count == 0)
+                                {
+                                    <p class="muted-text">Bạn có thể bổ sung quá trình làm việc, thực tập hoặc các công việc đã tham gia.</p>
+                                }
+                                else
+                                {
+                                    @foreach (var item in Model.KinhNghiems)
+                                    {
+                                        <div class="detail-item">
+                                            <h4>@item.ChucDanh</h4>
+                                            <strong>@item.TenCongTy</strong>
+                                            <small class="experience-period">@item.TuNgay.ToString("dd/MM/yyyy") – @(item.DenNgay?.ToString("dd/MM/yyyy") ?? "Hiện tại")</small>
+                                            @if (!string.IsNullOrWhiteSpace(item.DiaDiem)) { <small>@item.DiaDiem</small> }
+                                            @if (!string.IsNullOrWhiteSpace(item.MoTa))
                                             {
-                                                <small>· @years.ToString("0.##") năm</small>
+                                                <p class="pre-line">@item.MoTa</p>
                                             }
-                                        </span>
+                                        </div>
                                     }
-                                </div>
-                            }
-                        </section>
-                    }
-                    @if (Model.ShowAdditionalSections)
-                    {
-                        <section class="detail-section">
-                            <div class="section-title-row">
-                                <h3>Bằng cấp</h3>
-                                @if (!Model.IsPublicView)
-                                {
-                                    <a asp-action="Degrees" asp-route-id="@Model.MaHoSo">Quản lý</a>
                                 }
-                            </div>
-                            @if (Model.BangCaps.Count == 0)
-                            {
-                                <p class="muted-text">Chưa cập nhật.</p>
-                            }
-                            else
-                            {
-                                @foreach (var item in Model.BangCaps)
-                                {
-                                    <div class="compact-item">
-                                        <strong>@item.Ten</strong>
-                                        @if (!string.IsNullOrWhiteSpace(item.NoiCap))
-                                        {
-                                            <span>@item.NoiCap</span>
-                                        }
-                                        <span>@item.ChuyenNganh @(item.NamTotNghiep is int year ? $"· {year}" : null)</span>
-                                    </div>
-                                }
-                            }
-                        </section>
-
-                        <section class="detail-section">
-                            <div class="section-title-row">
-                                <h3>Chứng chỉ</h3>
-                                @if (!Model.IsPublicView)
-                                {
-                                    <a asp-action="Certificates" asp-route-id="@Model.MaHoSo">Quản lý</a>
-                                }
-                            </div>
-                            @if (Model.ChungChis.Count == 0)
-                            {
-                                <p class="muted-text">Chưa cập nhật.</p>
-                            }
-                            else
-                            {
-                                @foreach (var item in Model.ChungChis)
-                                {
-                                    <div class="compact-item">
-                                        <strong>@item.Ten</strong>
-                                        <span>@(item.NoiCap ?? "Chưa cập nhật nơi cấp")</span>
-                                        @if (item.NgayCap is DateOnly issued)
-                                        {
-                                            <span>Ngày cấp: @issued.ToString("dd/MM/yyyy")</span>
-                                        }
-                                        @if (item.NgayHetHan is DateOnly expires)
-                                        {
-                                            <span>Hết hạn: @expires.ToString("dd/MM/yyyy")</span>
-                                        }
-                                    </div>
-                                }
-                            }
-                        </section>
-
-                        <section class="detail-section">
-                            <div class="section-title-row">
-                                <h3>Ngành nghề mong muốn</h3>
-                                @if (!Model.IsPublicView)
-                                {
-                                    <a asp-action="Industries" asp-route-id="@Model.MaHoSo">Quản lý</a>
-                                }
-                            </div>
-                            @if (Model.NganhNghes.Count == 0)
-                            {
-                                <p class="muted-text">Chưa cập nhật ngành nghề.</p>
-                            }
-                            else
-                            {
-                                <div class="detail-tags">
-                                    @foreach (var industry in Model.NganhNghes)
+                            </section>
+                        }
+                    </div>
+                }
+                @if (showSide)
+                {
+                    <aside class="detail-side">
+                        @if ((showFullContent && Model.ShowAdditionalSections) || Model.KyNangs.Count > 0)
+                        {
+                            <section class="detail-section">
+                                <div class="section-title-row">
+                                    <h3><span class="cv-section-icon cv-icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 2.6 5.6L21 9.5l-4.5 4.4 1 6.3-5.5-3-5.5 3 1-6.3L3 9.5l6.4-.9Z" /></svg></span>Kỹ năng</h3>
+                                    @if (!Model.IsPublicView)
                                     {
-                                        <span>@industry</span>
+                                        <a asp-action="Skills" asp-route-id="@Model.MaHoSo">Quản lý</a>
                                     }
                                 </div>
+                                @if (Model.KyNangs.Count == 0)
+                                {
+                                    <p class="muted-text">Chưa cập nhật kỹ năng.</p>
+                                }
+                                else
+                                {
+                                    <div class="detail-tags">
+                                        @foreach (var skill in Model.KyNangs)
+                                        {
+                                            <span>
+                                                <strong>@skill.TenKyNang</strong>
+                                                @if (!string.IsNullOrWhiteSpace(skill.MucDo)) { <small>@skill.MucDo</small> }
+                                                @if (skill.SoNamSuDung is decimal years)
+                                                {
+                                                    <small>@years.ToString("0.##", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) năm sử dụng</small>
+                                                }
+                                            </span>
+                                        }
+                                    </div>
+                                }
+                            </section>
+                        }
+                        @if (Model.ShowAdditionalSections)
+                        {
+                            @if (showFullContent || Model.BangCaps.Count > 0)
+                            {
+                                <section class="detail-section">
+                                    <div class="section-title-row">
+                                        <h3><span class="cv-section-icon cv-icon-violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 9 10-5 10 5-10 5ZM6 11v6c4 3 8 3 12 0v-6M22 9v8" /></svg></span>Bằng cấp</h3>
+                                        @if (!Model.IsPublicView)
+                                        {
+                                            <a asp-action="Degrees" asp-route-id="@Model.MaHoSo">Quản lý</a>
+                                        }
+                                    </div>
+                                    @if (Model.BangCaps.Count == 0)
+                                    {
+                                        <p class="muted-text">Bổ sung bằng cấp và thông tin đào tạo nếu có.</p>
+                                    }
+                                    else
+                                    {
+                                        @foreach (var item in Model.BangCaps)
+                                        {
+                                            <div class="compact-item">
+                                                <strong>@item.Ten</strong>
+                                                @if (!string.IsNullOrWhiteSpace(item.NoiCap))
+                                                {
+                                                    <span>@item.NoiCap</span>
+                                                }
+                                                @if (!string.IsNullOrWhiteSpace(item.ChuyenNganh)) { <span>@item.ChuyenNganh</span> }
+                                                @if (item.NamTotNghiep is int year) { <span>Tốt nghiệp: @year</span> }
+                                            </div>
+                                        }
+                                    }
+                                </section>
                             }
-                        </section>
-                    }
-                </aside>
+
+                            @if (showFullContent || Model.ChungChis.Count > 0)
+                            {
+                                <section class="detail-section">
+                                    <div class="section-title-row">
+                                        <h3><span class="cv-section-icon cv-icon-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="9" r="6" /><path d="m8 14-2 8 6-3 6 3-2-8m-7-5 2 2 4-4" /></svg></span>Chứng chỉ</h3>
+                                        @if (!Model.IsPublicView)
+                                        {
+                                            <a asp-action="Certificates" asp-route-id="@Model.MaHoSo">Quản lý</a>
+                                        }
+                                    </div>
+                                    @if (Model.ChungChis.Count == 0)
+                                    {
+                                        <p class="muted-text">Thêm chứng chỉ chuyên môn hoặc ngoại ngữ nếu có.</p>
+                                    }
+                                    else
+                                    {
+                                        @foreach (var item in Model.ChungChis)
+                                        {
+                                            <div class="compact-item">
+                                                <strong>@item.Ten</strong>
+                                                @if (!string.IsNullOrWhiteSpace(item.NoiCap)) { <span>@item.NoiCap</span> }
+                                                @if (item.NgayCap is DateOnly issued)
+                                                {
+                                                    <span>Ngày cấp: @issued.ToString("dd/MM/yyyy")</span>
+                                                }
+                                                @if (item.NgayHetHan is DateOnly expires)
+                                                {
+                                                    <span>Hết hạn: @expires.ToString("dd/MM/yyyy")</span>
+                                                }
+                                            </div>
+                                        }
+                                    }
+                                </section>
+                            }
+
+                            @if (showFullContent || Model.NganhNghes.Count > 0)
+                            {
+                                <section class="detail-section">
+                                    <div class="section-title-row">
+                                        <h3><span class="cv-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="3" width="8" height="5" rx="1" /><rect x="2" y="16" width="8" height="5" rx="1" /><rect x="14" y="16" width="8" height="5" rx="1" /><path d="M12 8v4M6 16v-4h12v4" /></svg></span>Ngành nghề mong muốn</h3>
+                                        @if (!Model.IsPublicView)
+                                        {
+                                            <a asp-action="Industries" asp-route-id="@Model.MaHoSo">Quản lý</a>
+                                        }
+                                    </div>
+                                    @if (Model.NganhNghes.Count == 0)
+                                    {
+                                        <p class="muted-text">Chưa cập nhật ngành nghề.</p>
+                                    }
+                                    else
+                                    {
+                                        <div class="detail-tags">
+                                            @foreach (var industry in Model.NganhNghes)
+                                            {
+                                                <span>@industry</span>
+                                            }
+                                        </div>
+                                    }
+                                </section>
+                            }
+                        }
+                    </aside>
+                }
+                @if (!showMain && !showSide)
+                {
+                    <p class="muted-text">Hồ sơ này đang hiển thị thông tin cơ bản.</p>
+                }
             </div>
         </div>
     </div>

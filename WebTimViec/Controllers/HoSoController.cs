@@ -12,6 +12,35 @@ public class HoSoController(AppDbContext context) : Controller
 {
     [HttpPost]
     [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete(int id)
+    {
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int userId))
+        {
+            return Challenge();
+        }
+
+        var resume = await context.HoSoTimViecs.SingleOrDefaultAsync(x =>
+            x.MaHoSo == id && x.MaNguoiDung == userId && x.MaNguoiDungNavigation.TrangThai);
+        if (resume is null) return NotFound();
+
+        // The resume foreign keys cascade to its content and industry links.
+        // Shared catalogs and the user's other resumes are preserved.
+        context.HoSoTimViecs.Remove(resume);
+        try
+        {
+            await context.SaveChangesAsync();
+            TempData["SuccessMessage"] = "Đã xóa hồ sơ và nội dung liên quan. Liên kết công khai của hồ sơ này không còn hoạt động.";
+        }
+        catch (DbUpdateException)
+        {
+            TempData["ErrorMessage"] = "Chưa thể xóa hồ sơ. Vui lòng tải lại trang và thử lại.";
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> SetPublic(int id, bool congKhai, bool congKhaiChiTiet = false)
     {
         if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out int userId))
@@ -140,6 +169,7 @@ public class HoSoController(AppDbContext context) : Controller
     {
         int userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var user = await context.NguoiDungs
+            .AsSplitQuery()
             .Include(x => x.HoSoTimViecs)
                 .ThenInclude(x => x.CoKyNangs)
             .Include(x => x.HoSoTimViecs)
@@ -148,6 +178,8 @@ public class HoSoController(AppDbContext context) : Controller
                 .ThenInclude(x => x.CoBangCaps)
             .Include(x => x.HoSoTimViecs)
                 .ThenInclude(x => x.DatChungChis)
+            .Include(x => x.HoSoTimViecs)
+                .ThenInclude(x => x.MaNganhs)
             .FirstOrDefaultAsync(x => x.MaNguoiDung == userId);
 
         if (user is null)
@@ -178,7 +210,22 @@ public class HoSoController(AppDbContext context) : Controller
                     CongKhai = x.CongKhai,
                     CongKhaiChiTiet = x.CongKhaiChiTiet,
                     NgayTao = x.NgayTao,
-                    NgayCapNhat = x.NgayCapNhat ?? x.NgayTao
+                    NgayCapNhat = x.NgayCapNhat ?? x.NgayTao,
+                    SoKyNang = x.CoKyNangs.Count,
+                    SoKinhNghiem = x.KinhNghiemLamViecs.Count,
+                    SoBangCap = x.CoBangCaps.Count,
+                    SoChungChi = x.DatChungChis.Count,
+                    SoNganhNghe = x.MaNganhs.Count,
+                    TieuChiHoanThien =
+                    [
+                        new("Tiêu đề hồ sơ", 10, !string.IsNullOrWhiteSpace(x.TieuDe), nameof(Edit)),
+                        new("Giới thiệu bản thân", 20, !string.IsNullOrWhiteSpace(x.GioiThieuBanThan), nameof(Edit)),
+                        new("Mục tiêu nghề nghiệp", 15, !string.IsNullOrWhiteSpace(x.MucTieuNgheNghiep), nameof(Edit)),
+                        new("Địa điểm mong muốn", 10, !string.IsNullOrWhiteSpace(x.DiaDiemMongMuon), nameof(Edit)),
+                        new("Hình thức làm việc", 10, !string.IsNullOrWhiteSpace(x.HinhThucLamViec), nameof(Edit)),
+                        new("Ít nhất một kỹ năng", 20, x.CoKyNangs.Count > 0, nameof(Skills)),
+                        new("Ngành nghề mong muốn", 15, x.MaNganhs.Count > 0, nameof(Industries))
+                    ]
                 })
                 .ToList()
         };
@@ -191,6 +238,7 @@ public class HoSoController(AppDbContext context) : Controller
     {
         int userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
         var resume = await context.HoSoTimViecs
+            .AsSplitQuery()
             .Include(x => x.MaNguoiDungNavigation)
             .Include(x => x.KinhNghiemLamViecs)
             .Include(x => x.CoKyNangs).ThenInclude(x => x.MaKyNangNavigation)
@@ -201,42 +249,7 @@ public class HoSoController(AppDbContext context) : Controller
 
         if (resume is null) return NotFound();
 
-        var model = new HoSoDetailViewModel
-        {
-            MaHoSo = resume.MaHoSo,
-            HoTen = resume.MaNguoiDungNavigation.HoTen,
-            AvatarUrl = resume.MaNguoiDungNavigation.AnhDaiDienSmall,
-            Email = resume.MaNguoiDungNavigation.Email,
-            Sdt = resume.MaNguoiDungNavigation.Sdt,
-            TieuDe = resume.TieuDe,
-            GioiThieuBanThan = resume.GioiThieuBanThan,
-            MucTieuNgheNghiep = resume.MucTieuNgheNghiep,
-            HinhThucLamViec = resume.HinhThucLamViec,
-            MucLuongMongMuon = resume.MucLuongMongMuon,
-            DiaDiemMongMuon = resume.DiaDiemMongMuon,
-            NgayTao = resume.NgayTao,
-            NgayCapNhat = resume.NgayCapNhat,
-            KinhNghiems = resume.KinhNghiemLamViecs.OrderByDescending(x => x.TuNgay).Select(x => new ExperienceDetailViewModel
-            {
-                ChucDanh = x.ChucDanh, TenCongTy = x.TenCongTy, DiaDiem = x.DiaDiemLamViec,
-                TuNgay = x.TuNgay, DenNgay = x.DenNgay, MoTa = x.MoTaCongViec
-            }).ToList(),
-            KyNangs = resume.CoKyNangs.OrderBy(x => x.MaKyNangNavigation.TenKyNang).Select(x => new SkillDetailViewModel
-            {
-                TenKyNang = x.MaKyNangNavigation.TenKyNang, MucDo = x.MucDo, SoNamSuDung = x.SoNamSuDung
-            }).ToList(),
-            BangCaps = resume.CoBangCaps.Select(x => new CredentialDetailViewModel
-            {
-                Ten = x.MaBangCapNavigation.TenBangCap, PhuDe = x.MaBangCapNavigation.CapDo,
-                NoiCap = x.TruongDaoTao, ChuyenNganh = x.ChuyenNganh, NamTotNghiep = x.NamTotNghiep
-            }).ToList(),
-            ChungChis = resume.DatChungChis.Select(x => new CredentialDetailViewModel
-            {
-                Ten = x.MaChungChiNavigation.TenChungChi, PhuDe = x.MaChungChiNavigation.LoaiChungChi,
-                NoiCap = x.NoiCap, NgayCap = x.NgayCap, NgayHetHan = x.NgayHetHan
-            }).ToList(),
-            NganhNghes = resume.MaNganhs.OrderBy(x => x.TenNganh).Select(x => x.TenNganh).ToList()
-        };
+        var model = HoSoDetailViewModel.FromResume(resume);
 
         return View(model);
     }

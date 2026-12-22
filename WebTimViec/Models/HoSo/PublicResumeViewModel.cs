@@ -13,13 +13,3 @@ public class PublicResumeViewModel
     public string? TruongDaoTao { get; init; }
     public List<string> ChungChiTomTat { get; init; } = [];
 }
-
-public class PublicResumeSections
-{
-    public string? MucTieuNgheNghiep { get; init; }
-    public List<ExperienceDetailViewModel> KinhNghiems { get; init; } = [];
-    public List<SkillDetailViewModel> KyNangs { get; init; } = [];
-    public List<CredentialDetailViewModel> BangCaps { get; init; } = [];
-    public List<CredentialDetailViewModel> ChungChis { get; init; } = [];
-    public List<string> NganhNghes { get; init; } = [];
-}

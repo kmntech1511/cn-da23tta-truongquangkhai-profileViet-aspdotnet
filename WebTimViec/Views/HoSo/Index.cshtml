@@ -1,20 +1,31 @@
 @model WebTimViec.Models.HoSo.HoSoDashboardViewModel
 @{
     ViewData["Title"] = "Hồ sơ của tôi";
+    var bestResume = Model.HoSoHoanThienNhat;
+    int completion = bestResume?.PhanTramHoanThien ?? 0;
 }
 
 <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
 
-<section class="profile-page">
+<section class="profile-page resume-dashboard">
     <div class="container">
         <div class="profile-heading">
             <div>
                 <span class="eyebrow">KHU VỰC CÁ NHÂN</span>
                 <h1>Hồ sơ của tôi</h1>
-                <p>Quản lý thông tin và hồ sơ tìm việc của bạn.</p>
+                <p>Hoàn thiện hồ sơ, giới thiệu thế mạnh và chủ động chia sẻ cơ hội.</p>
             </div>
             <a class="button" asp-action="Create">+ Tạo hồ sơ mới</a>
         </div>
+
+        @if (TempData["SuccessMessage"] is string successMessage)
+        {
+            <div class="dashboard-notice" role="status">@successMessage</div>
+        }
+        @if (TempData["ErrorMessage"] is string errorMessage)
+        {
+            <div class="dashboard-notice dashboard-notice-error" role="alert">@errorMessage</div>
+        }
 
         <div class="profile-overview">
             <div class="profile-user-card">
@@ -28,36 +39,46 @@
                         @Model.HoTen.FirstOrDefault()
                     }
                 </div>
-                <div>
+                <div class="dashboard-user-info">
+                    <span class="dashboard-card-label">THÔNG TIN CÁ NHÂN</span>
                     <h2>@Model.HoTen</h2>
                     <p>@Model.Email</p>
-                    <small>@(Model.Sdt ?? "Chưa cập nhật số điện thoại")</small>
+                    <small>@(string.IsNullOrWhiteSpace(Model.Sdt) ? "Chưa cập nhật số điện thoại" : Model.Sdt)</small>
                 </div>
-                <a class="outline-button" asp-controller="Account" asp-action="EditProfile">Chỉnh sửa</a>
+                <a class="outline-button" asp-controller="Account" asp-action="EditProfile">Sửa thông tin</a>
             </div>
-            <div class="completion-card">
+            <div class="completion-card @(completion == 100 ? "completion-finished" : "")">
                 <div class="completion-top">
                     <strong>Mức độ hoàn thiện</strong>
-                    <b>@(Model.SoHoSo > 0 ? "60%" : "20%")</b>
+                    <b>@completion<span>%</span></b>
                 </div>
-                <div class="progress-track">
-                    <span style="width: @(Model.SoHoSo > 0 ? "60%" : "20%")"></span>
+                <div class="progress-track" role="progressbar" aria-label="Mức độ hoàn thiện hồ sơ tốt nhất" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@completion">
+                    <span style="width: @completion%"></span>
                 </div>
-                <p>@(Model.SoHoSo > 0 ? "Hãy bổ sung thêm thông tin để hồ sơ nổi bật hơn." : "Tạo hồ sơ đầu tiên để bắt đầu hành trình.")</p>
+                @if (bestResume is not null)
+                {
+                    <p class="completion-resume-name">Hồ sơ hoàn thiện nhất: <strong>@bestResume.TieuDe</strong></p>
+                    <a class="dashboard-text-link" href="#resume-@bestResume.MaHoSo">@(completion == 100 ? "Đã đủ nội dung nền tảng · Xem hồ sơ ↓" : "Xem các mục cần bổ sung ↓")</a>
+                }
+                else
+                {
+                    <p>Bắt đầu với hồ sơ đầu tiên. Tiến độ sẽ tăng khi bạn bổ sung nội dung.</p>
+                    <a class="dashboard-text-link" asp-action="Create">Tạo hồ sơ để bắt đầu →</a>
+                }
             </div>
         </div>
 
         <div class="profile-stats">
-            <div><span class="stat-icon blue">▣</span><strong>@Model.SoHoSo</strong><small>Hồ sơ tìm việc</small></div>
-            <div><span class="stat-icon green">✦</span><strong>@Model.SoKyNang</strong><small>Kỹ năng</small></div>
-            <div><span class="stat-icon orange">◷</span><strong>@Model.SoKinhNghiem</strong><small>Kinh nghiệm</small></div>
-            <div><span class="stat-icon purple">▤</span><strong>@(Model.SoBangCap + Model.SoChungChi)</strong><small>Bằng cấp & chứng chỉ</small></div>
+            <div><span class="stat-icon blue" aria-hidden="true">▣</span><strong>@Model.SoHoSo</strong><small>Hồ sơ đã tạo</small></div>
+            <div><span class="stat-icon green" aria-hidden="true">↗</span><strong>@Model.SoHoSoCongKhai</strong><small>Hồ sơ công khai</small></div>
+            <div><span class="stat-icon orange" aria-hidden="true">✦</span><strong>@Model.SoKyNang</strong><small>Kỹ năng trong các hồ sơ</small></div>
+            <div><span class="stat-icon purple" aria-hidden="true">▤</span><strong>@(Model.SoBangCap + Model.SoChungChi)</strong><small>Bằng cấp & chứng chỉ</small></div>
         </div>
 
         <section aria-labelledby="my-resumes-title">
             <div class="resume-section-heading">
                 <h2 id="my-resumes-title">Hồ sơ tìm việc</h2>
-                <p>Các hồ sơ bạn đã tạo và đang quản lý.</p>
+                <p>@Model.SoHoSo hồ sơ · Mỗi hồ sơ có tiến độ và nội dung riêng.</p>
             </div>
 
             @if (Model.HoSos.Count == 0)
@@ -75,52 +96,98 @@
                     @foreach (var resume in Model.HoSos)
                     {
                         bool isPublic = resume.CongKhai && resume.TrangThai;
-                        <article class="resume-card dashboard-resume">
-                            <div class="dashboard-resume-info">
-                                <span class="resume-status @(isPublic ? "" : "resume-status-private")">
-                                    @(isPublic ? (resume.CongKhaiChiTiet ? "Công khai đầy đủ" : "Công khai bản cơ bản") : "Riêng tư")
-                                </span>
-                                <h3>@resume.TieuDe</h3>
-                                <p>@(resume.DiaDiemMongMuon ?? "Chưa cập nhật địa điểm") · @(resume.HinhThucLamViec ?? "Chưa cập nhật hình thức")</p>
-                                <div class="resume-dates">
-                                    <span>Ngày tạo: @resume.NgayTao.ToString("dd/MM/yyyy HH:mm")</span>
-                                    <span>Cập nhật: @resume.NgayCapNhat.ToString("dd/MM/yyyy HH:mm")</span>
+                        <article class="resume-card dashboard-resume" id="resume-@resume.MaHoSo" aria-labelledby="resume-title-@resume.MaHoSo">
+                            <div class="dashboard-resume-header">
+                                <div class="dashboard-resume-info">
+                                    <span class="resume-status @(isPublic ? "" : "resume-status-private")">
+                                        @(!resume.TrangThai ? "Đang tạm ẩn" : isPublic ? (resume.CongKhaiChiTiet ? "Công khai đầy đủ" : "Công khai bản cơ bản") : "Riêng tư")
+                                    </span>
+                                    <h3 id="resume-title-@resume.MaHoSo">@resume.TieuDe</h3>
+                                    <p>@(string.IsNullOrWhiteSpace(resume.DiaDiemMongMuon) ? "Chưa cập nhật địa điểm" : resume.DiaDiemMongMuon) · @(string.IsNullOrWhiteSpace(resume.HinhThucLamViec) ? "Chưa cập nhật hình thức" : resume.HinhThucLamViec)</p>
+                                    <div class="resume-dates">
+                                        <span>Ngày tạo: @resume.NgayTao.ToString("dd/MM/yyyy HH:mm")</span>
+                                        <span>Cập nhật: @resume.NgayCapNhat.ToString("dd/MM/yyyy HH:mm")</span>
+                                    </div>
+                                </div>
+                                <div class="dashboard-resume-actions" role="group" aria-label="Quản lý hồ sơ">
+                                    <a class="outline-button dashboard-resume-primary" asp-action="Details" asp-route-id="@resume.MaHoSo">Xem hồ sơ</a>
+                                    <a class="outline-button" asp-action="Edit" asp-route-id="@resume.MaHoSo">Chỉnh sửa</a>
                                 </div>
                             </div>
 
-                            <div class="dashboard-resume-actions" role="group" aria-label="Quản lý hồ sơ">
-                                <a class="outline-button dashboard-resume-primary" asp-action="Details" asp-route-id="@resume.MaHoSo">Xem hồ sơ</a>
-                                <a class="outline-button" asp-action="Edit" asp-route-id="@resume.MaHoSo">Chỉnh sửa</a>
-                                @if (resume.TrangThai || resume.CongKhai)
-                                {
-                                    <form asp-action="SetPublic" asp-route-id="@resume.MaHoSo" method="post"
-                                          onsubmit="return this.elements.congKhai.value !== 'true' || confirm('Khách sẽ xem được ảnh đại diện, họ tên, thông tin CV, mục tiêu nghề nghiệp, kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề. Hãy kiểm tra nội dung trước khi công khai.');">
-                                        <input type="hidden" name="congKhai" value="@(resume.CongKhai ? "false" : "true")" />
-                                        <input type="hidden" name="congKhaiChiTiet" value="@(resume.CongKhai ? "false" : "true")" />
-                                        <button class="outline-button" type="submit">@(resume.CongKhai ? "Thu hồi" : "Công khai đầy đủ")</button>
-                                    </form>
-                                }
-                                @if (resume.CongKhai && resume.TrangThai)
-                                {
-                                    <a class="outline-button" asp-controller="Home" asp-action="PublicResume" asp-route-id="@resume.MaHoSo">Xem bản công khai</a>
-                                    <form asp-action="SetPublic" asp-route-id="@resume.MaHoSo" method="post"
-                                          onsubmit="return this.elements.congKhaiChiTiet.value !== 'true' || confirm('Khách sẽ xem được mục tiêu nghề nghiệp, kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề. Hãy kiểm tra nội dung trước khi công khai.');">
-                                        <input type="hidden" name="congKhai" value="true" />
-                                        <input type="hidden" name="congKhaiChiTiet" value="@(resume.CongKhaiChiTiet ? "false" : "true")" />
-                                        <button class="outline-button" type="submit">@(resume.CongKhaiChiTiet ? "Chỉ hiện bản cơ bản" : "Công khai đầy đủ")</button>
-                                    </form>
-                                }
-                            </div>
-
-                            <div class="dashboard-resume-sections">
-                                <h4>Bổ sung nội dung</h4>
-                                <div class="dashboard-resume-actions">
-                                    <a class="outline-button" asp-action="Experiences" asp-route-id="@resume.MaHoSo">Kinh nghiệm</a>
-                                    <a class="outline-button" asp-action="Skills" asp-route-id="@resume.MaHoSo">Kỹ năng</a>
-                                    <a class="outline-button" asp-action="Degrees" asp-route-id="@resume.MaHoSo">Bằng cấp</a>
-                                    <a class="outline-button" asp-action="Certificates" asp-route-id="@resume.MaHoSo">Chứng chỉ</a>
-                                    <a class="outline-button" asp-action="Industries" asp-route-id="@resume.MaHoSo">Ngành nghề</a>
+                            <div class="dashboard-resume-body">
+                                <div class="dashboard-resume-main">
+                                    <div class="dashboard-resume-sections">
+                                        <h4>Nội dung hồ sơ <span>Bấm vào từng mục để bổ sung hoặc quản lý</span></h4>
+                                        <div class="dashboard-content-grid">
+                                            <a asp-action="Experiences" asp-route-id="@resume.MaHoSo"><span>Kinh nghiệm</span><strong>@resume.SoKinhNghiem <small>mục</small></strong><span aria-hidden="true">→</span></a>
+                                            <a asp-action="Skills" asp-route-id="@resume.MaHoSo"><span>Kỹ năng</span><strong>@resume.SoKyNang <small>mục</small></strong><span aria-hidden="true">→</span></a>
+                                            <a asp-action="Degrees" asp-route-id="@resume.MaHoSo"><span>Bằng cấp</span><strong>@resume.SoBangCap <small>mục</small></strong><span aria-hidden="true">→</span></a>
+                                            <a asp-action="Certificates" asp-route-id="@resume.MaHoSo"><span>Chứng chỉ</span><strong>@resume.SoChungChi <small>mục</small></strong><span aria-hidden="true">→</span></a>
+                                            <a asp-action="Industries" asp-route-id="@resume.MaHoSo"><span>Ngành nghề</span><strong>@resume.SoNganhNghe <small>mục</small></strong><span aria-hidden="true">→</span></a>
+                                        </div>
+                                    </div>
+                                    <section class="dashboard-sharing" aria-label="Công khai và chia sẻ @resume.TieuDe">
+                                        <div class="sharing-heading"><h4>Công khai và chia sẻ</h4><span class="sharing-badge">@(isPublic ? "Đang công khai" : "Chưa công khai")</span></div>
+                                        <p>@(isPublic ? "Hồ sơ đang hiển thị cho khách truy cập. Bạn có thể xem bản công khai, đổi nội dung hiển thị hoặc thu hồi." : "Chỉ bạn xem được hồ sơ này. Công khai khi bạn sẵn sàng giới thiệu bản thân.")</p>
+                                        <div class="dashboard-resume-actions">
+                                            @if (resume.TrangThai || resume.CongKhai)
+                                            {
+                                                <form asp-action="SetPublic" asp-route-id="@resume.MaHoSo" method="post"
+                                                      onsubmit="return this.elements.congKhai.value !== 'true' || confirm('Công khai đầy đủ sẽ hiển thị toàn bộ nội dung CV, bao gồm email, số điện thoại, mức lương mong muốn, ngày tạo/cập nhật, kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề. Mọi người đều có thể xem qua liên kết. Bạn muốn tiếp tục?');">
+                                                    <input type="hidden" name="congKhai" value="@(resume.CongKhai ? "false" : "true")" />
+                                                    <input type="hidden" name="congKhaiChiTiet" value="@(resume.CongKhai ? "false" : "true")" />
+                                                    <button class="outline-button" type="submit">@(resume.CongKhai ? "Thu hồi" : "Công khai đầy đủ")</button>
+                                                </form>
+                                            }
+                                            @if (resume.CongKhai && resume.TrangThai)
+                                            {
+                                                <a class="outline-button" asp-controller="Home" asp-action="PublicResume" asp-route-id="@resume.MaHoSo">Xem bản công khai</a>
+                                                <form asp-action="SetPublic" asp-route-id="@resume.MaHoSo" method="post"
+                                                      onsubmit="return this.elements.congKhaiChiTiet.value !== 'true' || confirm('Công khai đầy đủ sẽ hiển thị toàn bộ nội dung CV, bao gồm email, số điện thoại, mức lương mong muốn, ngày tạo/cập nhật, kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề. Mọi người đều có thể xem qua liên kết. Bạn muốn tiếp tục?');">
+                                                    <input type="hidden" name="congKhai" value="true" />
+                                                    <input type="hidden" name="congKhaiChiTiet" value="@(resume.CongKhaiChiTiet ? "false" : "true")" />
+                                                    <button class="outline-button" type="submit">@(resume.CongKhaiChiTiet ? "Chỉ hiện bản cơ bản" : "Công khai đầy đủ")</button>
+                                                </form>
+                                            }
+                                        </div>
+                                    </section>
+                                    <div class="dashboard-delete-zone">
+                                        <div><strong>Xóa hồ sơ</strong><p>Xóa vĩnh viễn hồ sơ này cùng kinh nghiệm, kỹ năng, bằng cấp và chứng chỉ đã thêm. Các hồ sơ khác được giữ nguyên.</p></div>
+                                        <form asp-action="Delete" asp-route-id="@resume.MaHoSo" method="post" data-resume-title="@resume.TieuDe"
+                                              onsubmit="return confirm('Xóa vĩnh viễn hồ sơ “' + this.dataset.resumeTitle + '”?\n\nToàn bộ nội dung của hồ sơ sẽ bị xóa và liên kết công khai ngừng hoạt động. Thao tác này không thể hoàn tác.');">
+                                            <button class="outline-button dashboard-delete-button" type="submit" aria-label="Xóa hồ sơ @resume.TieuDe">Xóa hồ sơ</button>
+                                        </form>
+                                    </div>
                                 </div>
+                                <aside class="dashboard-resume-sidebar" aria-labelledby="progress-title-@resume.MaHoSo">
+                                    <div class="resume-completion @(resume.PhanTramHoanThien == 100 ? "completion-finished" : "")">
+                                        <div id="progress-title-@resume.MaHoSo"><span>Hoàn thiện hồ sơ</span><strong>@resume.PhanTramHoanThien%</strong></div>
+                                        <div class="progress-track" role="progressbar" aria-label="Mức độ hoàn thiện của @resume.TieuDe" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@resume.PhanTramHoanThien">
+                                            <span style="width: @resume.PhanTramHoanThien%"></span>
+                                        </div>
+                                    </div>
+                                    <details class="dashboard-checklist" open>
+                                        <summary>
+                                            <span>@(resume.PhanTramHoanThien == 100 ? "Đã đủ 7 mục nội dung nền tảng" : $"Còn {resume.TieuChiHoanThien.Count(x => !x.DaHoanThanh)} mục để hoàn thiện hồ sơ")</span>
+                                            <span class="checklist-summary-hint">Thu gọn / mở rộng</span>
+                                        </summary>
+                                        <ul>
+                                            @foreach (var item in resume.TieuChiHoanThien)
+                                            {
+                                                <li class="@(item.DaHoanThanh ? "checklist-done" : "")">
+                                                    <span class="checklist-indicator" aria-hidden="true">@(item.DaHoanThanh ? "✓" : "+")</span>
+                                                    <span class="checklist-item-name">@item.Ten <small>@(item.DaHoanThanh ? "Đã có" : "Chưa bổ sung") · @item.SoDiem điểm</small></span>
+                                                    @if (!item.DaHoanThanh)
+                                                    {
+                                                        <a asp-action="@item.Action" asp-route-id="@resume.MaHoSo" aria-label="Bổ sung @item.Ten cho @resume.TieuDe">Bổ sung →</a>
+                                                    }
+                                                </li>
+                                            }
+                                        </ul>
+                                        <p>100% nghĩa là đã có đủ các mục trên, không đánh giá chất lượng nội dung. Kinh nghiệm, bằng cấp, chứng chỉ, ảnh và mức lương là thông tin bổ sung tùy nhu cầu.</p>
+                                    </details>
+                                </aside>
                             </div>
                         </article>
                     }
