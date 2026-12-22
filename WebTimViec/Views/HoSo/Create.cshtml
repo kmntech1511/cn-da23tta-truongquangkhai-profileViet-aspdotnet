@@ -5,26 +5,29 @@
 
 <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
 
-<section class="profile-page compact-resume-page">
+<section class="profile-page compact-resume-page resume-editor">
     <div class="container form-page-container">
         <div class="profile-heading">
             <div>
+                <span class="eyebrow">HỒ SƠ TÌM VIỆC</span>
                 <h1>Tạo hồ sơ mới</h1>
                 <p>Chỉ cần nhập tiêu đề để bắt đầu. Bạn có thể bổ sung các mục khác sau.</p>
             </div>
+            <a class="outline-button" asp-action="Index">← Hồ sơ của tôi</a>
         </div>
 
         <div class="resume-form-card">
-            <form asp-action="Create" method="post" class="resume-form">
+            <form asp-action="Create" method="post" class="resume-form" data-resume-editor>
                 <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
 
                 <div class="form-section-title">
-                    <h2>Thông tin cơ bản</h2>
+                    <h2><span class="editor-step" aria-hidden="true">01</span> Thông tin cơ bản</h2>
+                    <p>Đặt tên hồ sơ và chọn công việc phù hợp với bạn.</p>
                 </div>
 
                 <div class="compact-resume-field">
                     <label asp-for="TieuDe">Tiêu đề hồ sơ <span class="compact-resume-required">(bắt buộc)</span></label>
-                    <input asp-for="TieuDe" placeholder="Ví dụ: Nhân viên hỗ trợ kỹ thuật" required aria-describedby="resume-title-error" />
+                    <input asp-for="TieuDe" maxlength="200" placeholder="Ví dụ: Nhân viên hỗ trợ kỹ thuật" required aria-describedby="resume-title-error" />
                     <span asp-validation-for="TieuDe" id="resume-title-error" class="field-error"></span>
                 </div>
 
@@ -42,19 +45,30 @@
                     </div>
                     <div class="compact-resume-field">
                         <label asp-for="DiaDiemMongMuon"></label>
-                        <input asp-for="DiaDiemMongMuon" placeholder="Ví dụ: Thành phố Hồ Chí Minh" />
-                        <span asp-validation-for="DiaDiemMongMuon" class="field-error"></span>
+                        <select asp-for="DiaDiemMongMuon" data-province-select aria-describedby="resume-location-hint resume-location-error">
+                            <option value="">Chưa xác định</option>
+                            @foreach (var province in WebTimViec.Models.HoSo.CreateHoSoViewModel.TinhThanh)
+                            {
+                                <option value="@province">@province</option>
+                            }
+                        </select>
+                        <p id="resume-location-hint" class="form-hint">Chọn tỉnh, thành nơi bạn muốn làm việc.</p>
+                        <span asp-validation-for="DiaDiemMongMuon" id="resume-location-error" class="field-error" aria-live="polite"></span>
                     </div>
                     <div class="compact-resume-field">
                         <label asp-for="MucLuongMongMuon">Mức lương mong muốn (VND)</label>
-                        <input asp-for="MucLuongMongMuon" type="number" min="0" step="1" placeholder="Ví dụ: 10000000" aria-describedby="resume-salary-hint" />
-                        <p id="resume-salary-hint" class="form-hint">Để trống nếu muốn thỏa thuận.</p>
-                        <span asp-validation-for="MucLuongMongMuon" class="field-error"></span>
+                        <div class="editor-money-field">
+                            <input asp-for="MucLuongMongMuon" asp-format="{0:0}" type="text" inputmode="numeric" maxlength="23" data-salary-input placeholder="Ví dụ: 10.000.000" aria-describedby="resume-salary-hint resume-salary-error" />
+                            <span aria-hidden="true">VND</span>
+                        </div>
+                        <p id="resume-salary-hint" class="form-hint">Tự phân cách hàng nghìn. Để trống nếu muốn thỏa thuận.</p>
+                        <span asp-validation-for="MucLuongMongMuon" id="resume-salary-error" class="field-error" aria-live="polite"></span>
                     </div>
                 </div>
 
                 <div class="form-section-title compact-resume-summary">
-                    <h2>Giới thiệu và định hướng</h2>
+                    <h2><span class="editor-step" aria-hidden="true">02</span> Giới thiệu và định hướng</h2>
+                    <p>Giúp nhà tuyển dụng hiểu thế mạnh và mục tiêu của bạn.</p>
                 </div>
                 <div class="compact-resume-grid">
                     <div class="compact-resume-field">

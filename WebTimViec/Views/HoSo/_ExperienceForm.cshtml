@@ -1,34 +1,47 @@
 @model WebTimViec.Models.HoSo.KinhNghiemViewModel
 <div class="resume-form-card">
-    <form asp-action="@(Model.MaKinhNghiem == 0 ? "AddExperience" : "EditExperience")" method="post" class="resume-form">
+    <form asp-action="@(Model.MaKinhNghiem == 0 ? "AddExperience" : "EditExperience")" method="post" class="resume-form" data-resume-editor>
         <input asp-for="MaHoSo" type="hidden" />
         <input asp-for="MaKinhNghiem" type="hidden" />
         <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
         <div class="form-section-title">
-            <h2>Thông tin công việc</h2>
+            <h2><span class="editor-step" aria-hidden="true">01</span> Thông tin công việc</h2>
             <p>Chức danh, tên công ty và ngày bắt đầu là bắt buộc.</p>
         </div>
         <div class="compact-resume-grid">
             <div class="compact-resume-field">
-                <label asp-for="ChucDanh"></label>
-                <input asp-for="ChucDanh" placeholder="Ví dụ: Nhân viên kinh doanh" required />
+                <label asp-for="ChucDanh">Chức danh <span class="compact-resume-required">(bắt buộc)</span></label>
+                <input asp-for="ChucDanh" maxlength="150" placeholder="Ví dụ: Nhân viên Hành chính – Nhân sự" required />
                 <span asp-validation-for="ChucDanh" class="field-error"></span>
             </div>
             <div class="compact-resume-field">
-                <label asp-for="TenCongTy"></label>
-                <input asp-for="TenCongTy" placeholder="Ví dụ: Công ty ABC" required />
+                <label asp-for="TenCongTy">Tên công ty <span class="compact-resume-required">(bắt buộc)</span></label>
+                <input asp-for="TenCongTy" maxlength="200" placeholder="Ví dụ: Công ty TNHH An Việt" required />
                 <span asp-validation-for="TenCongTy" class="field-error"></span>
             </div>
         </div>
         <div class="compact-resume-grid compact-resume-preferences">
             <div class="compact-resume-field">
                 <label asp-for="DiaDiemLamViec"></label>
-                <input asp-for="DiaDiemLamViec" placeholder="Ví dụ: Thành phố Hồ Chí Minh" />
-                <span asp-validation-for="DiaDiemLamViec" class="field-error"></span>
+                <select asp-for="DiaDiemLamViec" data-province-select aria-describedby="experience-location-hint experience-location-error">
+                    <option value="">Chưa xác định</option>
+                    @if (!string.IsNullOrWhiteSpace(Model.DiaDiemLamViec)
+                        && !WebTimViec.Models.HoSo.CreateHoSoViewModel.TinhThanh.Contains(Model.DiaDiemLamViec))
+                    {
+                        <option value="@Model.DiaDiemLamViec" data-legacy-location>Địa điểm cũ: @Model.DiaDiemLamViec — hãy chọn lại</option>
+                    }
+                    @foreach (var province in WebTimViec.Models.HoSo.CreateHoSoViewModel.TinhThanh)
+                    {
+                        <option value="@province">@province</option>
+                    }
+                </select>
+                <p id="experience-location-hint" class="form-hint">@(!string.IsNullOrWhiteSpace(Model.DiaDiemLamViec) && !WebTimViec.Models.HoSo.CreateHoSoViewModel.TinhThanh.Contains(Model.DiaDiemLamViec) ? "Địa điểm cũ ngoài danh sách hiện hành. Vui lòng chọn lại tỉnh, thành phù hợp." : "Chọn tỉnh thành nơi bạn đã hoặc đang làm việc.")</p>
+                <span asp-validation-for="DiaDiemLamViec" id="experience-location-error" data-location-error class="field-error" aria-live="polite"></span>
             </div>
             <div class="compact-resume-field">
-                <label asp-for="TuNgay">Ngày bắt đầu</label>
-                <input asp-for="TuNgay" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" required />
+                <label asp-for="TuNgay">Ngày bắt đầu <span class="compact-resume-required">(bắt buộc)</span></label>
+                <input asp-for="TuNgay" type="text" asp-format="{0:dd'/'MM'/'yyyy}" placeholder="dd/mm/yyyy" maxlength="10" required aria-describedby="experience-start-hint" />
+                <p id="experience-start-hint" class="form-hint">Ngày / tháng / năm</p>
                 <span asp-validation-for="TuNgay" class="field-error"></span>
             </div>
             <div class="compact-resume-field">
@@ -38,14 +51,19 @@
                 <span asp-validation-for="DenNgay" class="field-error"></span>
             </div>
         </div>
+        <div class="form-section-title compact-resume-summary">
+            <h2><span class="editor-step" aria-hidden="true">02</span> Trách nhiệm và kết quả</h2>
+            <p>Ưu tiên những công việc và những đóng góp liên quan đến vị trí bạn ứng tuyển.</p>
+        </div>
         <div class="compact-resume-field">
             <label asp-for="MoTaCongViec">Mô tả công việc <span class="compact-resume-required">(không bắt buộc)</span></label>
-            <textarea asp-for="MoTaCongViec" rows="4" maxlength="1000" placeholder="Tóm tắt trách nhiệm chính và kết quả bạn đạt được."></textarea>
+            <textarea asp-for="MoTaCongViec" rows="5" maxlength="1000" placeholder="- Những nhiệm vụ chính mà bạn phụ trách.&#10;- Các công cụ hoặc quy trình bạn đã sử dụng.&#10;- Kết quả đạt được và kèm số liệu nếu có." aria-describedby="experience-description-hint"></textarea>
+            <p id="experience-description-hint" class="form-hint">Viết ngắn gọn theo từng dòng tối đa 1.000 ký tự và không bắt buộc.</p>
             <span asp-validation-for="MoTaCongViec" class="field-error"></span>
         </div>
         <div class="form-actions">
             <a class="outline-button" asp-action="Experiences" asp-route-id="@Model.MaHoSo">Hủy</a>
-            <button class="button" type="submit">Lưu kinh nghiệm</button>
+            <button class="button" type="submit">@(Model.MaKinhNghiem == 0 ? "Lưu kinh nghiệm" : "Lưu thay đổi")</button>
         </div>
     </form>
 </div>

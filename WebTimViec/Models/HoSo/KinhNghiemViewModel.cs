@@ -3,8 +3,17 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace WebTimViec.Models.HoSo;
 
-public class KinhNghiemViewModel
+public class KinhNghiemViewModel : IValidatableObject
 {
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        if (!string.IsNullOrWhiteSpace(DiaDiemLamViec)
+            && !CreateHoSoViewModel.TinhThanh.Contains(DiaDiemLamViec.Trim(), StringComparer.OrdinalIgnoreCase))
+        {
+            yield return new ValidationResult("Vui lòng chọn địa điểm trong danh sách 34 tỉnh, thành hiện hành.", [nameof(DiaDiemLamViec)]);
+        }
+    }
+
     public int MaKinhNghiem { get; set; }
     public int MaHoSo { get; set; }
 

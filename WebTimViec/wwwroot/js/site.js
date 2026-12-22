@@ -1,4 +1,202 @@
 document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-resume-editor]').forEach((form) => {
+        const salary = form.querySelector('[data-salary-input]');
+        if (salary) {
+            const salaryError = form.querySelector('#resume-salary-error');
+            const formatSalary = () => {
+                const raw = salary.value;
+                const caret = salary.selectionStart ?? raw.length;
+                const digitsBeforeCaret = raw.slice(0, caret).replace(/\D/g, '').length;
+                const validCharacters = /^[0-9.]*$/.test(raw);
+                const digits = raw.replace(/\./g, '').replace(/^0+(?=\d)/, '');
+                const message = !validCharacters ? 'Chỉ nhập số tiền nguyên, không âm.'
+                    : digits.length > 18 ? 'Mức lương tối đa 18 chữ số.' : '';
+                salary.setCustomValidity(message);
+                salaryError.textContent = message;
+                if (!validCharacters) return;
+                const formatted = digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                salary.value = formatted;
+                let position = 0;
+                let seen = 0;
+                while (position < formatted.length && seen < digitsBeforeCaret) {
+                    if (/\d/.test(formatted[position])) seen++;
+                    position++;
+                }
+                if (document.activeElement === salary) salary.setSelectionRange(position, position);
+            };
+            salary.addEventListener('input', formatSalary);
+            salary.addEventListener('paste', (event) => {
+                const pasted = event.clipboardData?.getData('text').trim();
+                if (!pasted) return;
+                event.preventDefault();
+                if (!/^(?:[0-9]+|[0-9]{1,3}(?:\.[0-9]{3})+)$/.test(pasted)) {
+                    salaryError.textContent = 'Dán số tiền nguyên, ví dụ 100000 hoặc 100.000.';
+                    return;
+                }
+                salary.setRangeText(pasted, salary.selectionStart, salary.selectionEnd, 'end');
+                formatSalary();
+            });
+            salary.addEventListener('beforeinput', (event) => {
+                const caret = salary.selectionStart;
+                if (caret !== salary.selectionEnd) return;
+                if (event.inputType === 'deleteContentBackward' && salary.value[caret - 1] === '.') {
+                    salary.setSelectionRange(caret - 1, caret - 1);
+                } else if (event.inputType === 'deleteContentForward' && salary.value[caret] === '.') {
+                    salary.setSelectionRange(caret + 1, caret + 1);
+                }
+            });
+            if (/^[0-9]*$/.test(salary.value)) formatSalary();
+        }
+
+        const select = form.querySelector('[data-province-select]');
+        if (!select) return;
+        const error = form.querySelector('[data-location-error]') || form.querySelector('#resume-location-error');
+        const options = [...select.options].filter(option => option.value && !option.hasAttribute('data-legacy-location'));
+        const fold = value => value.normalize('NFD').replace(/\p{M}/gu, '').replace(/[đĐ]/g, 'd').toLowerCase().trim().replace(/\s+/g, ' ');
+        const nameOnly = value => fold(value).replace(/^thanh pho /, '');
+        const id = select.id;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'province-picker';
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.id = id;
+        input.placeholder = 'Gõ để tìm tỉnh, thành';
+        input.autocomplete = 'off';
+        input.spellcheck = false;
+        input.setAttribute('role', 'combobox');
+        input.setAttribute('aria-autocomplete', 'list');
+        input.setAttribute('aria-expanded', 'false');
+        input.setAttribute('aria-controls', `${id}-suggestions`);
+        input.setAttribute('aria-describedby', select.getAttribute('aria-describedby'));
+        input.value = select.value;
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'province-toggle';
+        toggle.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>';
+        toggle.setAttribute('aria-label', 'Mở danh sách tỉnh, thành');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-controls', `${id}-suggestions`);
+        const list = document.createElement('div');
+        list.id = `${id}-suggestions`;
+        list.className = 'province-options';
+        list.setAttribute('role', 'listbox');
+        list.setAttribute('aria-label', 'Tỉnh, thành phố');
+        list.hidden = true;
+        const status = document.createElement('span');
+        status.className = 'province-status';
+        status.setAttribute('role', 'status');
+        let matches = [];
+        let active = -1;
+        let composing = false;
+        const close = () => {
+            list.hidden = true;
+            input.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Mở danh sách tỉnh, thành');
+            input.removeAttribute('aria-activedescendant');
+            active = -1;
+        };
+        const validateLocation = (showError = false) => {
+            const invalid = Boolean(input.value.trim()) && !options.some(option => option.value === select.value);
+            const message = invalid ? 'Hãy chọn một tỉnh, thành trong danh sách gợi ý.' : '';
+            input.setCustomValidity(message);
+            input.setAttribute('aria-invalid', String(invalid && (showError || Boolean(error.textContent))));
+            if (showError || !invalid) error.textContent = message;
+        };
+        const choose = (option) => {
+            select.value = option.value;
+            input.value = option.value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            validateLocation();
+            close();
+        };
+        const highlight = (index) => {
+            active = index;
+            [...list.children].forEach((item, i) => {
+                item.classList.toggle('is-active', i === active);
+                item.setAttribute('aria-selected', String(i === active));
+            });
+            if (active >= 0) {
+                const item = list.children[active];
+                input.setAttribute('aria-activedescendant', item.id);
+                item.scrollIntoView({ block: 'nearest' });
+            }
+        };
+        const render = (query = input.value) => {
+            const key = nameOnly(query);
+            matches = options.filter(option => nameOnly(option.value).includes(key)
+                || (key === 'thanh pho' && fold(option.value).startsWith('thanh pho '))
+                || (nameOnly(option.value) === 'ho chi minh' && ['hcm', 'tphcm', 'tp hcm'].includes(key)));
+            list.replaceChildren();
+            active = -1;
+            input.removeAttribute('aria-activedescendant');
+            matches.forEach((option, index) => {
+                const item = document.createElement('div');
+                item.id = `${id}-option-${index}`;
+                item.className = 'province-option';
+                item.setAttribute('role', 'option');
+                item.setAttribute('aria-selected', String(option.value === select.value));
+                item.textContent = option.textContent;
+                item.addEventListener('click', () => { choose(option); input.focus(); close(); });
+                list.append(item);
+            });
+            if (!matches.length) {
+                const empty = document.createElement('p');
+                empty.className = 'province-empty';
+                empty.textContent = 'Không tìm thấy tỉnh, thành phù hợp.';
+                list.append(empty);
+            }
+            list.hidden = false;
+            input.setAttribute('aria-expanded', 'true');
+            toggle.setAttribute('aria-expanded', 'true');
+            toggle.setAttribute('aria-label', 'Đóng danh sách tỉnh, thành');
+            status.textContent = `${matches.length} tỉnh, thành phù hợp`;
+        };
+        input.addEventListener('focus', () => render(select.value ? '' : input.value));
+        input.addEventListener('compositionstart', () => { composing = true; });
+        input.addEventListener('compositionend', () => { composing = false; select.value = ''; error.textContent = ''; render(); validateLocation(); });
+        input.addEventListener('input', () => {
+            select.value = '';
+            error.textContent = '';
+            if (!composing) render();
+            validateLocation();
+        });
+        input.addEventListener('keydown', (event) => {
+            if (composing || event.isComposing) return;
+            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                event.preventDefault();
+                if (list.hidden) render(select.value ? '' : input.value);
+                if (matches.length) highlight((active + (event.key === 'ArrowDown' ? 1 : (active < 0 ? 0 : -1)) + matches.length) % matches.length);
+            } else if (event.key === 'Enter' && !list.hidden && active >= 0) {
+                event.preventDefault();
+                choose(matches[active]);
+            } else if (event.key === 'Escape') {
+                event.preventDefault();
+                close();
+            }
+        });
+        input.addEventListener('blur', () => {
+            const exact = options.find(option => nameOnly(option.value) === nameOnly(input.value));
+            if (exact) choose(exact);
+            else if (!input.value.trim()) select.value = '';
+            validateLocation(true);
+            close();
+        });
+        list.addEventListener('mousedown', event => event.preventDefault());
+        toggle.addEventListener('mousedown', event => event.preventDefault());
+        toggle.addEventListener('click', () => {
+            const wasOpen = !list.hidden;
+            input.focus();
+            if (wasOpen) close(); else render(select.value ? '' : input.value);
+        });
+        form.addEventListener('submit', () => validateLocation(true));
+        select.id = `${id}-value`;
+        select.hidden = true;
+        select.before(wrapper);
+        wrapper.append(input, toggle, list, status);
+        validateLocation(Boolean(select.selectedOptions[0]?.hasAttribute('data-legacy-location')));
+    });
+
     const photoPicker = document.querySelector('.profile-photo-picker');
     if (photoPicker) {
         const photoInput = photoPicker.querySelector('input[type="file"]');

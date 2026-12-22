@@ -94,7 +94,7 @@ public class HoSoController(AppDbContext context) : Controller
             MucTieuNgheNghiep = model.MucTieuNgheNghiep?.Trim(),
             HinhThucLamViec = model.HinhThucLamViec?.Trim(),
             MucLuongMongMuon = model.MucLuongMongMuon,
-            DiaDiemMongMuon = model.DiaDiemMongMuon?.Trim(),
+            DiaDiemMongMuon = CreateHoSoViewModel.ChuanHoaDiaDiem(model.DiaDiemMongMuon),
             NgayTao = DateTime.Now,
             TrangThai = true
         });
@@ -124,7 +124,7 @@ public class HoSoController(AppDbContext context) : Controller
             MucTieuNgheNghiep = resume.MucTieuNgheNghiep,
             HinhThucLamViec = resume.HinhThucLamViec,
             MucLuongMongMuon = resume.MucLuongMongMuon,
-            DiaDiemMongMuon = resume.DiaDiemMongMuon
+            DiaDiemMongMuon = CreateHoSoViewModel.ChuanHoaDiaDiem(resume.DiaDiemMongMuon)
         });
     }
 
@@ -156,7 +156,7 @@ public class HoSoController(AppDbContext context) : Controller
         resume.MucTieuNgheNghiep = model.MucTieuNgheNghiep?.Trim();
         resume.HinhThucLamViec = model.HinhThucLamViec?.Trim();
         resume.MucLuongMongMuon = model.MucLuongMongMuon;
-        resume.DiaDiemMongMuon = model.DiaDiemMongMuon?.Trim();
+        resume.DiaDiemMongMuon = CreateHoSoViewModel.ChuanHoaDiaDiem(model.DiaDiemMongMuon);
         resume.NgayCapNhat = DateTime.Now;
 
         await context.SaveChangesAsync();
@@ -629,7 +629,7 @@ public class HoSoController(AppDbContext context) : Controller
             MaHoSo = model.MaHoSo,
             TenCongTy = model.TenCongTy.Trim(),
             ChucDanh = model.ChucDanh.Trim(),
-            DiaDiemLamViec = model.DiaDiemLamViec?.Trim(),
+            DiaDiemLamViec = CreateHoSoViewModel.ChuanHoaDiaDiem(model.DiaDiemLamViec),
             TuNgay = model.TuNgay,
             DenNgay = model.DenNgay,
             MoTaCongViec = model.MoTaCongViec?.Trim()
@@ -657,7 +657,7 @@ public class HoSoController(AppDbContext context) : Controller
             MaHoSo = experience.MaHoSo,
             TenCongTy = experience.TenCongTy,
             ChucDanh = experience.ChucDanh,
-            DiaDiemLamViec = experience.DiaDiemLamViec,
+            DiaDiemLamViec = CreateHoSoViewModel.ChuanHoaDiaDiem(experience.DiaDiemLamViec),
             TuNgay = experience.TuNgay,
             DenNgay = experience.DenNgay,
             MoTaCongViec = experience.MoTaCongViec
@@ -689,7 +689,7 @@ public class HoSoController(AppDbContext context) : Controller
 
         experience.TenCongTy = model.TenCongTy.Trim();
         experience.ChucDanh = model.ChucDanh.Trim();
-        experience.DiaDiemLamViec = model.DiaDiemLamViec?.Trim();
+        experience.DiaDiemLamViec = CreateHoSoViewModel.ChuanHoaDiaDiem(model.DiaDiemLamViec);
         experience.TuNgay = model.TuNgay;
         experience.DenNgay = model.DenNgay;
         experience.MoTaCongViec = model.MoTaCongViec?.Trim();

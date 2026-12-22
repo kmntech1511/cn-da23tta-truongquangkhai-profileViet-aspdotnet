@@ -5,10 +5,15 @@
 
 <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
 
-<section class="profile-page compact-resume-page">
+<section class="profile-page compact-resume-page resume-editor">
     <div class="container form-page-container">
         <div class="profile-heading">
-            <h1>Sửa kinh nghiệm</h1>
+            <div>
+                <span class="eyebrow">KINH NGHIỆM LÀM VIỆC</span>
+                <h1>Sửa kinh nghiệm</h1>
+                <p>Cập nhật vị trí, thời gian làm việc và những đóng góp của bạn.</p>
+            </div>
+            <a class="outline-button" asp-action="Experiences" asp-route-id="@Model.MaHoSo">← Danh sách kinh nghiệm</a>
         </div>
         <partial name="_ExperienceForm" model="Model" />
     </div>
