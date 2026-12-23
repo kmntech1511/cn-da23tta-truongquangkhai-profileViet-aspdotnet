@@ -160,7 +160,11 @@
                     };
                     <a class="category-card" asp-action="Index" asp-route-nhomNganh="@group.Id"
                        asp-fragment="public-resumes" aria-current="@(Model.SelectedGroup?.Id == group.Id ? "true" : null)">
-                        <span class="category-icon @iconColor" aria-hidden="true">
+                        @if (!string.IsNullOrWhiteSpace(group.ImageUrl))
+                        {
+                            <img class="category-photo" src="@Url.Content(group.ImageUrl)" alt="" width="480" height="320" loading="lazy" decoding="async" data-group-photo />
+                        }
+                        <span class="category-icon @iconColor" aria-hidden="true" hidden="@(!string.IsNullOrWhiteSpace(group.ImageUrl))">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                  stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="@iconPath" />
@@ -171,7 +175,6 @@
                         {
                             <small>@group.Description</small>
                         }
-                        <span class="arrow" aria-hidden="true">→</span>
                     </a>
                 }
             </div>

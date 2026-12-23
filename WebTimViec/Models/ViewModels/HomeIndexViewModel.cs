@@ -2,7 +2,7 @@ using WebTimViec.Models.HoSo;
 
 namespace WebTimViec.Models.ViewModels;
 
-public sealed record HomeIndustryGroup(int Id, string Name, string? Description);
+public sealed record HomeIndustryGroup(int Id, string Name, string? Description, string? ImageUrl = null);
 
 public sealed record HomeIndexViewModel(
     IReadOnlyList<HomeIndustryGroup> Groups,

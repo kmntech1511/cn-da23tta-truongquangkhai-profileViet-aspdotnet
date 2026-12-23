@@ -1,4 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('[data-group-photo]').forEach(photo => {
+        const showIcon = () => {
+            photo.hidden = true;
+            photo.closest('.category-card').querySelector('.category-icon').hidden = false;
+        };
+        photo.addEventListener('error', showIcon);
+        if (photo.complete && photo.naturalWidth === 0) showIcon();
+    });
+
     document.querySelectorAll('[data-admin-live-search]').forEach(searchForm => {
         const key = searchForm.dataset.adminLiveSearch;
         const resultsSelector = `[data-admin-live-results="${key}"]`;

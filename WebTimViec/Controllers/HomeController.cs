@@ -17,7 +17,7 @@ public class HomeController(AppDbContext context) : Controller
         var groups = await context.NhomNganhs.AsNoTracking()
             .Where(group => group.TrangThai)
             .OrderBy(group => group.TenNhomNganh)
-            .Select(group => new HomeIndustryGroup(group.MaNhomNganh, group.TenNhomNganh, group.MoTa))
+            .Select(group => new HomeIndustryGroup(group.MaNhomNganh, group.TenNhomNganh, group.MoTa, group.HinhAnhSmall))
             .ToListAsync(cancellationToken);
 
         var selectedGroup = groups.Find(group => group.Id == nhomNganh);

@@ -205,7 +205,7 @@ public class NhomNganhController(AppDbContext context, IWebHostEnvironment envir
             if (file is not null && extension is not null)
             {
                 var fileName = $"{Guid.NewGuid():N}{extension}";
-                var directory = Path.Combine(environment.WebRootPath, "uploads", "industry-groups");
+                var directory = Path.Combine(environment.WebRootPath, "uploads", "subject group");
                 Directory.CreateDirectory(directory);
                 savedPath = Path.Combine(directory, fileName);
                 await using (var output = System.IO.File.Create(savedPath))
@@ -213,7 +213,7 @@ public class NhomNganhController(AppDbContext context, IWebHostEnvironment envir
                     await file.CopyToAsync(output);
                 }
 
-                group.HinhAnhSmall = $"/uploads/industry-groups/{fileName}";
+                group.HinhAnhSmall = $"/uploads/subject%20group/{fileName}";
             }
 
             await context.SaveChangesAsync();
