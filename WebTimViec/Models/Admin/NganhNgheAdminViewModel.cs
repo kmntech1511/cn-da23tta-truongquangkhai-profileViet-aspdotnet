@@ -23,16 +23,8 @@ public class NganhNgheAdminViewModel
     public IFormFile? AnhTaiLen { get; set; }
 
     [StringLength(255)]
-    [Display(Name = "Ảnh nhỏ")]
+    [Display(Name = "Đường dẫn ảnh")]
     public string? HinhAnhSmall { get; set; }
-
-    [StringLength(255)]
-    [Display(Name = "Ảnh vừa")]
-    public string? HinhAnhMedium { get; set; }
-
-    [StringLength(255)]
-    [Display(Name = "Ảnh lớn")]
-    public string? HinhAnhLarge { get; set; }
 
     [Display(Name = "Đang hoạt động")]
     public bool TrangThai { get; set; } = true;

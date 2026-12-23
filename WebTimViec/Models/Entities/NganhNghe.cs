@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace WebTimViec.Models.Entities;
@@ -14,10 +14,6 @@ public partial class NganhNghe
     public string? MoTa { get; set; }
 
     public string? HinhAnhSmall { get; set; }
-
-    public string? HinhAnhMedium { get; set; }
-
-    public string? HinhAnhLarge { get; set; }
 
     public bool TrangThai { get; set; }
 

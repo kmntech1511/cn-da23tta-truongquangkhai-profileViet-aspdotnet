@@ -73,8 +73,6 @@ public class NganhNgheController(AppDbContext context, IWebHostEnvironment envir
             TenNganh = model.TenNganh.Trim(),
             MoTa = Clean(model.MoTa),
             HinhAnhSmall = Clean(model.HinhAnhSmall),
-            HinhAnhMedium = Clean(model.HinhAnhMedium),
-            HinhAnhLarge = Clean(model.HinhAnhLarge),
             TrangThai = model.TrangThai,
             NgayTao = DateTime.Now
         };
@@ -128,8 +126,6 @@ public class NganhNgheController(AppDbContext context, IWebHostEnvironment envir
         industry.TenNganh = model.TenNganh.Trim();
         industry.MoTa = Clean(model.MoTa);
         industry.HinhAnhSmall = Clean(model.HinhAnhSmall);
-        industry.HinhAnhMedium = Clean(model.HinhAnhMedium);
-        industry.HinhAnhLarge = Clean(model.HinhAnhLarge);
         industry.TrangThai = model.TrangThai;
 
         await SaveIndustryAsync(industry, model.AnhTaiLen, extension);
@@ -183,8 +179,7 @@ public class NganhNgheController(AppDbContext context, IWebHostEnvironment envir
     {
         ViewBag.NhomNganhs = await context.NhomNganhs
             .Where(x => x.TrangThai)
-            .OrderBy(x => x.ThuTuHienThi)
-            .ThenBy(x => x.TenNhomNganh)
+            .OrderBy(x => x.TenNhomNganh)
             .ToListAsync();
     }
 
@@ -195,8 +190,6 @@ public class NganhNgheController(AppDbContext context, IWebHostEnvironment envir
         TenNganh = industry.TenNganh,
         MoTa = industry.MoTa,
         HinhAnhSmall = industry.HinhAnhSmall,
-        HinhAnhMedium = industry.HinhAnhMedium,
-        HinhAnhLarge = industry.HinhAnhLarge,
         TrangThai = industry.TrangThai
     };
 

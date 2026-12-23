@@ -43,8 +43,6 @@ CREATE TABLE NguoiDung (
     NgaySinh          DATE          NULL,
     GioiTinh          NVARCHAR(10)  NULL,
     AnhDaiDienSmall   NVARCHAR(255) NULL,
-    AnhDaiDienMedium  NVARCHAR(255) NULL,
-    AnhDaiDienLarge   NVARCHAR(255) NULL,
     NgayDangKy        DATETIME2     NOT NULL CONSTRAINT DF_NguoiDung_NgayDangKy DEFAULT SYSDATETIME(),
     LanDangNhapCuoi   DATETIME2     NULL,
     TrangThai         BIT           NOT NULL CONSTRAINT DF_NguoiDung_TrangThai DEFAULT 1,
@@ -62,9 +60,6 @@ CREATE TABLE NhomNganh (
     TenNhomNganh    NVARCHAR(150) NOT NULL,
     MoTa            NVARCHAR(500) NULL,
     HinhAnhSmall    NVARCHAR(255) NULL,
-    HinhAnhMedium   NVARCHAR(255) NULL,
-    HinhAnhLarge    NVARCHAR(255) NULL,
-    ThuTuHienThi    INT           NOT NULL CONSTRAINT DF_NhomNganh_ThuTu DEFAULT 0,
     TrangThai       BIT           NOT NULL CONSTRAINT DF_NhomNganh_TrangThai DEFAULT 1,
     NgayTao         DATETIME2     NOT NULL CONSTRAINT DF_NhomNganh_NgayTao DEFAULT SYSDATETIME(),
     CONSTRAINT PK_NhomNganh PRIMARY KEY (MaNhomNganh),
@@ -79,8 +74,6 @@ CREATE TABLE NganhNghe (
     TenNganh        NVARCHAR(150) NOT NULL,
     MoTa            NVARCHAR(500) NULL,
     HinhAnhSmall    NVARCHAR(255) NULL,
-    HinhAnhMedium   NVARCHAR(255) NULL,
-    HinhAnhLarge    NVARCHAR(255) NULL,
     TrangThai       BIT           NOT NULL CONSTRAINT DF_NganhNghe_TrangThai DEFAULT 1,
     NgayTao         DATETIME2     NOT NULL CONSTRAINT DF_NganhNghe_NgayTao DEFAULT SYSDATETIME(),
     CONSTRAINT PK_NganhNghe PRIMARY KEY (MaNganh),
@@ -301,13 +294,13 @@ INSERT INTO VaiTro (TenVaiTro, MoTa) VALUES
     (N'NguoiTimViec', N'Người tìm việc: tạo và quản lý hồ sơ của mình');
 GO
 
-INSERT INTO NhomNganh (TenNhomNganh, MoTa, ThuTuHienThi) VALUES
-    (N'Công nghệ thông tin', N'Phát triển phần mềm, hạ tầng, dữ liệu, bảo mật', 1),
-    (N'Kinh doanh - Bán hàng', N'Kinh doanh, bán hàng, chăm sóc khách hàng', 2),
-    (N'Kế toán - Tài chính', N'Kế toán, kiểm toán, ngân hàng, tài chính', 3),
-    (N'Marketing - Truyền thông', N'Marketing, quảng cáo, nội dung, truyền thông', 4),
-    (N'Giáo dục - Đào tạo', N'Giảng dạy, đào tạo, nghiên cứu', 5),
-    (N'Cơ khí - Điện - Điện tử', N'Cơ khí chế tạo, điện công nghiệp, điện tử', 6);
+INSERT INTO NhomNganh (TenNhomNganh, MoTa) VALUES
+    (N'Công nghệ thông tin', N'Phát triển phần mềm, hạ tầng, dữ liệu, bảo mật'),
+    (N'Kinh doanh - Bán hàng', N'Kinh doanh, bán hàng, chăm sóc khách hàng'),
+    (N'Kế toán - Tài chính', N'Kế toán, kiểm toán, ngân hàng, tài chính'),
+    (N'Marketing - Truyền thông', N'Marketing, quảng cáo, nội dung, truyền thông'),
+    (N'Giáo dục - Đào tạo', N'Giảng dạy, đào tạo, nghiên cứu'),
+    (N'Cơ khí - Điện - Điện tử', N'Cơ khí chế tạo, điện công nghiệp, điện tử');
 GO
 
 INSERT INTO NganhNghe (MaNhomNganh, TenNganh, MoTa, HinhAnhSmall)

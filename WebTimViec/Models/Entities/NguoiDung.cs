@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 
 namespace WebTimViec.Models.Entities;
@@ -24,10 +24,6 @@ public partial class NguoiDung
     public string? GioiTinh { get; set; }
 
     public string? AnhDaiDienSmall { get; set; }
-
-    public string? AnhDaiDienMedium { get; set; }
-
-    public string? AnhDaiDienLarge { get; set; }
 
     public DateTime NgayDangKy { get; set; }
 

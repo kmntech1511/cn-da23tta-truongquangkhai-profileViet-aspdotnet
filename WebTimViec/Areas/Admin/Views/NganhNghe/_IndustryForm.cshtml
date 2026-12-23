@@ -32,30 +32,18 @@
             <img src="@Url.Content(Model.HinhAnhSmall)" alt="Ảnh đại diện hiện tại" width="96" height="72" />
         }
         <input asp-for="AnhTaiLen" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="industry-image-hint" />
-        <p id="industry-image-hint">PNG, JPEG hoặc WebP, tối đa 2 MB. Ảnh mới thay thế ảnh nhỏ của ngành.</p>
+        <p id="industry-image-hint">PNG, JPEG hoặc WebP, tối đa 2 MB. Ảnh mới thay thế ảnh đại diện của ngành.</p>
         <span asp-validation-for="AnhTaiLen" class="field-validation-error"></span>
     </div>
 
     <details class="admin-industry-image-links admin-form-field-wide"
-             open="@(ViewData.ModelState["HinhAnhSmall"]?.Errors.Count > 0 ||
-                     ViewData.ModelState["HinhAnhMedium"]?.Errors.Count > 0 ||
-                     ViewData.ModelState["HinhAnhLarge"]?.Errors.Count > 0)">
+             open="@(ViewData.ModelState["HinhAnhSmall"]?.Errors.Count > 0)">
         <summary>Đường dẫn ảnh tùy chọn</summary>
         <div class="admin-form-grid">
-            <div class="form-group">
+            <div class="form-group admin-form-field-wide">
                 <label asp-for="HinhAnhSmall"></label>
                 <input asp-for="HinhAnhSmall" maxlength="255" placeholder="/images/industries/lap-trinh-web.webp" />
                 <span asp-validation-for="HinhAnhSmall" class="field-validation-error"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="HinhAnhMedium"></label>
-                <input asp-for="HinhAnhMedium" maxlength="255" />
-                <span asp-validation-for="HinhAnhMedium" class="field-validation-error"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="HinhAnhLarge"></label>
-                <input asp-for="HinhAnhLarge" maxlength="255" />
-                <span asp-validation-for="HinhAnhLarge" class="field-validation-error"></span>
             </div>
         </div>
     </details>

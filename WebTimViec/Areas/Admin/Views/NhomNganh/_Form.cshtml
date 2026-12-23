@@ -19,31 +19,19 @@
              alt="Xem trước ảnh đại diện nhóm ngành" width="144" height="108" hidden="@string.IsNullOrWhiteSpace(Model.HinhAnhSmall)" />
         <input asp-for="AnhTaiLen" type="file" accept="image/png,image/jpeg,image/webp"
                aria-describedby="group-image-hint group-image-error" data-group-image-input />
-        <p id="group-image-hint">PNG, JPEG hoặc WebP, tối đa 2 MB. Ảnh tải lên được dùng làm ảnh nhỏ của nhóm.</p>
+        <p id="group-image-hint">PNG, JPEG hoặc WebP, tối đa 2 MB. Ảnh tải lên được dùng làm ảnh đại diện của nhóm.</p>
         <p role="status" data-group-image-status hidden></p>
         <span asp-validation-for="AnhTaiLen" id="group-image-error" class="field-validation-error"></span>
     </div>
 
     <details class="admin-industry-image-links admin-form-field-wide"
-             open="@(ViewData.ModelState["HinhAnhSmall"]?.Errors.Count > 0 ||
-                     ViewData.ModelState["HinhAnhMedium"]?.Errors.Count > 0 ||
-                     ViewData.ModelState["HinhAnhLarge"]?.Errors.Count > 0)">
+             open="@(ViewData.ModelState["HinhAnhSmall"]?.Errors.Count > 0)">
         <summary>Đường dẫn ảnh tùy chọn</summary>
         <div class="admin-form-grid">
-            <div class="form-group">
+            <div class="form-group admin-form-field-wide">
                 <label asp-for="HinhAnhSmall"></label>
                 <input asp-for="HinhAnhSmall" maxlength="255" />
                 <span asp-validation-for="HinhAnhSmall" class="field-validation-error"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="HinhAnhMedium"></label>
-                <input asp-for="HinhAnhMedium" maxlength="255" />
-                <span asp-validation-for="HinhAnhMedium" class="field-validation-error"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="HinhAnhLarge"></label>
-                <input asp-for="HinhAnhLarge" maxlength="255" />
-                <span asp-validation-for="HinhAnhLarge" class="field-validation-error"></span>
             </div>
         </div>
     </details>

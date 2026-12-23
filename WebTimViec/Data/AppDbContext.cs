@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using WebTimViec.Models.Entities;
@@ -213,8 +213,6 @@ public partial class AppDbContext : DbContext
 
             entity.HasIndex(e => new { e.MaNhomNganh, e.TenNganh }, "UQ_NganhNghe_Nhom_Ten").IsUnique();
 
-            entity.Property(e => e.HinhAnhLarge).HasMaxLength(255);
-            entity.Property(e => e.HinhAnhMedium).HasMaxLength(255);
             entity.Property(e => e.HinhAnhSmall).HasMaxLength(255);
             entity.Property(e => e.MoTa).HasMaxLength(500);
             entity.Property(e => e.NgayTao).HasDefaultValueSql("(sysdatetime())", "DF_NganhNghe_NgayTao");
@@ -241,8 +239,6 @@ public partial class AppDbContext : DbContext
 
             entity.HasIndex(e => e.TenDangNhap, "UQ_NguoiDung_TenDangNhap").IsUnique();
 
-            entity.Property(e => e.AnhDaiDienLarge).HasMaxLength(255);
-            entity.Property(e => e.AnhDaiDienMedium).HasMaxLength(255);
             entity.Property(e => e.AnhDaiDienSmall).HasMaxLength(255);
             entity.Property(e => e.Email).HasMaxLength(150);
             entity.Property(e => e.GioiTinh).HasMaxLength(10);
@@ -270,8 +266,6 @@ public partial class AppDbContext : DbContext
 
             entity.HasIndex(e => e.TenNhomNganh, "UQ_NhomNganh_Ten").IsUnique();
 
-            entity.Property(e => e.HinhAnhLarge).HasMaxLength(255);
-            entity.Property(e => e.HinhAnhMedium).HasMaxLength(255);
             entity.Property(e => e.HinhAnhSmall).HasMaxLength(255);
             entity.Property(e => e.MoTa).HasMaxLength(500);
             entity.Property(e => e.NgayTao).HasDefaultValueSql("(sysdatetime())", "DF_NhomNganh_NgayTao");

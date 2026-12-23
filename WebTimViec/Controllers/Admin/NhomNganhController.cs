@@ -71,8 +71,6 @@ public class NhomNganhController(AppDbContext context, IWebHostEnvironment envir
             TenNhomNganh = model.TenNhomNganh.Trim(),
             MoTa = string.IsNullOrWhiteSpace(model.MoTa) ? null : model.MoTa.Trim(),
             HinhAnhSmall = string.IsNullOrWhiteSpace(model.HinhAnhSmall) ? null : model.HinhAnhSmall.Trim(),
-            HinhAnhMedium = string.IsNullOrWhiteSpace(model.HinhAnhMedium) ? null : model.HinhAnhMedium.Trim(),
-            HinhAnhLarge = string.IsNullOrWhiteSpace(model.HinhAnhLarge) ? null : model.HinhAnhLarge.Trim(),
             TrangThai = model.TrangThai,
             NgayTao = DateTime.Now
         };
@@ -99,8 +97,6 @@ public class NhomNganhController(AppDbContext context, IWebHostEnvironment envir
             TenNhomNganh = group.TenNhomNganh,
             MoTa = group.MoTa,
             HinhAnhSmall = group.HinhAnhSmall,
-            HinhAnhMedium = group.HinhAnhMedium,
-            HinhAnhLarge = group.HinhAnhLarge,
             TrangThai = group.TrangThai
         });
     }
@@ -131,8 +127,6 @@ public class NhomNganhController(AppDbContext context, IWebHostEnvironment envir
         group.TenNhomNganh = model.TenNhomNganh.Trim();
         group.MoTa = string.IsNullOrWhiteSpace(model.MoTa) ? null : model.MoTa.Trim();
         group.HinhAnhSmall = string.IsNullOrWhiteSpace(model.HinhAnhSmall) ? null : model.HinhAnhSmall.Trim();
-        group.HinhAnhMedium = string.IsNullOrWhiteSpace(model.HinhAnhMedium) ? null : model.HinhAnhMedium.Trim();
-        group.HinhAnhLarge = string.IsNullOrWhiteSpace(model.HinhAnhLarge) ? null : model.HinhAnhLarge.Trim();
         group.TrangThai = model.TrangThai;
 
         await SaveGroupAsync(group, model.AnhTaiLen, extension);
