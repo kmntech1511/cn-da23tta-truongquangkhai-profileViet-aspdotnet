@@ -2,18 +2,19 @@
 
 @{
     Layout = "_AdminLayout";
+    ViewData["BodyClass"] = "admin-dashboard-page admin-catalog-page";
     ViewData["Title"] = "Bằng cấp";
     string? keyword = ViewData["TuKhoa"] as string;
     bool? trangThai = ViewData["TrangThai"] as bool?;
 }
 
-<div class="admin-page-heading admin-heading-row">
-    <div>
+<div class="admin-page-heading admin-heading-row dashboard-hero">
+    <div class="dashboard-hero-copy">
         <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
         <h1>Bằng cấp</h1>
         <p>Quản lý danh mục bằng cấp được sử dụng trong hồ sơ.</p>
     </div>
-    <a class="admin-primary-button" asp-action="Create">+ Thêm bằng cấp</a>
+    <a class="admin-primary-button dashboard-button" asp-action="Create">+ Thêm bằng cấp</a>
 </div>
 
 @if (TempData["SuccessMessage"] is string message)
@@ -25,6 +26,7 @@
     <div class="admin-alert error">@errorMessage</div>
 }
 
+<section class="admin-panel admin-catalog-filter">
 <form asp-area="Admin" asp-controller="BangCap" asp-action="Index" method="get" role="search"
       aria-label="Tìm bằng cấp" class="admin-filter-form admin-filter-panel" data-catalog-search="bằng cấp">
     <div class="admin-filter-field">
@@ -49,10 +51,10 @@
     </button>
     <a class="admin-secondary-button" asp-area="Admin" asp-controller="BangCap" asp-action="Index" data-catalog-reset>Xóa bộ lọc</a>
 </form>
-
-<p class="admin-group-result-count" role="status" data-catalog-count>@Model.Count bằng cấp</p>
+</section>
 
 <section class="admin-panel admin-table-panel admin-group-panel">
+    <div class="admin-catalog-list-heading"><h2>Danh sách bằng cấp</h2><p class="admin-group-result-count" role="status" data-catalog-count>@Model.Count bằng cấp</p></div>
     <div class="admin-table-wrapper">
         <table class="admin-table admin-group-table">
             <thead>

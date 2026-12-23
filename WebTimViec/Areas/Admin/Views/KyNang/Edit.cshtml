@@ -2,29 +2,34 @@
 
 @{
     Layout = "_AdminLayout";
+    ViewData["BodyClass"] = "admin-dashboard-page admin-catalog-page";
     ViewData["Title"] = "Sửa kỹ năng";
 }
 
-<div class="admin-page-heading">
-    <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
-    <h1>Sửa kỹ năng</h1>
-    <p>Cập nhật thông tin và trạng thái kỹ năng.</p>
+<div class="admin-page-heading admin-heading-row dashboard-hero">
+    <div class="dashboard-hero-copy">
+        <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
+        <h1>Sửa kỹ năng</h1>
+        <p>Cập nhật thông tin và trạng thái kỹ năng.</p>
+    </div>
+    <a class="admin-secondary-button dashboard-button" asp-action="Index">← Danh sách kỹ năng</a>
 </div>
 
 <section class="admin-panel admin-form-panel">
+    <div class="admin-catalog-form-heading"><span aria-hidden="true">01</span><div><h2>Thông tin kỹ năng</h2><p>Điền các mục bắt buộc trước khi lưu.</p></div></div>
     <form class="admin-nhomnganh-form" action="@Url.Action("Edit", "KyNang", new { area = "Admin" })" method="post">
         @Html.AntiForgeryToken()
         <input asp-for="MaKyNang" type="hidden" />
         <div asp-validation-summary="ModelOnly" class="form-validation"></div>
 
         <div class="admin-form-grid">
-            <div class="form-group admin-form-field-wide">
+            <div class="form-group">
                 <label asp-for="TenKyNang"></label>
                 <input asp-for="TenKyNang" />
                 <span asp-validation-for="TenKyNang" class="field-validation-error"></span>
             </div>
 
-            <div class="form-group admin-form-field-wide">
+            <div class="form-group">
                 <label asp-for="LoaiKyNang"></label>
                 <input asp-for="LoaiKyNang" />
                 <span asp-validation-for="LoaiKyNang" class="field-validation-error"></span>

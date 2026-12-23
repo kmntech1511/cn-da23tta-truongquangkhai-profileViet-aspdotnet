@@ -2,15 +2,21 @@
 
 @{
     Layout = "_AdminLayout";
+    ViewData["BodyClass"] = "admin-dashboard-page admin-catalog-page";
     ViewData["Title"] = "Thêm bằng cấp";
 }
 
-<div class="admin-page-heading">
-    <h1>Thêm bằng cấp</h1>
-    <p>Tạo bằng cấp mới cho người dùng lựa chọn trong hồ sơ.</p>
+<div class="admin-page-heading admin-heading-row dashboard-hero">
+    <div class="dashboard-hero-copy">
+        <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
+        <h1>Thêm bằng cấp</h1>
+        <p>Tạo bằng cấp mới cho người dùng lựa chọn trong hồ sơ.</p>
+    </div>
+    <a class="admin-secondary-button dashboard-button" asp-action="Index">← Danh sách bằng cấp</a>
 </div>
 
 <section class="admin-panel admin-form-panel admin-catalog-create-panel">
+    <div class="admin-catalog-form-heading"><span aria-hidden="true">01</span><div><h2>Thông tin bằng cấp</h2><p>Điền các mục bắt buộc trước khi lưu.</p></div></div>
     <form class="admin-nhomnganh-form" asp-area="Admin" asp-controller="BangCap" asp-action="Create" method="post">
         <div asp-validation-summary="ModelOnly" class="form-validation"></div>
 

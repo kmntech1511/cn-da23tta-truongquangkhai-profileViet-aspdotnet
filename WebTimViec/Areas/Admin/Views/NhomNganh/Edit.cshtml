@@ -2,14 +2,21 @@
 
 @{
     Layout = "_AdminLayout";
+    ViewData["BodyClass"] = "admin-dashboard-page admin-catalog-page";
     ViewData["Title"] = "Sửa nhóm ngành";
 }
 
-<div class="admin-page-heading">
-    <h1>@ViewData["Title"]</h1>
+<div class="admin-page-heading admin-heading-row dashboard-hero">
+    <div class="dashboard-hero-copy">
+        <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
+        <h1>@ViewData["Title"]</h1>
+        <p>Nhập thông tin và chọn trạng thái hiển thị cho nhóm ngành.</p>
+    </div>
+    <a class="admin-secondary-button dashboard-button" asp-action="Index">← Danh sách nhóm ngành</a>
 </div>
 
 <section class="admin-panel admin-form-panel admin-industry-panel">
+    <div class="admin-catalog-form-heading"><span aria-hidden="true">01</span><div><h2>Thông tin nhóm ngành</h2><p>Điền các mục bắt buộc trước khi lưu.</p></div></div>
     <form class="admin-nhomnganh-form" asp-action="Edit" method="post" enctype="multipart/form-data">
         <input asp-for="MaNhomNganh" type="hidden" />
         <partial name="_Form" model="Model" />

@@ -14,16 +14,16 @@
 {
     int usageCount = industry.SoHoSo;
     <tr data-catalog-row>
-        <td class="admin-table-name">@industry.TenNganh</td>
-        <td>@industry.TenNhomNganh</td>
-        <td class="admin-group-description">@(string.IsNullOrWhiteSpace(industry.MoTa) ? "Chưa có mô tả" : industry.MoTa)</td>
-        <td class="admin-group-count">@usageCount</td>
-        <td>
+        <td data-label="Tên ngành nghề" class="admin-table-name">@industry.TenNganh</td>
+        <td data-label="Nhóm ngành">@industry.TenNhomNganh</td>
+        <td data-label="Mô tả" class="admin-group-description">@(string.IsNullOrWhiteSpace(industry.MoTa) ? "Chưa có mô tả" : industry.MoTa)</td>
+        <td data-label="Hồ sơ sử dụng" class="admin-group-count">@usageCount</td>
+        <td data-label="Trạng thái">
             <span class="admin-status @(industry.TrangThai ? "active" : "inactive")">
                 @(industry.TrangThai ? "Đang hoạt động" : "Đang ẩn")
             </span>
         </td>
-        <td>
+        <td data-label="Thao tác">
             <div class="admin-group-actions">
                 <a class="admin-action-link admin-group-edit" asp-action="Edit" asp-route-id="@industry.MaNganh">Sửa</a>
                 <form asp-action="ToggleStatus" asp-route-id="@industry.MaNganh" method="post">

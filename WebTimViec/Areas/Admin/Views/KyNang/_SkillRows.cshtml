@@ -14,18 +14,18 @@
 {
     int usageCount = skill.SoHoSo;
     <tr data-catalog-row>
-        <td class="admin-table-name">@skill.TenKyNang</td>
-        <td class="admin-catalog-nowrap">
+        <td data-label="Tên kỹ năng" class="admin-table-name">@skill.TenKyNang</td>
+        <td data-label="Loại kỹ năng" class="admin-catalog-nowrap">
             @(string.IsNullOrWhiteSpace(skill.LoaiKyNang) ? "Chưa phân loại" : skill.LoaiKyNang)
         </td>
-        <td class="admin-group-description">@(string.IsNullOrWhiteSpace(skill.MoTa) ? "Chưa có mô tả" : skill.MoTa)</td>
-        <td class="admin-group-count">@usageCount</td>
-        <td>
+        <td data-label="Mô tả" class="admin-group-description">@(string.IsNullOrWhiteSpace(skill.MoTa) ? "Chưa có mô tả" : skill.MoTa)</td>
+        <td data-label="Hồ sơ sử dụng" class="admin-group-count">@usageCount</td>
+        <td data-label="Trạng thái">
             <span class="admin-status @(skill.TrangThai ? "active" : "inactive")">
                 @(skill.TrangThai ? "Đang hoạt động" : "Đang ẩn")
             </span>
         </td>
-        <td>
+        <td data-label="Thao tác">
             <div class="admin-group-actions">
                 <a class="admin-action-link admin-group-edit" asp-action="Edit" asp-route-id="@skill.MaKyNang">Sửa</a>
                 <form asp-action="ToggleStatus" asp-route-id="@skill.MaKyNang" method="post">

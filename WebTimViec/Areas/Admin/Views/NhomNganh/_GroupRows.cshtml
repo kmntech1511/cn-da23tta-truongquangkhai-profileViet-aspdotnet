@@ -14,15 +14,15 @@
 {
     int usageCount = group.NganhNghes.Count;
     <tr data-catalog-row>
-        <td class="admin-table-name">@group.TenNhomNganh</td>
-        <td class="admin-group-description">@(string.IsNullOrWhiteSpace(group.MoTa) ? "Chưa có mô tả" : group.MoTa)</td>
-        <td class="admin-group-count">@usageCount</td>
-        <td>
+        <td data-label="Tên nhóm ngành" class="admin-table-name">@group.TenNhomNganh</td>
+        <td data-label="Mô tả" class="admin-group-description">@(string.IsNullOrWhiteSpace(group.MoTa) ? "Chưa có mô tả" : group.MoTa)</td>
+        <td data-label="Ngành nghề" class="admin-group-count">@usageCount</td>
+        <td data-label="Trạng thái">
             <span class="admin-status @(group.TrangThai ? "active" : "inactive")">
                 @(group.TrangThai ? "Đang hoạt động" : "Đang ẩn")
             </span>
         </td>
-        <td>
+        <td data-label="Thao tác">
             <div class="admin-group-actions">
                 <a class="admin-action-link admin-group-edit" asp-action="Edit" asp-route-id="@group.MaNhomNganh">Sửa</a>
                 <form asp-action="ToggleStatus" asp-route-id="@group.MaNhomNganh" method="post">

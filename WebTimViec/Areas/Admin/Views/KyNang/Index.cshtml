@@ -2,18 +2,19 @@
 
 @{
     Layout = "_AdminLayout";
+    ViewData["BodyClass"] = "admin-dashboard-page admin-catalog-page";
     ViewData["Title"] = "Kỹ năng";
     string? keyword = ViewData["TuKhoa"] as string;
     bool? trangThai = ViewData["TrangThai"] as bool?;
 }
 
-<div class="admin-page-heading admin-heading-row">
-    <div>
+<div class="admin-page-heading admin-heading-row dashboard-hero">
+    <div class="dashboard-hero-copy">
         <span class="eyebrow">DANH MỤC HỆ THỐNG</span>
         <h1>Kỹ năng</h1>
         <p>Quản lý danh mục kỹ năng được sử dụng trong hồ sơ.</p>
     </div>
-    <a class="admin-primary-button" asp-action="Create">+ Thêm kỹ năng</a>
+    <a class="admin-primary-button dashboard-button" asp-action="Create">+ Thêm kỹ năng</a>
 </div>
 
 @if (TempData["SuccessMessage"] is string message)
@@ -25,6 +26,7 @@
     <div class="admin-alert error">@errorMessage</div>
 }
 
+<section class="admin-panel admin-catalog-filter">
 <form asp-area="Admin" asp-controller="KyNang" asp-action="Index" method="get" role="search"
       aria-label="Tìm kỹ năng" class="admin-filter-form admin-filter-panel" data-catalog-search="kỹ năng">
     <div class="admin-filter-field">
@@ -49,10 +51,10 @@
     </button>
     <a class="admin-secondary-button" asp-area="Admin" asp-controller="KyNang" asp-action="Index" data-catalog-reset>Xóa bộ lọc</a>
 </form>
-
-<p class="admin-group-result-count" role="status" data-catalog-count>@Model.Count kỹ năng</p>
+</section>
 
 <section class="admin-panel admin-table-panel admin-group-panel">
+    <div class="admin-catalog-list-heading"><h2>Danh sách kỹ năng</h2><p class="admin-group-result-count" role="status" data-catalog-count>@Model.Count kỹ năng</p></div>
     <div class="admin-table-wrapper">
         <table class="admin-table admin-group-table">
             <thead>

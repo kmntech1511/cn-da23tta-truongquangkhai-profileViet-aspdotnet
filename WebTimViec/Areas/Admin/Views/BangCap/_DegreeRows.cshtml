@@ -14,18 +14,18 @@
 {
     int usageCount = degree.SoHoSo;
     <tr data-catalog-row>
-        <td class="admin-table-name">@degree.TenBangCap</td>
-        <td class="admin-catalog-nowrap">
+        <td data-label="Tên bằng cấp" class="admin-table-name">@degree.TenBangCap</td>
+        <td data-label="Cấp độ" class="admin-catalog-nowrap">
             @(string.IsNullOrWhiteSpace(degree.CapDo) ? "Chưa xác định" : degree.CapDo)
         </td>
-        <td class="admin-group-description">@(string.IsNullOrWhiteSpace(degree.MoTa) ? "Chưa có mô tả" : degree.MoTa)</td>
-        <td class="admin-group-count">@usageCount</td>
-        <td>
+        <td data-label="Mô tả" class="admin-group-description">@(string.IsNullOrWhiteSpace(degree.MoTa) ? "Chưa có mô tả" : degree.MoTa)</td>
+        <td data-label="Hồ sơ sử dụng" class="admin-group-count">@usageCount</td>
+        <td data-label="Trạng thái">
             <span class="admin-status @(degree.TrangThai ? "active" : "inactive")">
                 @(degree.TrangThai ? "Đang hoạt động" : "Đang ẩn")
             </span>
         </td>
-        <td>
+        <td data-label="Thao tác">
             <div class="admin-group-actions">
                 <a class="admin-action-link admin-group-edit" asp-action="Edit" asp-route-id="@degree.MaBangCap">Sửa</a>
                 <form asp-action="ToggleStatus" asp-route-id="@degree.MaBangCap" method="post">
