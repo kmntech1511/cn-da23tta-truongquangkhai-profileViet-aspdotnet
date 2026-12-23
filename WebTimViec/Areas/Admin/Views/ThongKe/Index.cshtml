@@ -1,102 +1,153 @@
+@using System.Globalization
 @model WebTimViec.Models.Admin.ThongKeAdminViewModel
-
 @{
     Layout = "_AdminLayout";
     ViewData["Title"] = "Báo cáo thống kê";
+    ViewData["BodyClass"] = "admin-dashboard-page";
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+    string Number(int value) => value.ToString("N0", vi);
+    string Percent(int value, int total) => (total == 0 ? 0 : value * 100m / total).ToString("0.##", CultureInfo.InvariantCulture);
+    var monthMax = Math.Max(1, Model.NguoiTimViecTheoThang.Select(x => x.SoLuong).DefaultIfEmpty().Max());
+    var groupMax = Math.Max(1, Model.HoSoTheoNhomNganh.Select(x => x.SoLuongHoSo).DefaultIfEmpty().Max());
+    var cards = new[]
+    {
+        (Label: "Người tìm việc", Count: Model.TongNguoiTimViec, Icon: "users", Color: "blue"),
+        (Label: "Tổng hồ sơ", Count: Model.TongHoSo, Icon: "resume", Color: "purple"),
+        (Label: "Hồ sơ công khai", Count: Model.HoSoCongKhai, Icon: "globe", Color: "green"),
+        (Label: "Tài khoản hoạt động", Count: Model.NguoiDangHoatDong, Icon: "check", Color: "orange")
+    };
 }
+<div class="admin-dashboard admin-report">
+    <svg class="dashboard-icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+        <symbol id="report-users" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m2-18a4 4 0 0 1 0 8m4 10v-2a4 4 0 0 0-3-4"/></symbol>
+        <symbol id="report-resume" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6"/></symbol>
+        <symbol id="report-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+        <symbol id="report-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+        <symbol id="report-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    </defs></svg>
 
-<div class="admin-page-heading">
-    <span class="eyebrow">BÁO CÁO HỆ THỐNG</span>
-    <h1>Báo cáo thống kê</h1>
-    <p>Tổng hợp số liệu hiện tại của hệ thống ProfileViet.</p>
-</div>
-
-<div class="admin-stat-grid admin-stat-grid-five">
-    <div class="admin-stat-card"><div><strong>@Model.TongNguoiTimViec</strong><small>Người tìm việc</small></div></div>
-    <div class="admin-stat-card"><div><strong>@Model.TongHoSo</strong><small>Hồ sơ</small></div></div>
-    <div class="admin-stat-card"><div><strong>@Model.TongNhomNganh</strong><small>Nhóm ngành</small></div></div>
-    <div class="admin-stat-card"><div><strong>@Model.TongKyNang</strong><small>Kỹ năng</small></div></div>
-    <div class="admin-stat-card"><div><strong>@Model.TongChungChi</strong><small>Chứng chỉ</small></div></div>
-</div>
-
-<div class="admin-report-grid">
-    <section class="admin-panel">
-        <div class="admin-panel-heading">
-            <h2>Tình trạng tài khoản</h2>
-            <p>Phân loại người tìm việc theo trạng thái.</p>
+    <div class="dashboard-hero">
+        <div class="dashboard-hero-copy">
+            <span class="eyebrow">BÁO CÁO HỆ THỐNG</span>
+            <h1>Báo cáo thống kê</h1>
+            <p>Theo dõi đăng ký, tình trạng hồ sơ và nhu cầu theo nhóm ngành.</p>
+            <div class="dashboard-updated"><span class="dashboard-status-dot"></span>Cập nhật @Model.ThoiDiemThongKe.ToString("dd/MM/yyyy · HH:mm")</div>
         </div>
-        <div class="admin-report-list">
-            <div><span>Đang hoạt động</span><strong>@Model.NguoiDangHoatDong</strong></div>
-            <div><span>Đã khóa</span><strong>@Model.NguoiDaKhoa</strong></div>
-            <div><span>Hồ sơ đang hiển thị</span><strong>@Model.HoSoDangHienThi</strong></div>
-        </div>
-    </section>
-
-    <section class="admin-panel">
-        <div class="admin-panel-heading">
-            <h2>Danh mục hệ thống</h2>
-            <p>Số lượng dữ liệu theo từng danh mục.</p>
-        </div>
-        <div class="admin-report-list">
-            <div><span>Ngành nghề</span><strong>@Model.TongNganhNghe</strong></div>
-            <div><span>Bằng cấp</span><strong>@Model.TongBangCap</strong></div>
-            <div><span>Chứng chỉ</span><strong>@Model.TongChungChi</strong></div>
-        </div>
-    </section>
-</div>
-
-<div class="admin-report-grid admin-registration-grid">
-    <section class="admin-panel">
-        <div class="admin-panel-heading">
-            <h2>Người tìm việc theo tháng</h2>
-            <p>Chi tiết số tài khoản đăng ký theo tháng.</p>
-        </div>
-        <div class="admin-table-wrapper">
-            <table class="admin-table">
-                <thead><tr><th>Thời gian</th><th>Số người đăng ký</th></tr></thead>
-                <tbody>
-                    @foreach (var item in Model.NguoiTimViecTheoThang)
-                    {
-                    <tr><td class="admin-table-name">Tháng @item.Thang/@item.Nam</td><td>@item.SoLuong</td></tr>
-                }
-            </tbody>
-        </table>
+        <a class="admin-secondary-button dashboard-button" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">← Tổng quan</a>
     </div>
-</section>
 
-<section class="admin-panel">
-    <div class="admin-panel-heading">
-        <h2>Người tìm việc theo năm</h2>
-        <p>Số tài khoản người tìm việc đăng ký trong từng năm.</p>
-    </div>
-    <div class="admin-table-wrapper">
-        <table class="admin-table">
-            <thead><tr><th>Năm</th><th>Số người đăng ký</th></tr></thead>
-            <tbody>
-                @foreach (var item in Model.NguoiTimViecTheoNam)
-                {
-                <tr><td class="admin-table-name">@item.Nam</td><td>@item.SoLuong</td></tr>
+    <section aria-label="Số liệu toàn hệ thống">
+        <h2 class="report-section-title">Toàn hệ thống <small>Số liệu hiện tại, không giới hạn thời gian</small></h2>
+        <div class="admin-stat-grid dashboard-stat-grid">
+            @foreach (var card in cards)
+            {
+                <div class="admin-stat-card dashboard-stat-card">
+                    <div class="dashboard-stat-top"><span class="admin-stat-icon @card.Color" aria-hidden="true"><svg class="dashboard-icon"><use href="#report-@card.Icon"/></svg></span></div>
+                    <strong>@Number(card.Count)</strong><span class="dashboard-stat-label">@card.Label</span>
+                </div>
             }
-        </tbody>
-    </table>
-</div>
-</section>
-</div>
+        </div>
+    </section>
 
-<section class="admin-panel admin-table-panel">
-    <div class="admin-panel-heading">
-        <h2>Hồ sơ theo nhóm ngành</h2>
-        <p>Số hồ sơ được liên kết với từng nhóm ngành.</p>
-    </div>
-    <div class="admin-table-wrapper">
-        <table class="admin-table">
-            <thead><tr><th>Nhóm ngành</th><th>Số hồ sơ</th></tr></thead>
-            <tbody>
+    <section class="admin-panel dashboard-panel report-registration" id="report-registrations" aria-labelledby="report-registration-title">
+        <div class="admin-panel-heading dashboard-panel-heading">
+            <div><h2 id="report-registration-title">Người tìm việc đăng ký</h2><p>Chọn năm, tháng hoặc kết hợp cả hai để xem tài khoản đã đăng ký.</p></div>
+        </div>
+        <form class="report-filter" asp-area="Admin" asp-controller="ThongKe" asp-action="Index" asp-fragment="report-registrations" method="get">
+            <div class="admin-filter-field">
+                <label for="report-year">Năm đăng ký</label>
+                <div class="report-select">
+                    <select id="report-year" name="nam">
+                        <option value="">Tất cả các năm</option>
+                        @foreach (var year in Model.CacNam) { <option value="@year" selected="@(Model.Nam == year)">Năm @year</option> }
+                    </select>
+                    <svg class="dashboard-icon" aria-hidden="true"><use href="#report-chevron"/></svg>
+                </div>
+            </div>
+            <div class="admin-filter-field">
+                <label for="report-month">Tháng đăng ký</label>
+                <div class="report-select">
+                    <select id="report-month" name="thang">
+                        <option value="">Tất cả các tháng</option>
+                        @for (int month = 1; month <= 12; month++) { <option value="@month" selected="@(Model.Thang == month)">Tháng @month</option> }
+                    </select>
+                    <svg class="dashboard-icon" aria-hidden="true"><use href="#report-chevron"/></svg>
+                </div>
+            </div>
+            <button class="admin-primary-button dashboard-button" type="submit">Xem thống kê</button>
+            <a class="admin-secondary-button dashboard-button" asp-area="Admin" asp-controller="ThongKe" asp-action="Index" asp-fragment="report-registrations">Xóa bộ lọc</a>
+        </form>
+        <div class="report-period"><span>@Model.PhamVi</span><strong>@Number(Model.TongKetQua) người đăng ký</strong></div>
+        <div class="report-period-status"><span><i class="report-dot active"></i>@Number(Model.DangHoatDongTrongKy) đang hoạt động</span><span><i class="report-dot locked"></i>@Number(Model.TongKetQua - Model.DangHoatDongTrongKy) đã khóa</span></div>
+        <h3 class="report-subtitle">Đăng ký theo tháng</h3>
+        @if (Model.TongKetQua == 0) { <p class="report-note">Chưa có người tìm việc đăng ký trong thời gian đã chọn.</p> }
+        <div class="report-months" aria-label="Biểu đồ đăng ký theo tháng trong thời gian đã chọn">
+            @foreach (var item in Model.NguoiTimViecTheoThang)
+            {
+                <div class="report-month"><span>Tháng @item.Thang</span><span class="report-track" aria-hidden="true"><span style="width: @(Percent(item.SoLuong, monthMax))%"></span></span><strong>@Number(item.SoLuong)</strong></div>
+            }
+        </div>
+        <div class="report-table-heading"><h3 class="report-subtitle">Danh sách người đăng ký</h3><span>@Model.PhamVi</span></div>
+        <div class="admin-table-wrapper">
+            <table class="admin-table report-user-table">
+                <thead><tr><th scope="col">Tài khoản</th><th scope="col">Email</th><th scope="col">Ngày đăng ký</th><th scope="col">Trạng thái</th></tr></thead>
+                <tbody>
+                    @if (Model.NguoiDung.Count == 0) { <tr><td colspan="4" class="report-empty">Không có tài khoản phù hợp. Bạn có thể chọn thời gian khác hoặc xóa bộ lọc.</td></tr> }
+                    @foreach (var user in Model.NguoiDung)
+                    {
+                        <tr>
+                            <td data-label="Tài khoản"><a class="admin-table-name" asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-route-tuKhoa="@user.TenDangNhap">@user.HoTen</a><small class="admin-table-subtext">@user.TenDangNhap</small></td>
+                            <td data-label="Email"><a href="mailto:@user.Email">@user.Email</a></td>
+                            <td data-label="Ngày đăng ký"><time datetime="@user.NgayDangKy.ToString("s")">@user.NgayDangKy.ToString("dd/MM/yyyy · HH:mm")</time></td>
+                            <td data-label="Trạng thái"><span class="admin-status @(user.TrangThai ? "active" : "inactive")">@(user.TrangThai ? "Hoạt động" : "Đã khóa")</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (Model.SoTrang > 1)
+        {
+            <nav class="jobseeker-pagination" aria-label="Phân trang người đăng ký">
+                @if (Model.Trang > 1) { <a class="jobseeker-page-arrow" asp-area="Admin" asp-controller="ThongKe" asp-action="Index" asp-route-nam="@Model.Nam" asp-route-thang="@Model.Thang" asp-route-trang="@(Model.Trang - 1)" asp-fragment="report-registrations" aria-label="Trang trước">‹</a> }
+                <form class="jobseeker-page-jump" asp-area="Admin" asp-controller="ThongKe" asp-action="Index" asp-fragment="report-registrations" method="get">
+                    <input type="hidden" name="nam" value="@Model.Nam"/><input type="hidden" name="thang" value="@Model.Thang"/>
+                    <label for="report-page">Trang</label><input id="report-page" name="trang" type="number" min="1" max="@Model.SoTrang" step="1" value="@Model.Trang" required inputmode="numeric"/><span>/ @Model.SoTrang</span><button type="submit">Đi</button>
+                </form>
+                @if (Model.Trang < Model.SoTrang) { <a class="jobseeker-page-arrow" asp-area="Admin" asp-controller="ThongKe" asp-action="Index" asp-route-nam="@Model.Nam" asp-route-thang="@Model.Thang" asp-route-trang="@(Model.Trang + 1)" asp-fragment="report-registrations" aria-label="Trang sau">›</a> }
+            </nav>
+        }
+    </section>
+
+    <div class="report-bottom-grid">
+        <section class="admin-panel dashboard-panel" aria-labelledby="report-groups">
+            <div class="admin-panel-heading"><h2 id="report-groups">Hồ sơ theo nhóm ngành</h2><p>Toàn bộ hồ sơ hiện có, không giới hạn thời gian.</p></div>
+            <div class="report-groups">
                 @foreach (var item in Model.HoSoTheoNhomNganh)
                 {
-                <tr><td class="admin-table-name">@item.TenNhomNganh</td><td>@item.SoLuongHoSo</td></tr>
-            }
-        </tbody>
-    </table>
+                    <div class="report-group"><div><span>@item.TenNhomNganh</span><strong>@Number(item.SoLuongHoSo)</strong></div><span class="report-track" aria-hidden="true"><span style="width: @(Percent(item.SoLuongHoSo, groupMax))%"></span></span></div>
+                }
+                @if (Model.HoSoTheoNhomNganh.Count == 0) { <p class="report-note">Chưa có nhóm ngành để thống kê.</p> }
+            </div>
+            <p class="report-note">Mỗi hồ sơ được tính một lần trong từng nhóm ngành. Một hồ sơ có thể thuộc nhiều nhóm.</p>
+        </section>
+        <div class="report-side">
+            <section class="admin-panel dashboard-panel">
+                <div class="admin-panel-heading"><h2>Tình trạng tài khoản</h2><p>Toàn bộ người tìm việc hiện có.</p></div>
+                <div class="report-account-bar" aria-hidden="true"><span style="width: @(Percent(Model.NguoiDangHoatDong, Model.TongNguoiTimViec))%"></span></div>
+                <div class="report-account-row"><span><i class="report-dot active"></i>Đang hoạt động</span><strong>@Number(Model.NguoiDangHoatDong)</strong></div>
+                <div class="report-account-row"><span><i class="report-dot locked"></i>Đã khóa</span><strong>@Number(Model.NguoiDaKhoa)</strong></div>
+                @if (Model.TongNguoiTimViec == 0) { <p class="report-note">Hệ thống chưa có tài khoản người tìm việc.</p> }
+            </section>
+            <section class="admin-panel dashboard-panel">
+                <div class="admin-panel-heading"><h2>Danh mục hệ thống</h2><p>Tổng số mục hiện có, gồm cả mục đang ẩn.</p></div>
+                <div class="report-catalogs">
+                    <div><span>Nhóm ngành</span><strong>@Number(Model.TongNhomNganh)</strong></div>
+                    <div><span>Ngành nghề</span><strong>@Number(Model.TongNganhNghe)</strong></div>
+                    <div><span>Kỹ năng</span><strong>@Number(Model.TongKyNang)</strong></div>
+                    <div><span>Bằng cấp</span><strong>@Number(Model.TongBangCap)</strong></div>
+                    <div><span>Chứng chỉ</span><strong>@Number(Model.TongChungChi)</strong></div>
+                </div>
+            </section>
+        </div>
+    </div>
 </div>
-</section>

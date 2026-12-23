@@ -527,6 +527,77 @@
     padding-top: 16px;
 }
 
+/* Statistics. */
+.report-section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin: 0 0 14px; font-size: 18px; }
+.report-section-title small { color: var(--muted); font-size: 12px; font-weight: 400; }
+.admin-report .dashboard-stat-grid { margin: 0; }
+.report-filter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; gap: 14px; align-items: end; }
+.report-filter .admin-filter-field { min-width: 0; }
+.report-select { position: relative; }
+.report-select select { width: 100%; min-width: 0; min-height: 44px; appearance: none; padding-right: 40px; background: #fff; cursor: pointer; }
+.report-select > svg { position: absolute; right: 12px; top: 14px; width: 16px; height: 16px; color: #627c9c; pointer-events: none; }
+.report-select select:focus-visible { outline: 2px solid #a9c6f5; outline-offset: 2px; border-color: #7ea8ed; }
+.report-period { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; padding: 16px 18px; border-radius: 12px; background: linear-gradient(110deg, #edf5ff, #effaf7); color: #426583; font-size: 13px; }
+.report-period strong { color: #235bc4; font-size: 19px; }
+.report-period-status { display: flex; flex-wrap: wrap; gap: 12px 22px; margin: 14px 0 24px; font-size: 12px; color: var(--muted); }
+.report-dot { display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; }
+.report-dot.active { background: #27a780; }
+.report-dot.locked { background: #dda553; }
+.report-subtitle { font-size: 14px; margin: 0 0 16px; }
+.report-months { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px 32px; padding: 20px; border: 1px solid #e7eef8; border-radius: 12px; background: #fbfdff; }
+.report-month { display: grid; grid-template-columns: 65px minmax(0, 1fr) auto; align-items: center; gap: 12px; font-size: 12px; color: #627990; }
+.report-month strong { min-width: 20px; text-align: right; color: #24496b; font-variant-numeric: tabular-nums; }
+.report-track { display: block; height: 8px; background: #eaf0f7; border-radius: 20px; overflow: hidden; }
+.report-track > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #629afa, #326de0); }
+.report-table-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 28px 0 14px; }
+.report-table-heading h3 { margin: 0; }
+.report-table-heading > span { color: var(--muted); font-size: 11px; }
+.report-user-table { min-width: 0; table-layout: fixed; }
+.report-user-table th, .report-user-table td { overflow-wrap: anywhere; padding: 16px 12px; font-size: 12px; }
+.report-user-table th { text-transform: none; font-size: 11px; }
+.report-user-table a { color: #386bba; text-decoration: none; }
+.report-user-table a:hover { text-decoration: underline; }
+.report-user-table time { color: #5d748f; font-size: 11px; }
+.report-empty { text-align: center !important; color: var(--muted); line-height: 1.9; }
+.report-bottom-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.report-side { display: grid; gap: 22px; min-width: 0; }
+.report-groups { display: grid; gap: 22px; margin-top: 24px; }
+.report-group > div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; margin-bottom: 9px; font-size: 12px; color: #506b87; }
+.report-group > div span { overflow-wrap: anywhere; }
+.report-group strong { color: #234b70; font-variant-numeric: tabular-nums; }
+.report-group .report-track > span { background: linear-gradient(90deg, #60c8b6, #21a48f); }
+.report-note { color: var(--muted); font-size: 11px; line-height: 1.9; margin: 18px 0 0; }
+.report-account-bar { height: 12px; border-radius: 20px; overflow: hidden; background: #f3dfbb; margin: 24px 0 14px; }
+.report-account-bar > span { display: block; height: 100%; background: #27a780; }
+.report-account-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; font-size: 12px; color: #5d748f; }
+.report-account-row strong { color: #234b70; }
+.report-catalogs { display: grid; margin-top: 14px; }
+.report-catalogs > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; font-size: 12px; color: #5d748f; border-bottom: 1px solid #edf1f7; }
+.report-catalogs > div:last-child { border: 0; padding-bottom: 0; }
+.report-catalogs strong { color: #234b70; font-size: 17px; }
+#report-registrations { scroll-margin-top: 24px; }
+@media (max-width: 1150px) {
+    .report-filter { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+    .report-bottom-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+    .report-filter { gap: 12px; }
+    .report-months { grid-template-columns: minmax(0, 1fr); padding: 16px 12px; gap: 16px; }
+    .report-period { padding: 14px; }
+    .report-user-table, .report-user-table tbody { display: block; }
+    .report-user-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .report-user-table tbody { display: grid; gap: 12px; }
+    .report-user-table tr { display: block; padding: 14px; border: 1px solid #e3ebf6; border-radius: 12px; }
+    .report-user-table td { display: grid; grid-template-columns: 85px minmax(0, 1fr); gap: 10px; border: 0; padding: 8px 0; }
+    .report-user-table td::before { content: attr(data-label); color: var(--muted); font-size: 11px; }
+    .report-user-table td > * { min-width: 0; justify-self: start; }
+    .report-user-table td:first-child { display: block; padding-top: 0; }
+    .report-user-table td:first-child::before, .report-user-table .report-empty::before { display: none; }
+    .report-user-table .report-empty { display: block; padding: 0; }
+}
+
 /* Job seeker management. */
 .jobseeker-stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .jobseeker-stat-grid .dashboard-stat-card { grid-template-columns: 42px minmax(0, 1fr); column-gap: 16px; }
