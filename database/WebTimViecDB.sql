@@ -294,13 +294,15 @@ INSERT INTO VaiTro (TenVaiTro, MoTa) VALUES
     (N'NguoiTimViec', N'Người tìm việc: tạo và quản lý hồ sơ của mình');
 GO
 
-INSERT INTO NhomNganh (TenNhomNganh, MoTa) VALUES
-    (N'Công nghệ thông tin', N'Phát triển phần mềm, hạ tầng, dữ liệu, bảo mật'),
-    (N'Kinh doanh - Bán hàng', N'Kinh doanh, bán hàng, chăm sóc khách hàng'),
-    (N'Kế toán - Tài chính', N'Kế toán, kiểm toán, ngân hàng, tài chính'),
-    (N'Marketing - Truyền thông', N'Marketing, quảng cáo, nội dung, truyền thông'),
-    (N'Giáo dục - Đào tạo', N'Giảng dạy, đào tạo, nghiên cứu'),
-    (N'Cơ khí - Điện - Điện tử', N'Cơ khí chế tạo, điện công nghiệp, điện tử');
+INSERT INTO NhomNganh (TenNhomNganh, MoTa, HinhAnhSmall) VALUES
+    (N'Công nghệ thông tin', N'Phát triển phần mềm, hạ tầng, dữ liệu, bảo mật', N'/uploads/subject%20group/cong-nghe-thong-tin.jpg'),
+    (N'Kinh doanh - Bán hàng', N'Kinh doanh, bán hàng, chăm sóc khách hàng', N'/uploads/subject%20group/kinh-doanh-ban-hang.jpg'),
+    (N'Kế toán - Tài chính', N'Kế toán, kiểm toán, ngân hàng, tài chính', N'/uploads/subject%20group/ke-toan-tai-chinh.jpg'),
+    (N'Marketing - Truyền thông', N'Marketing, quảng cáo, nội dung, truyền thông', N'/uploads/subject%20group/marketing-truyen-thong.jpg'),
+    (N'Giáo dục - Đào tạo', N'Giảng dạy, đào tạo, nghiên cứu', N'/uploads/subject%20group/giao-duc-dao-tao.jpg'),
+    (N'Cơ khí - Điện - Điện tử', N'Cơ khí chế tạo, điện công nghiệp, điện tử', N'/uploads/subject%20group/co-khi-dien-dien-tu.jpg'),
+    (N'Du lịch - Nhà hàng - Khách sạn', N'Dịch vụ lưu trú, ăn uống và lữ hành.', N'/uploads/subject%20group/du-lich-nha-hang-khach-san.jpg'),
+    (N'Logistics - Vận tải', N'Kho vận, giao nhận và điều phối vận tải.', N'/uploads/subject%20group/logistics-van-tai.jpg');
 GO
 
 INSERT INTO NganhNghe (MaNhomNganh, TenNganh, MoTa, HinhAnhSmall)
