@@ -43,11 +43,14 @@
                     <strong>@(skill.MucDo ?? "Chưa cập nhật")</strong>
                     <small>@(skill.SoNamSuDung is decimal years ? $"{years:0.#} năm sử dụng" : "Chưa bổ sung thời gian")</small>
                 </div>
-                <form asp-action="DeleteSkill" method="post" onsubmit="return confirm('Bạn có chắc muốn xóa kỹ năng này?');">
-                    <input type="hidden" name="id" value="@skill.MaKyNang" />
-                    <input type="hidden" name="resumeId" value="@ViewBag.ResumeId" />
-                    <button class="delete-button" type="submit">Xóa</button>
-                </form>
+                <div class="experience-actions">
+                    <a class="outline-button" asp-action="EditSkill" asp-route-id="@skill.MaKyNang" asp-route-resumeId="@ViewBag.ResumeId" aria-label="Sửa kỹ năng @skill.TenKyNang">Sửa</a>
+                    <form asp-action="DeleteSkill" method="post" onsubmit="return confirm('Bạn có chắc muốn xóa kỹ năng này?');">
+                        <input type="hidden" name="id" value="@skill.MaKyNang" />
+                        <input type="hidden" name="resumeId" value="@ViewBag.ResumeId" />
+                        <button class="delete-button" type="submit">Xóa</button>
+                    </form>
+                </div>
             </article>
         }
     </div>

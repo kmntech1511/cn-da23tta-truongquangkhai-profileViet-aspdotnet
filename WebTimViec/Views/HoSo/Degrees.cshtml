@@ -25,10 +25,13 @@
             <strong>@(item.ChuyenNganh ?? "Chưa cập nhật chuyên ngành")</strong>
             <p>@(item.TruongDaoTao ?? "Chưa cập nhật trường đào tạo") · @(item.NamTotNghiep?.ToString() ?? "Chưa cập nhật năm tốt nghiệp")</p>
         </div>
-        <form asp-action="DeleteDegree" method="post" onsubmit="return confirm('Bạn có chắc muốn xóa bằng cấp này?');">
-            <input type="hidden" name="id" value="@item.MaBangCap" />
-            <input type="hidden" name="resumeId" value="@ViewBag.ResumeId" />
-            <button class="delete-button" type="submit">Xóa</button>
-        </form>
+        <div class="experience-actions">
+            <a class="outline-button" asp-action="EditDegree" asp-route-id="@item.MaBangCap" asp-route-resumeId="@ViewBag.ResumeId" aria-label="Sửa bằng cấp @item.TenBangCap">Sửa</a>
+            <form asp-action="DeleteDegree" method="post" onsubmit="return confirm('Bạn có chắc muốn xóa bằng cấp này?');">
+                <input type="hidden" name="id" value="@item.MaBangCap" />
+                <input type="hidden" name="resumeId" value="@ViewBag.ResumeId" />
+                <button class="delete-button" type="submit">Xóa</button>
+            </form>
+        </div>
     </article>}</div>}</div>
 </section>

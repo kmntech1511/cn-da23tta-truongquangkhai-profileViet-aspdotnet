@@ -24,10 +24,13 @@
             <h2>@item.TenChungChi</h2>
             <strong>@(item.LoaiChungChi ?? "Chứng chỉ chuyên môn")</strong>
             <p>@(item.NoiCap ?? "Chưa cập nhật nơi cấp") · @(item.NgayCap?.ToString("dd/MM/yyyy") ?? "Chưa cập nhật ngày cấp")@(item.NgayHetHan.HasValue ? $" · Hết hạn {item.NgayHetHan:dd/MM/yyyy}" : "")</p>@if(!string.IsNullOrWhiteSpace(item.SoHieu)){<small>Số hiệu: @item.SoHieu</small>}</div>
-            <form asp-action="DeleteCertificate" method="post" onsubmit="return confirm('Bạn có chắc muốn xóa chứng chỉ này?');">
-                <input type="hidden" name="id" value="@item.MaChungChi" />
-                <input type="hidden" name="resumeId" value="@ViewBag.ResumeId" />
-                <button class="delete-button" type="submit">Xóa</button>
-            </form>
+            <div class="experience-actions">
+                <a class="outline-button" asp-action="EditCertificate" asp-route-id="@item.MaChungChi" asp-route-resumeId="@ViewBag.ResumeId" aria-label="Sửa chứng chỉ @item.TenChungChi">Sửa</a>
+                <form asp-action="DeleteCertificate" method="post" onsubmit="return confirm('Bạn có chắc muốn xóa chứng chỉ này?');">
+                    <input type="hidden" name="id" value="@item.MaChungChi" />
+                    <input type="hidden" name="resumeId" value="@ViewBag.ResumeId" />
+                    <button class="delete-button" type="submit">Xóa</button>
+                </form>
+            </div>
         </article>}</div>}</div>
     </section>

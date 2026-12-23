@@ -1,6 +1,8 @@
 @model WebTimViec.Models.HoSo.KyNangViewModel
 @{
-    ViewData["Title"] = "Thêm kỹ năng";
+    bool isEditing = ViewData["IsEditing"] is true;
+    var originalId = ViewData["OriginalId"] as int?;
+    ViewData["Title"] = isEditing ? "Sửa kỹ năng" : "Thêm kỹ năng";
     var skills = ((IEnumerable<WebTimViec.Models.Entities.KyNang>)ViewBag.Skills).ToList();
     var levels = new[]
     {
@@ -18,13 +20,13 @@
         <div class="profile-heading">
             <div>
                 <span class="eyebrow">NĂNG LỰC CHUYÊN MÔN</span>
-                <h1>Thêm kỹ năng</h1>
-                <p>Làm nổi bật thế mạnh phù hợp với công việc bạn đang tìm kiếm.</p>
+                <h1>@ViewData["Title"]</h1>
+                <p>@(isEditing ? "Cập nhật kỹ năng, mức độ và thời gian sử dụng trong hồ sơ của bạn." : "Làm nổi bật thế mạnh phù hợp với công việc bạn đang tìm kiếm.")</p>
             </div>
             <a class="outline-button" asp-action="Skills" asp-route-id="@Model.MaHoSo">← Danh sách kỹ năng</a>
         </div>
         <div class="resume-form-card">
-            <form asp-action="AddSkill" method="post" class="resume-form" data-resume-editor>
+            <form asp-action="@(isEditing ? "EditSkill" : "AddSkill")" asp-route-id="@originalId" method="post" class="resume-form" data-resume-editor>
                 <input asp-for="MaHoSo" type="hidden" />
                 <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
                 <div class="form-section-title">
@@ -37,7 +39,7 @@
                         <option value="">Chọn kỹ năng</option>
                         @foreach (var skill in skills)
                         {
-                            <option value="@skill.MaKyNang">@skill.TenKyNang@(string.IsNullOrWhiteSpace(skill.LoaiKyNang) ? "" : $" - {skill.LoaiKyNang}")</option>
+                            <option value="@skill.MaKyNang">@skill.TenKyNang@(string.IsNullOrWhiteSpace(skill.LoaiKyNang) ? "" : $" - {skill.LoaiKyNang}")@(!skill.TrangThai ? " (đã ẩn)" : "")</option>
                         }
                     </select>
                     <p id="skill-choice-hint" class="form-hint">@(skills.Count > 0 ? "Có thể gõ không dấu !" : "Chưa có kỹ năng để lựa chọn. Vui lòng quay lại sau.")</p>
@@ -71,7 +73,7 @@
 
                 <div class="form-actions">
                     <a class="outline-button" asp-action="Skills" asp-route-id="@Model.MaHoSo">Hủy</a>
-                    <button class="button" type="submit" disabled="@(skills.Count == 0)">Lưu kỹ năng</button>
+                    <button class="button" type="submit" disabled="@(skills.Count == 0)">@(isEditing ? "Lưu thay đổi" : "Lưu kỹ năng")</button>
                 </div>
             </form>
         </div>

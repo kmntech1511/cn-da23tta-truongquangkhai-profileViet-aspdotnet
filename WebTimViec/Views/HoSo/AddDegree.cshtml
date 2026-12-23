@@ -1,6 +1,8 @@
 @model WebTimViec.Models.HoSo.BangCapViewModel
 @{
-    ViewData["Title"] = "Thêm bằng cấp";
+    bool isEditing = ViewData["IsEditing"] is true;
+    var originalId = ViewData["OriginalId"] as int?;
+    ViewData["Title"] = isEditing ? "Sửa bằng cấp" : "Thêm bằng cấp";
     var degreeOrder = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
     {
         ["Trung cấp"] = 0, ["Cao đẳng"] = 1, ["Đại học"] = 2, ["Thạc sĩ"] = 3, ["Tiến sĩ"] = 4
@@ -18,14 +20,14 @@
         <div class="profile-heading">
             <div>
                 <span class="eyebrow">HỌC VẤN &amp; ĐÀO TẠO</span>
-                <h1>Thêm bằng cấp</h1>
-                <p>Bổ sung quá trình học tập và chuyên môn của bạn vào hồ sơ.</p>
+                <h1>@ViewData["Title"]</h1>
+                <p>@(isEditing ? "Cập nhật bằng cấp và thông tin đào tạo trong hồ sơ của bạn." : "Bổ sung quá trình học tập và chuyên môn của bạn vào hồ sơ.")</p>
             </div>
             <a class="outline-button" asp-action="Degrees" asp-route-id="@Model.MaHoSo">← Danh sách bằng cấp</a>
         </div>
 
         <div class="resume-form-card">
-            <form asp-action="AddDegree" method="post" class="resume-form">
+            <form asp-action="@(isEditing ? "EditDegree" : "AddDegree")" asp-route-id="@originalId" method="post" class="resume-form">
                 <input asp-for="MaHoSo" type="hidden" />
                 <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
 
@@ -44,7 +46,7 @@
                                 var level = degree.CapDo?.Trim();
                                 var label = string.IsNullOrWhiteSpace(level) || string.Equals(name, level, StringComparison.OrdinalIgnoreCase)
                                     ? name : $"{name} - {level}";
-                                <option value="@degree.MaBangCap">@label</option>
+                                <option value="@degree.MaBangCap">@label@(!degree.TrangThai ? " (đã ẩn)" : "")</option>
                             }
                         </select>
                         <p id="degree-choice-hint" class="form-hint">@(degrees.Count > 0 ? "Chọn bằng cấp trong danh sách hiện có." : "Chưa có bằng cấp để lựa chọn. Vui lòng quay lại sau.")</p>
@@ -79,7 +81,7 @@
 
                 <div class="form-actions">
                     <a class="outline-button" asp-action="Degrees" asp-route-id="@Model.MaHoSo">Hủy</a>
-                    <button class="button" type="submit" disabled="@(degrees.Count == 0)">Lưu bằng cấp</button>
+                    <button class="button" type="submit" disabled="@(degrees.Count == 0)">@(isEditing ? "Lưu thay đổi" : "Lưu bằng cấp")</button>
                 </div>
             </form>
         </div>

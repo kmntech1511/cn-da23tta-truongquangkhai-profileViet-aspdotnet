@@ -405,6 +405,74 @@ public class HoSoController(AppDbContext context) : Controller
         return RedirectToAction(nameof(Certificates), new { id = model.MaHoSo });
     }
 
+    [HttpGet]
+    public async Task<IActionResult> EditCertificate(int id, int resumeId)
+    {
+        if (!await OwnsResume(resumeId)) return NotFound();
+        var certificate = await context.DatChungChis.AsNoTracking()
+            .FirstOrDefaultAsync(x => x.MaHoSo == resumeId && x.MaChungChi == id);
+        if (certificate is null) return NotFound();
+
+        return await CertificateEditor(new ChungChiViewModel
+        {
+            MaHoSo = resumeId,
+            MaChungChi = certificate.MaChungChi,
+            SoHieu = certificate.SoHieu,
+            NoiCap = certificate.NoiCap,
+            NgayCap = certificate.NgayCap,
+            NgayHetHan = certificate.NgayHetHan
+        }, id);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> EditCertificate(int id, ChungChiViewModel model)
+    {
+        if (!await OwnsResume(model.MaHoSo)) return NotFound();
+        var certificate = await context.DatChungChis.Include(x => x.MaHoSoNavigation)
+            .FirstOrDefaultAsync(x => x.MaHoSo == model.MaHoSo && x.MaChungChi == id);
+        if (certificate is null) return NotFound();
+
+        if (model.NgayCap.HasValue && model.NgayHetHan.HasValue && model.NgayHetHan <= model.NgayCap)
+            ModelState.AddModelError(nameof(model.NgayHetHan), "Ngày hết hạn phải sau ngày cấp, không được trùng ngày.");
+
+        if (model.MaChungChi != id)
+        {
+            if (await context.DatChungChis.AnyAsync(x => x.MaHoSo == model.MaHoSo && x.MaChungChi == model.MaChungChi))
+                ModelState.AddModelError(nameof(model.MaChungChi), "Chứng chỉ này đã có trong hồ sơ.");
+            if (!await context.ChungChis.AnyAsync(x => x.MaChungChi == model.MaChungChi && x.TrangThai))
+                ModelState.AddModelError(nameof(model.MaChungChi), "Vui lòng chọn chứng chỉ đang hoạt động trong danh sách.");
+        }
+
+        if (!ModelState.IsValid) return await CertificateEditor(model, id);
+
+        var resume = certificate.MaHoSoNavigation;
+        if (model.MaChungChi != id)
+        {
+            // The catalog ID is part of the key; replace the link in one SaveChanges transaction.
+            context.DatChungChis.Remove(certificate);
+            certificate = new Models.Entities.DatChungChi { MaHoSo = model.MaHoSo, MaChungChi = model.MaChungChi };
+            context.DatChungChis.Add(certificate);
+        }
+        certificate.SoHieu = model.SoHieu?.Trim();
+        certificate.NoiCap = model.NoiCap?.Trim();
+        certificate.NgayCap = model.NgayCap;
+        certificate.NgayHetHan = model.NgayHetHan;
+        resume.NgayCapNhat = DateTime.Now;
+        await context.SaveChangesAsync();
+        return RedirectToAction(nameof(Certificates), new { id = model.MaHoSo });
+    }
+
+    private async Task<IActionResult> CertificateEditor(ChungChiViewModel model, int originalId)
+    {
+        ViewData["IsEditing"] = true;
+        ViewData["OriginalId"] = originalId;
+        ViewBag.Certificates = await context.ChungChis
+            .Where(x => x.TrangThai || x.MaChungChi == originalId)
+            .OrderBy(x => x.TenChungChi).ToListAsync();
+        return View(nameof(AddCertificate), model);
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteCertificate(int id, int resumeId)
@@ -520,6 +588,68 @@ public class HoSoController(AppDbContext context) : Controller
         return RedirectToAction(nameof(Degrees), new { id = model.MaHoSo });
     }
 
+    [HttpGet]
+    public async Task<IActionResult> EditDegree(int id, int resumeId)
+    {
+        if (!await OwnsResume(resumeId)) return NotFound();
+        var degree = await context.CoBangCaps.AsNoTracking()
+            .FirstOrDefaultAsync(x => x.MaHoSo == resumeId && x.MaBangCap == id);
+        if (degree is null) return NotFound();
+
+        return await DegreeEditor(new BangCapViewModel
+        {
+            MaHoSo = resumeId,
+            MaBangCap = degree.MaBangCap,
+            TruongDaoTao = degree.TruongDaoTao,
+            ChuyenNganh = degree.ChuyenNganh,
+            NamTotNghiep = degree.NamTotNghiep
+        }, id);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> EditDegree(int id, BangCapViewModel model)
+    {
+        if (!await OwnsResume(model.MaHoSo)) return NotFound();
+        var degree = await context.CoBangCaps.Include(x => x.MaHoSoNavigation)
+            .FirstOrDefaultAsync(x => x.MaHoSo == model.MaHoSo && x.MaBangCap == id);
+        if (degree is null) return NotFound();
+
+        if (model.MaBangCap != id)
+        {
+            if (await context.CoBangCaps.AnyAsync(x => x.MaHoSo == model.MaHoSo && x.MaBangCap == model.MaBangCap))
+                ModelState.AddModelError(nameof(model.MaBangCap), "Bằng cấp này đã có trong hồ sơ.");
+            if (!await context.BangCaps.AnyAsync(x => x.MaBangCap == model.MaBangCap && x.TrangThai))
+                ModelState.AddModelError(nameof(model.MaBangCap), "Vui lòng chọn bằng cấp đang hoạt động trong danh sách.");
+        }
+
+        if (!ModelState.IsValid) return await DegreeEditor(model, id);
+
+        var resume = degree.MaHoSoNavigation;
+        if (model.MaBangCap != id)
+        {
+            context.CoBangCaps.Remove(degree);
+            degree = new Models.Entities.CoBangCap { MaHoSo = model.MaHoSo, MaBangCap = model.MaBangCap };
+            context.CoBangCaps.Add(degree);
+        }
+        degree.TruongDaoTao = model.TruongDaoTao?.Trim();
+        degree.ChuyenNganh = model.ChuyenNganh?.Trim();
+        degree.NamTotNghiep = model.NamTotNghiep;
+        resume.NgayCapNhat = DateTime.Now;
+        await context.SaveChangesAsync();
+        return RedirectToAction(nameof(Degrees), new { id = model.MaHoSo });
+    }
+
+    private async Task<IActionResult> DegreeEditor(BangCapViewModel model, int originalId)
+    {
+        ViewData["IsEditing"] = true;
+        ViewData["OriginalId"] = originalId;
+        ViewBag.Degrees = await context.BangCaps
+            .Where(x => x.TrangThai || x.MaBangCap == originalId)
+            .OrderBy(x => x.TenBangCap).ToListAsync();
+        return View(nameof(AddDegree), model);
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteDegree(int id, int resumeId)
@@ -587,6 +717,66 @@ public class HoSoController(AppDbContext context) : Controller
 
         await context.SaveChangesAsync();
         return RedirectToAction(nameof(Skills), new { id = model.MaHoSo });
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> EditSkill(int id, int resumeId)
+    {
+        if (!await OwnsResume(resumeId)) return NotFound();
+        var skill = await context.CoKyNangs.AsNoTracking()
+            .FirstOrDefaultAsync(x => x.MaHoSo == resumeId && x.MaKyNang == id);
+        if (skill is null) return NotFound();
+
+        return await SkillEditor(new KyNangViewModel
+        {
+            MaHoSo = resumeId,
+            MaKyNang = skill.MaKyNang,
+            MucDo = skill.MucDo ?? string.Empty,
+            SoNamSuDung = skill.SoNamSuDung
+        }, id);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> EditSkill(int id, KyNangViewModel model)
+    {
+        if (!await OwnsResume(model.MaHoSo)) return NotFound();
+        var skill = await context.CoKyNangs.Include(x => x.MaHoSoNavigation)
+            .FirstOrDefaultAsync(x => x.MaHoSo == model.MaHoSo && x.MaKyNang == id);
+        if (skill is null) return NotFound();
+
+        if (model.MaKyNang != id)
+        {
+            if (await context.CoKyNangs.AnyAsync(x => x.MaHoSo == model.MaHoSo && x.MaKyNang == model.MaKyNang))
+                ModelState.AddModelError(nameof(model.MaKyNang), "Kỹ năng này đã có trong hồ sơ.");
+            if (!await context.KyNangs.AnyAsync(x => x.MaKyNang == model.MaKyNang && x.TrangThai))
+                ModelState.AddModelError(nameof(model.MaKyNang), "Vui lòng chọn kỹ năng đang hoạt động trong danh sách.");
+        }
+
+        if (!ModelState.IsValid) return await SkillEditor(model, id);
+
+        var resume = skill.MaHoSoNavigation;
+        if (model.MaKyNang != id)
+        {
+            context.CoKyNangs.Remove(skill);
+            skill = new Models.Entities.CoKyNang { MaHoSo = model.MaHoSo, MaKyNang = model.MaKyNang };
+            context.CoKyNangs.Add(skill);
+        }
+        skill.MucDo = model.MucDo;
+        skill.SoNamSuDung = model.SoNamSuDung;
+        resume.NgayCapNhat = DateTime.Now;
+        await context.SaveChangesAsync();
+        return RedirectToAction(nameof(Skills), new { id = model.MaHoSo });
+    }
+
+    private async Task<IActionResult> SkillEditor(KyNangViewModel model, int originalId)
+    {
+        ViewData["IsEditing"] = true;
+        ViewData["OriginalId"] = originalId;
+        ViewBag.Skills = await context.KyNangs
+            .Where(x => x.TrangThai || x.MaKyNang == originalId)
+            .OrderBy(x => x.TenKyNang).ToListAsync();
+        return View(nameof(AddSkill), model);
     }
 
     [HttpPost]

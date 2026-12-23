@@ -1,6 +1,8 @@
 @model WebTimViec.Models.HoSo.ChungChiViewModel
 @{
-    ViewData["Title"] = "Thêm chứng chỉ";
+    bool isEditing = ViewData["IsEditing"] is true;
+    var originalId = ViewData["OriginalId"] as int?;
+    ViewData["Title"] = isEditing ? "Sửa chứng chỉ" : "Thêm chứng chỉ";
     var certificates = ((IEnumerable<WebTimViec.Models.Entities.ChungChi>)ViewBag.Certificates).ToList();
 }
 
@@ -11,14 +13,14 @@
         <div class="profile-heading">
             <div>
                 <span class="eyebrow">CHỨNG CHỈ &amp; NĂNG LỰC</span>
-                <h1>Thêm chứng chỉ</h1>
-                <p>Bổ sung chứng chỉ để thể hiện rõ hơn chuyên môn và quá trình học tập của bạn.</p>
+                <h1>@ViewData["Title"]</h1>
+                <p>@(isEditing ? "Cập nhật chứng chỉ và thông tin cấp trong hồ sơ của bạn." : "Bổ sung chứng chỉ để thể hiện rõ hơn chuyên môn và quá trình học tập của bạn.")</p>
             </div>
             <a class="outline-button" asp-action="Certificates" asp-route-id="@Model.MaHoSo">← Danh sách chứng chỉ</a>
         </div>
 
         <div class="resume-form-card">
-            <form asp-action="AddCertificate" method="post" class="resume-form" data-resume-editor>
+            <form asp-action="@(isEditing ? "EditCertificate" : "AddCertificate")" asp-route-id="@originalId" method="post" class="resume-form" data-resume-editor>
                 <input asp-for="MaHoSo" type="hidden" />
                 <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
 
@@ -32,7 +34,7 @@
                         <option value="">Chọn chứng chỉ</option>
                         @foreach (var certificate in certificates)
                         {
-                            <option value="@certificate.MaChungChi">@certificate.TenChungChi@(string.IsNullOrWhiteSpace(certificate.LoaiChungChi) ? "" : $" - {certificate.LoaiChungChi}")</option>
+                            <option value="@certificate.MaChungChi">@certificate.TenChungChi@(string.IsNullOrWhiteSpace(certificate.LoaiChungChi) ? "" : $" - {certificate.LoaiChungChi}")@(!certificate.TrangThai ? " (đã ẩn)" : "")</option>
                         }
                     </select>
                     <p id="certificate-choice-hint" class="form-hint">@(certificates.Count > 0 ? "Có thể tìm không dấu, ví dụ: tin hoc hoặc ngoai ngu." : "Chưa có chứng chỉ để lựa chọn. Vui lòng quay lại sau.")</p>
@@ -72,7 +74,7 @@
 
                 <div class="form-actions">
                     <a class="outline-button" asp-action="Certificates" asp-route-id="@Model.MaHoSo">Hủy</a>
-                    <button class="button" type="submit" disabled="@(certificates.Count == 0)">Lưu chứng chỉ</button>
+                    <button class="button" type="submit" disabled="@(certificates.Count == 0)">@(isEditing ? "Lưu thay đổi" : "Lưu chứng chỉ")</button>
                 </div>
             </form>
         </div>
