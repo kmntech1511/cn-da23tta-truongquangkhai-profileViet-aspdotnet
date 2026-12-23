@@ -14,6 +14,7 @@ public sealed class DashboardViewModel
     public DateTime ThoiDiemThongKe { get; init; }
     public const int SoHoSoMoiTrang = 5;
     public string? TenDangNhapTimKiem { get; init; }
+    public int? MaNguoiDung { get; init; }
     public int TrangHoSo { get; init; } = 1;
     public int TongHoSoKetQua { get; init; }
     public int SoTrangHoSo => Math.Max(1, (int)Math.Ceiling(TongHoSoKetQua / (double)SoHoSoMoiTrang));

@@ -1,10 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const resumeSearch = document.querySelector('.dashboard-resume-search');
-    const resumeResults = document.querySelector('[data-dashboard-resume-results]');
-    if (resumeSearch && resumeResults) {
-        const input = resumeSearch.elements.tenDangNhap;
-        const description = document.querySelector('[data-dashboard-resume-description]');
-        const status = document.querySelector('#dashboard-resume-search-status');
+    document.querySelectorAll('[data-admin-live-search]').forEach(searchForm => {
+        const key = searchForm.dataset.adminLiveSearch;
+        const resultsSelector = `[data-admin-live-results="${key}"]`;
+        const descriptionSelector = `[data-admin-live-description="${key}"]`;
+        const results = document.querySelector(resultsSelector);
+        if (!results) return;
+        const keywordField = searchForm.dataset.liveKeyword;
+        const input = searchForm.elements[keywordField];
+        const filters = [...searchForm.querySelectorAll('select[name]')];
+        const description = document.querySelector(descriptionSelector);
+        const status = document.querySelector(`[data-admin-live-status="${key}"]`);
         let timer;
         let currentRequest;
         let sequence = 0;
@@ -15,12 +20,15 @@ document.addEventListener('DOMContentLoaded', () => {
             currentRequest?.abort();
             sequence++;
         };
-        const busy = value => resumeResults.setAttribute('aria-busy', String(value));
+        const busy = value => results.setAttribute('aria-busy', String(value));
         const searchUrl = () => {
-            const url = new URL(resumeSearch.action);
-            url.searchParams.delete('trangHoSo');
-            url.searchParams.delete('tenDangNhap');
-            if (input.value.trim()) url.searchParams.set('tenDangNhap', input.value.trim());
+            const url = new URL(searchForm.action);
+            url.searchParams.delete(searchForm.dataset.livePage);
+            url.searchParams.delete('maNguoiDung');
+            new FormData(searchForm).forEach((value, name) => {
+                url.searchParams.delete(name);
+                if (typeof value === 'string' && value.trim()) url.searchParams.set(name, value.trim());
+            });
             return url;
         };
         const load = async (url, version) => {
@@ -28,22 +36,23 @@ document.addEventListener('DOMContentLoaded', () => {
             currentRequest = request;
             try {
                 const response = await fetch(url, { method: 'GET', credentials: 'same-origin', cache: 'no-store', signal: request.signal });
-                if (!response.ok || response.redirected) throw new Error('Could not load resume results');
+                if (!response.ok || response.redirected) throw new Error('Could not load search results');
                 const html = await response.text();
                 if (request.signal.aborted || version !== sequence) return;
                 const page = new DOMParser().parseFromString(html, 'text/html');
-                const nextResults = page.querySelector('[data-dashboard-resume-results]');
-                const nextDescription = page.querySelector('[data-dashboard-resume-description]');
-                if (!nextResults || !nextDescription) throw new Error('Missing resume results');
-                resumeResults.innerHTML = nextResults.innerHTML;
-                resumeResults.dataset.resultCount = nextResults.dataset.resultCount;
-                description.textContent = nextDescription.textContent;
-                status.textContent = Number(nextResults.dataset.resultCount) === 0
-                    ? 'Không tìm thấy hồ sơ phù hợp.' : nextDescription.textContent;
+                const nextResults = page.querySelector(resultsSelector);
+                const nextDescription = page.querySelector(descriptionSelector);
+                if (!nextResults || (description && !nextDescription)) throw new Error('Missing search results');
+                results.innerHTML = nextResults.innerHTML;
+                results.dataset.resultCount = nextResults.dataset.resultCount;
+                if (description) description.textContent = nextDescription.textContent;
+                status.textContent = nextDescription
+                    ? (Number(nextResults.dataset.resultCount) === 0 ? searchForm.dataset.liveEmptyMessage : nextDescription.textContent)
+                    : '';
                 history.replaceState(history.state, '', url);
             } catch {
                 if (!request.signal.aborted && version === sequence) {
-                    status.textContent = 'Chưa tải được kết quả. Nhấn kính lúp để thử lại.';
+                    status.textContent = 'Chưa tải được kết quả. Nhấn nút tìm kiếm để thử lại.';
                 }
             } finally {
                 if (version === sequence) {
@@ -55,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const schedule = (delay = 250, url = searchUrl()) => {
             cancelPending();
             busy(true);
-            status.textContent = 'Đang tìm hồ sơ…';
+            status.textContent = `Đang tìm ${searchForm.dataset.liveSubject}…`;
             const version = sequence;
             timer = setTimeout(() => load(url, version), delay);
         };
@@ -63,37 +72,52 @@ document.addEventListener('DOMContentLoaded', () => {
             composing = true;
             cancelPending();
             busy(true);
-            status.textContent = 'Đang nhập tên đăng nhập…';
+            status.textContent = 'Đang nhập từ khóa…';
         });
         input.addEventListener('compositionend', () => { composing = false; schedule(); });
         input.addEventListener('input', event => {
             if (!composing && !event.isComposing) schedule();
         });
-        resumeSearch.addEventListener('submit', event => {
+        filters.forEach(filter => filter.addEventListener('change', () => schedule(0)));
+        searchForm.addEventListener('submit', event => {
             event.preventDefault();
             if (!composing) schedule(0);
         });
-        resumeResults.addEventListener('click', event => {
-            if (resumeResults.getAttribute('aria-busy') === 'true') {
+        const handleResultLink = event => {
+            if (results.contains(event.target) && results.getAttribute('aria-busy') === 'true') {
                 event.preventDefault();
                 event.stopImmediatePropagation();
                 return;
             }
-            const link = event.target.closest('.dashboard-resume-pagination a, [data-resume-reset]');
+            const link = event.target.closest('.dashboard-resume-pagination a, [data-resume-reset], [data-admin-live-page], [data-admin-live-reset]');
             if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             const url = new URL(link.href);
-            input.value = url.searchParams.get('tenDangNhap') || '';
+            input.value = url.searchParams.get(keywordField) || '';
+            filters.forEach(filter => { filter.value = url.searchParams.get(filter.name) || ''; });
             schedule(0, url);
-            if (link.hasAttribute('data-resume-reset')) input.focus();
-        }, true);
-        resumeResults.addEventListener('submit', event => {
-            if (resumeResults.getAttribute('aria-busy') === 'true') {
+            if (link.matches('[data-resume-reset], [data-admin-live-reset]')) input.focus();
+        };
+        results.addEventListener('click', handleResultLink, true);
+        searchForm.addEventListener('click', handleResultLink, true);
+        results.addEventListener('submit', event => {
+            if (results.getAttribute('aria-busy') === 'true') {
                 event.preventDefault();
                 event.stopImmediatePropagation();
+                return;
             }
+            const jump = event.target.closest('form[data-admin-live-jump]');
+            if (!jump) return;
+            event.preventDefault();
+            if (!jump.reportValidity()) return;
+            const url = new URL(jump.action);
+            new FormData(jump).forEach((value, name) => {
+                url.searchParams.delete(name);
+                if (typeof value === 'string' && value.trim()) url.searchParams.set(name, value.trim());
+            });
+            schedule(0, url);
         }, true);
-    }
+    });
 
     document.querySelectorAll('[data-resume-editor]').forEach((form) => {
         const salary = form.querySelector('[data-salary-input]');

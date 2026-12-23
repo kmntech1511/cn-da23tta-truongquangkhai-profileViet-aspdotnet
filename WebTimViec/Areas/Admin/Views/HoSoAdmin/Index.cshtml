@@ -1,93 +1,218 @@
+@using System.Globalization
 @model WebTimViec.Models.Admin.NguoiTimViecAdminViewModel
-
 @{
     Layout = "_AdminLayout";
     ViewData["Title"] = "Người tìm việc";
+    ViewData["BodyClass"] = "admin-dashboard-page admin-jobseekers-page";
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+    var statusValue = Model.TrangThai?.ToString().ToLowerInvariant();
+    var statistics = new[]
+    {
+        (Label: "Tổng người tìm việc", Count: Model.TongNguoiDung, Icon: "users", Color: "blue"),
+        (Label: "Đang hoạt động", Count: Model.DangHoatDong, Icon: "active", Color: "green"),
+        (Label: "Đã khóa", Count: Model.DaKhoa, Icon: "lock", Color: "orange")
+    };
 }
 
-<div class="admin-page-heading">
-    <span class="eyebrow">QUẢN LÝ TÀI KHOẢN</span>
-    <h1>Người tìm việc</h1>
-    <p>Theo dõi tài khoản và trạng thái hoạt động của người tìm việc.</p>
-</div>
+<div class="admin-dashboard admin-jobseekers">
+    <svg class="dashboard-icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="people-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /><circle cx="9" cy="7" r="4" /></symbol>
+            <symbol id="people-active" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></symbol>
+            <symbol id="people-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v2" /></symbol>
+            <symbol id="people-unlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V6a4 4 0 0 1 7.5-2m-3.5 11v2" /></symbol>
+            <symbol id="people-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></symbol>
+            <symbol id="people-resume" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6" /></symbol>
+            <symbol id="people-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7" /></symbol>
+            <symbol id="people-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+        </defs>
+    </svg>
 
-@if (TempData["SuccessMessage"] is string message)
-{
-<div class="admin-alert success">@message</div>
-}
-
-<section class="admin-panel admin-filter-panel">
-    <form action="@Url.Action("Index", "HoSoAdmin", new { area = "Admin" })" method="get" class="admin-filter-form">
-        <div class="admin-filter-field">
-            <label for="tuKhoa">Tìm kiếm</label>
-            <input id="tuKhoa" name="tuKhoa" value="@Model.TuKhoa" placeholder="Họ tên, username hoặc email" />
+    <div class="dashboard-hero">
+        <div class="dashboard-hero-copy">
+            <span class="eyebrow">QUẢN LÝ TÀI KHOẢN</span>
+            <h1>Người tìm việc</h1>
+            <p>Theo dõi tài khoản, kiểm tra hồ sơ và quản lý trạng thái hoạt động.</p>
         </div>
+        <a class="admin-secondary-button dashboard-button" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">← Tổng quan</a>
+    </div>
 
-        <div class="admin-filter-field">
-            <label for="trangThai">Trạng thái</label>
-            <select id="trangThai" name="trangThai">
-                <option value="">Tất cả</option>
-                <option value="true" selected="@(Model.TrangThai == true)">Đang hoạt động</option>
-                <option value="false" selected="@(Model.TrangThai == false)">Đã khóa</option>
-            </select>
-        </div>
-
-        <button class="admin-primary-button" type="submit">Lọc dữ liệu</button>
-        <a class="admin-secondary-button" href="@Url.Action("Index", "HoSoAdmin", new { area = "Admin" })">Xóa lọc</a>
-    </form>
-</section>
-
-<section class="admin-panel admin-table-panel">
-    <div class="admin-table-wrapper">
-        <table class="admin-table">
-            <thead>
-                <tr>
-                    <th>Người tìm việc</th>
-                    <th>Email</th>
-                    <th>Ngày đăng ký</th>
-                    <th>Đăng nhập gần nhất</th>
-                    <th>Hồ sơ</th>
-                    <th>Trạng thái</th>
-                    <th class="admin-table-actions">Thao tác</th>
-                </tr>
-            </thead>
-            <tbody>
-                @if (Model.NguoiDung.Count == 0)
-                {
-                <tr>
-                    <td colspan="7" class="admin-empty-cell">Không tìm thấy người tìm việc phù hợp.</td>
-                </tr>
-            }
-            else
-            {
-            @foreach (var user in Model.NguoiDung)
-            {
-            <tr>
-                <td>
-                    <strong class="admin-table-name">@user.HoTen</strong>
-                    <small class="admin-table-subtext">@@@user.TenDangNhap</small>
-                </td>
-                <td>@user.Email</td>
-                <td>@user.NgayDangKy.ToString("dd/MM/yyyy")</td>
-                <td>@(user.LanDangNhapCuoi?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa đăng nhập")</td>
-                <td>@user.SoLuongHoSo</td>
-                <td>
-                    <span class="admin-status @(user.TrangThai ? "active" : "inactive")">
-                        @(user.TrangThai ? "Hoạt động" : "Đã khóa")
-                    </span>
-                </td>
-                <td class="admin-table-actions">
-                    <form action="@Url.Action("ToggleStatus", "HoSoAdmin", new { area = "Admin", id = user.MaNguoiDung, tuKhoa = Model.TuKhoa, trangThai = Model.TrangThai })" method="post" class="admin-inline-form">
-                        @Html.AntiForgeryToken()
-                        <button class="admin-action-button @(user.TrangThai ? "danger" : "")" type="submit">
-                            @(user.TrangThai ? "Khóa" : "Mở khóa")
-                        </button>
-                    </form>
-                </td>
-            </tr>
+    <section class="jobseeker-stat-grid" aria-label="Thống kê tài khoản người tìm việc">
+        @foreach (var statistic in statistics)
+        {
+            <div class="admin-stat-card dashboard-stat-card">
+                <span class="admin-stat-icon @statistic.Color" aria-hidden="true"><svg class="dashboard-icon"><use href="#people-@statistic.Icon" /></svg></span>
+                <strong>@statistic.Count.ToString("N0", vi)</strong>
+                <span class="dashboard-stat-label">@statistic.Label</span>
+            </div>
         }
+    </section>
+
+    <section class="admin-panel jobseeker-filter-panel" aria-label="Tìm và lọc người tìm việc">
+        <form asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-fragment="jobseeker-results" method="get"
+              class="jobseeker-filter-form" role="search" data-admin-live-search="users" data-live-keyword="tuKhoa" data-live-page="trang"
+              data-live-subject="người tìm việc" data-live-empty-message="Không tìm thấy người tìm việc phù hợp.">
+            <div class="admin-filter-field">
+                <label for="tuKhoa">Tìm người tìm việc</label>
+                <input id="tuKhoa" name="tuKhoa" type="search" value="@Model.TuKhoa" maxlength="254" placeholder="Họ tên, tên đăng nhập hoặc email"
+                       autocomplete="off" aria-describedby="jobseeker-search-status" />
+            </div>
+            <div class="admin-filter-field">
+                <label for="trangThai">Trạng thái tài khoản</label>
+                <div class="jobseeker-select">
+                    <select id="trangThai" name="trangThai" aria-describedby="jobseeker-search-status">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="true" selected="@(Model.TrangThai == true)">Đang hoạt động</option>
+                        <option value="false" selected="@(Model.TrangThai == false)">Đã khóa</option>
+                    </select>
+                    <span aria-hidden="true"><svg class="dashboard-icon"><use href="#people-chevron" /></svg></span>
+                </div>
+            </div>
+            <button class="admin-primary-button dashboard-button" type="submit">
+                <svg class="dashboard-icon" aria-hidden="true"><use href="#people-search" /></svg> Tìm kiếm
+            </button>
+            <a class="admin-secondary-button dashboard-button" data-admin-live-reset asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-fragment="jobseeker-results">Xóa bộ lọc</a>
+        </form>
+        <p class="dashboard-resume-search-status" id="jobseeker-search-status" data-admin-live-status="users" role="status" aria-live="polite"></p>
+    </section>
+
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <p class="dashboard-resume-alert is-success" role="status">@successMessage</p>
     }
-</tbody>
-</table>
+    @if (TempData["ErrorMessage"] is string errorMessage)
+    {
+        <p class="dashboard-resume-alert is-error" role="alert">@errorMessage</p>
+    }
+
+    <section class="admin-panel jobseeker-panel" id="jobseeker-results" aria-labelledby="jobseeker-list-heading">
+        <div class="jobseeker-results-heading">
+            <h2 id="jobseeker-list-heading">Danh sách tài khoản</h2>
+        </div>
+        <div data-admin-live-results="users" data-result-count="@Model.TongKetQua" aria-busy="false">
+            <div class="admin-table-wrapper">
+                <table class="admin-table jobseeker-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Người tìm việc</th>
+                            <th scope="col">Liên hệ</th>
+                            <th scope="col">Ngày đăng ký</th>
+                            <th scope="col">Đăng nhập gần nhất</th>
+                            <th scope="col">Hồ sơ</th>
+                            <th scope="col">Trạng thái</th>
+                            <th scope="col">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.NguoiDung.Count == 0)
+                        {
+                            <tr class="jobseeker-empty-row"><td colspan="7">
+                                <div class="dashboard-empty">
+                                    <svg class="dashboard-icon" aria-hidden="true"><use href="#people-users" /></svg>
+                                    <strong>Không tìm thấy người tìm việc phù hợp</strong>
+                                    <p>Thử từ khóa khác hoặc xóa bộ lọc để xem tất cả tài khoản.</p>
+                                </div>
+                            </td></tr>
+                        }
+                        @foreach (var user in Model.NguoiDung)
+                        {
+                            var initial = string.IsNullOrWhiteSpace(user.HoTen) ? "?" : user.HoTen.Trim()[0].ToString().ToUpperInvariant();
+                            var actionLabel = user.TrangThai ? "Khóa" : "Mở khóa";
+                            var confirmation = $"Bạn có chắc muốn {(user.TrangThai ? "khóa" : "mở khóa")} tài khoản “{user.TenDangNhap}”?";
+                            var deleteConfirmation = $"Bạn có chắc muốn xóa tài khoản “{user.TenDangNhap}”? Toàn bộ hồ sơ, kinh nghiệm, kỹ năng, bằng cấp và chứng chỉ trong hồ sơ của tài khoản này sẽ bị xóa. Thao tác này không thể khôi phục.";
+                            <tr>
+                                <td data-label="Tài khoản">
+                                    <div class="jobseeker-identity">
+                                        <span class="dashboard-account-avatar" aria-hidden="true">@initial</span>
+                                        <div><strong class="admin-table-name">@user.HoTen</strong><small class="admin-table-subtext">Tên đăng nhập: @user.TenDangNhap</small></div>
+                                    </div>
+                                </td>
+                                <td data-label="Liên hệ">
+                                    <div class="jobseeker-contact">
+                                        <a href="mailto:@user.Email">@user.Email</a>
+                                        @if (!string.IsNullOrWhiteSpace(user.Sdt)) { <a href="tel:@user.Sdt">@user.Sdt</a> }
+                                        else { <small>Chưa có số điện thoại</small> }
+                                    </div>
+                                </td>
+                                <td data-label="Ngày đăng ký"><time datetime="@user.NgayDangKy.ToString("s")">@user.NgayDangKy.ToString("dd/MM/yyyy")</time></td>
+                                <td data-label="Đăng nhập cuối">
+                                    @if (user.LanDangNhapCuoi is DateTime login)
+                                    {
+                                        <time datetime="@login.ToString("s")">@login.ToString("dd/MM/yyyy")<small class="admin-table-subtext">@login.ToString("HH:mm")</small></time>
+                                    }
+                                    else { <span class="jobseeker-muted">Chưa đăng nhập</span> }
+                                </td>
+                                <td data-label="Hồ sơ">
+                                    @if (user.SoLuongHoSo > 0)
+                                    {
+                                        <a class="jobseeker-resume-count" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"
+                                           asp-route-maNguoiDung="@user.MaNguoiDung" asp-route-tenDangNhap="@user.TenDangNhap" asp-fragment="dashboard-resumes"
+                                           aria-label="Xem @user.SoLuongHoSo hồ sơ của @user.TenDangNhap">
+                                            <svg class="dashboard-icon" aria-hidden="true"><use href="#people-resume" /></svg>@user.SoLuongHoSo
+                                        </a>
+                                    }
+                                    else { <span class="jobseeker-muted">0 hồ sơ</span> }
+                                </td>
+                                <td data-label="Trạng thái"><span class="admin-status @(user.TrangThai ? "active" : "inactive")">@(user.TrangThai ? "Hoạt động" : "Đã khóa")</span></td>
+                                <td data-label="Thao tác">
+                                    <div class="jobseeker-actions">
+                                        <form asp-area="Admin" asp-controller="HoSoAdmin" asp-action="ToggleStatus" method="post" class="jobseeker-status-form"
+                                              data-confirm-message="@confirmation" onsubmit="return confirm(this.dataset.confirmMessage);">
+                                            <input type="hidden" name="id" value="@user.MaNguoiDung" />
+                                            <input type="hidden" name="tuKhoa" value="@Model.TuKhoa" />
+                                            <input type="hidden" name="trangThai" value="@statusValue" />
+                                            <input type="hidden" name="trang" value="@Model.Trang" />
+                                            <input type="hidden" name="trangThaiMoi" value="@(!user.TrangThai ? "true" : "false")" />
+                                            <button class="jobseeker-status-button @(user.TrangThai ? "is-lock" : "is-unlock")" type="submit" aria-label="@actionLabel tài khoản @user.TenDangNhap">
+                                                <svg class="dashboard-icon" aria-hidden="true"><use href="#people-@(user.TrangThai ? "lock" : "unlock")" /></svg>@actionLabel
+                                            </button>
+                                        </form>
+                                        <form asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Delete" method="post" class="jobseeker-status-form"
+                                              data-confirm-message="@deleteConfirmation" onsubmit="return confirm(this.dataset.confirmMessage);">
+                                            <input type="hidden" name="id" value="@user.MaNguoiDung" />
+                                            <input type="hidden" name="tuKhoa" value="@Model.TuKhoa" />
+                                            <input type="hidden" name="trangThai" value="@statusValue" />
+                                            <input type="hidden" name="trang" value="@Model.Trang" />
+                                            <button class="jobseeker-status-button is-delete" type="submit" aria-label="Xóa tài khoản @user.TenDangNhap">
+                                                <svg class="dashboard-icon" aria-hidden="true"><use href="#people-trash" /></svg>Xóa
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            @if (Model.SoTrang > 1)
+            {
+                <nav class="jobseeker-pagination" aria-label="Phân trang người tìm việc">
+                    @if (Model.Trang > 1)
+                    {
+                        <a class="jobseeker-page-arrow is-previous" data-admin-live-page asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-route-tuKhoa="@Model.TuKhoa" asp-route-trangThai="@statusValue" asp-route-trang="@(Model.Trang - 1)" asp-fragment="jobseeker-results" aria-label="Trang trước" title="Trang trước"><svg class="dashboard-icon" aria-hidden="true"><use href="#people-chevron" /></svg></a>
+                    }
+                    else
+                    {
+                        <span class="jobseeker-page-arrow is-previous is-disabled" aria-disabled="true" aria-label="Trang trước"><svg class="dashboard-icon" aria-hidden="true"><use href="#people-chevron" /></svg></span>
+                    }
+                    <form class="jobseeker-page-jump" data-admin-live-jump asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-fragment="jobseeker-results" method="get">
+                        <input type="hidden" name="tuKhoa" value="@Model.TuKhoa" />
+                        <input type="hidden" name="trangThai" value="@statusValue" />
+                        <label for="jobseeker-page">Trang</label>
+                        <input id="jobseeker-page" name="trang" type="number" inputmode="numeric" min="1" max="@Model.SoTrang" step="1" required value="@Model.Trang" aria-label="Số trang muốn xem" />
+                        <span>/ @Model.SoTrang</span>
+                        <button type="submit">Đi</button>
+                    </form>
+                    @if (Model.Trang < Model.SoTrang)
+                    {
+                        <a class="jobseeker-page-arrow" data-admin-live-page asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-route-tuKhoa="@Model.TuKhoa" asp-route-trangThai="@statusValue" asp-route-trang="@(Model.Trang + 1)" asp-fragment="jobseeker-results" aria-label="Trang sau" title="Trang sau"><svg class="dashboard-icon" aria-hidden="true"><use href="#people-chevron" /></svg></a>
+                    }
+                    else
+                    {
+                        <span class="jobseeker-page-arrow is-disabled" aria-disabled="true" aria-label="Trang sau"><svg class="dashboard-icon" aria-hidden="true"><use href="#people-chevron" /></svg></span>
+                    }
+                </nav>
+            }
+        </div>
+    </section>
 </div>
-</section>

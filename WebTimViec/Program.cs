@@ -1,6 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using WebTimViec.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication;
+using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +16,19 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.AccessDeniedPath = "/Account/Login";
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
         options.SlidingExpiration = true;
+        options.Events.OnValidatePrincipal = async cookieContext =>
+        {
+            var db = cookieContext.HttpContext.RequestServices.GetRequiredService<AppDbContext>();
+            bool active = int.TryParse(cookieContext.Principal?.FindFirstValue(ClaimTypes.NameIdentifier), out int userId)
+                && await db.NguoiDungs.AsNoTracking().AnyAsync(
+                    user => user.MaNguoiDung == userId && user.TrangThai,
+                    cookieContext.HttpContext.RequestAborted);
+            if (!active)
+            {
+                cookieContext.RejectPrincipal();
+                await cookieContext.HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            }
+        };
     });
 
 builder.Services.AddDbContext<AppDbContext>(options =>

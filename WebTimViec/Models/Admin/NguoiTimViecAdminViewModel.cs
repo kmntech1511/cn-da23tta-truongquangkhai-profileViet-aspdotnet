@@ -4,6 +4,13 @@ public class NguoiTimViecAdminViewModel
 {
     public string? TuKhoa { get; set; }
     public bool? TrangThai { get; set; }
+    public const int SoNguoiMoiTrang = 10;
+    public int Trang { get; set; } = 1;
+    public int TongKetQua { get; set; }
+    public int TongNguoiDung { get; set; }
+    public int DangHoatDong { get; set; }
+    public int DaKhoa => TongNguoiDung - DangHoatDong;
+    public int SoTrang => Math.Max(1, (int)Math.Ceiling(TongKetQua / (double)SoNguoiMoiTrang));
     public List<NguoiTimViecItemViewModel> NguoiDung { get; set; } = [];
 }
 

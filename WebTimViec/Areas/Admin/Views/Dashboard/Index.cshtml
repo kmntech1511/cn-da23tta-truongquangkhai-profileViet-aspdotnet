@@ -112,9 +112,10 @@
             <div class="admin-panel-heading dashboard-panel-heading dashboard-resume-heading">
                 <div>
                     <h2 id="dashboard-resumes-heading">Hồ sơ mới nhất</h2>
-                    <p data-dashboard-resume-description>@(Model.TenDangNhapTimKiem is null ? "Gõ tên đăng nhập để tìm hồ sơ ngay khi nhập." : $"Tìm được {Model.TongHoSoKetQua} hồ sơ theo tên đăng nhập.")</p>
+                    <p data-dashboard-resume-description data-admin-live-description="resumes">@(Model.TenDangNhapTimKiem is null ? "Gõ tên đăng nhập để tìm hồ sơ ngay khi nhập." : $"Tìm được {Model.TongHoSoKetQua} hồ sơ theo tên đăng nhập.")</p>
                 </div>
-                <form class="dashboard-resume-search" asp-area="Admin" asp-controller="Dashboard" asp-action="Index" asp-fragment="dashboard-resumes" method="get" role="search">
+                <form class="dashboard-resume-search" asp-area="Admin" asp-controller="Dashboard" asp-action="Index" asp-fragment="dashboard-resumes" method="get" role="search"
+                      data-admin-live-search="resumes" data-live-keyword="tenDangNhap" data-live-page="trangHoSo" data-live-subject="hồ sơ" data-live-empty-message="Không tìm thấy hồ sơ phù hợp.">
                     <label class="dashboard-search-label" for="dashboard-username-search">Tìm hồ sơ theo tên đăng nhập</label>
                     <input id="dashboard-username-search" type="search" name="tenDangNhap" value="@Model.TenDangNhapTimKiem" maxlength="50" placeholder="Gõ tên đăng nhập để tìm" autocomplete="off" aria-describedby="dashboard-resume-search-status" />
                     <button type="submit" aria-label="Tìm hồ sơ theo tên đăng nhập" title="Tìm hồ sơ">
@@ -122,8 +123,8 @@
                     </button>
                 </form>
             </div>
-            <p class="dashboard-resume-search-status" id="dashboard-resume-search-status" role="status" aria-live="polite"></p>
-            <div data-dashboard-resume-results data-result-count="@Model.TongHoSoKetQua" aria-busy="false">
+            <p class="dashboard-resume-search-status" id="dashboard-resume-search-status" data-admin-live-status="resumes" role="status" aria-live="polite"></p>
+            <div data-dashboard-resume-results data-admin-live-results="resumes" data-result-count="@Model.TongHoSoKetQua" aria-busy="false">
             @if (TempData["SuccessMessage"] is string successMessage)
             {
                 <p class="dashboard-resume-alert is-success" role="status">@successMessage</p>
@@ -158,19 +159,20 @@
                             </span>
                             <div class="dashboard-activity-copy">
                                 <strong><a class="dashboard-resume-title" asp-area="Admin" asp-controller="Dashboard" asp-action="ResumeDetails" asp-route-id="@resume.MaHoSo"
-                                           asp-route-tenDangNhap="@Model.TenDangNhapTimKiem" asp-route-trangHoSo="@Model.TrangHoSo">@resume.TieuDe</a></strong>
+                                           asp-route-tenDangNhap="@Model.TenDangNhapTimKiem" asp-route-trangHoSo="@Model.TrangHoSo" asp-route-maNguoiDung="@Model.MaNguoiDung">@resume.TieuDe</a></strong>
                                 <a class="dashboard-owner-link" asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-route-tuKhoa="@resume.TenDangNhap"
                                    aria-label="Quản lý tài khoản @resume.TenDangNhap">@resume.HoTen</a>
                                 <small>Tên đăng nhập: @resume.TenDangNhap</small>
                                 <time datetime="@resume.NgayTao.ToString("s")">@resume.NgayTao.ToString("dd/MM/yyyy · HH:mm")</time>
                                 <div class="dashboard-resume-actions">
                                     <a class="dashboard-resume-view" asp-area="Admin" asp-controller="Dashboard" asp-action="ResumeDetails" asp-route-id="@resume.MaHoSo"
-                                       asp-route-tenDangNhap="@Model.TenDangNhapTimKiem" asp-route-trangHoSo="@Model.TrangHoSo">Xem hồ sơ</a>
+                                       asp-route-tenDangNhap="@Model.TenDangNhapTimKiem" asp-route-trangHoSo="@Model.TrangHoSo" asp-route-maNguoiDung="@Model.MaNguoiDung">Xem hồ sơ</a>
                                     <form asp-area="Admin" asp-controller="Dashboard" asp-action="DeleteResume" method="post"
                                           onsubmit="return confirm('Bạn có chắc muốn xóa hồ sơ này? Nội dung liên quan cũng sẽ bị xóa và không thể khôi phục.');">
                                         <input type="hidden" name="id" value="@resume.MaHoSo" />
                                         <input type="hidden" name="tenDangNhap" value="@Model.TenDangNhapTimKiem" />
                                         <input type="hidden" name="trangHoSo" value="@Model.TrangHoSo" />
+                                        <input type="hidden" name="maNguoiDung" value="@Model.MaNguoiDung" />
                                         <button class="admin-resume-delete" type="submit" aria-label="Xóa hồ sơ @resume.TieuDe của @resume.TenDangNhap">
                                             <svg class="dashboard-icon" aria-hidden="true"><use href="#dashboard-trash" /></svg> Xóa
                                         </button>
@@ -188,12 +190,12 @@
                         <nav aria-label="Phân trang hồ sơ">
                             @if (Model.TrangHoSo > 1)
                             {
-                                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" asp-route-tenDangNhap="@Model.TenDangNhapTimKiem" asp-route-trangHoSo="@(Model.TrangHoSo - 1)" asp-fragment="dashboard-resumes">← Trước</a>
+                                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" asp-route-tenDangNhap="@Model.TenDangNhapTimKiem" asp-route-trangHoSo="@(Model.TrangHoSo - 1)" asp-route-maNguoiDung="@Model.MaNguoiDung" asp-fragment="dashboard-resumes">← Trước</a>
                             }
                             <span>Trang @Model.TrangHoSo / @Model.SoTrangHoSo</span>
                             @if (Model.TrangHoSo < Model.SoTrangHoSo)
                             {
-                                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" asp-route-tenDangNhap="@Model.TenDangNhapTimKiem" asp-route-trangHoSo="@(Model.TrangHoSo + 1)" asp-fragment="dashboard-resumes">Sau →</a>
+                                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" asp-route-tenDangNhap="@Model.TenDangNhapTimKiem" asp-route-trangHoSo="@(Model.TrangHoSo + 1)" asp-route-maNguoiDung="@Model.MaNguoiDung" asp-fragment="dashboard-resumes">Sau →</a>
                             }
                         </nav>
                     }

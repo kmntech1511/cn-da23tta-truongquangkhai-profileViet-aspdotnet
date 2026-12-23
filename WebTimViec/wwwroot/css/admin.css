@@ -166,7 +166,7 @@
 .dashboard-search-summary { padding-bottom: 10px; }
 .dashboard-resume-search-status { color: #627990; font-size: 12px; line-height: 1.7; margin: 0 0 12px; }
 .dashboard-resume-search-status:empty { display: none; }
-[data-dashboard-resume-results][aria-busy="true"] { opacity: .55; pointer-events: none; }
+[data-admin-live-results][aria-busy="true"] { opacity: .55; pointer-events: none; }
 .dashboard-resume-title { color: inherit; text-decoration: none; }
 .dashboard-resume-title:hover { color: var(--primary); text-decoration: underline; }
 .dashboard-resume-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 5px; }

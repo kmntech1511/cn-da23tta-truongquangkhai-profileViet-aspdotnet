@@ -14,7 +14,7 @@ public class DashboardController(AppDbContext context) : Controller
 {
     [HttpGet]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-    public async Task<IActionResult> Index(CancellationToken cancellationToken, string? tenDangNhap = null, int trangHoSo = 1)
+    public async Task<IActionResult> Index(CancellationToken cancellationToken, string? tenDangNhap = null, int trangHoSo = 1, int? maNguoiDung = null)
     {
         var now = DateTime.Now;
         var monthStart = new DateTime(now.Year, now.Month, 1);
@@ -23,6 +23,10 @@ public class DashboardController(AppDbContext context) : Controller
             .Where(user => user.MaVaiTroNavigation.TenVaiTro == "NguoiTimViec");
         string? keyword = string.IsNullOrWhiteSpace(tenDangNhap) ? null : tenDangNhap.Trim();
         var resumes = context.HoSoTimViecs.AsNoTracking();
+        if (maNguoiDung.HasValue)
+        {
+            resumes = resumes.Where(resume => resume.MaNguoiDung == maNguoiDung.Value);
+        }
         if (keyword is not null)
         {
             resumes = resumes.Where(resume => resume.MaNguoiDungNavigation.TenDangNhap.Contains(keyword));
@@ -35,6 +39,7 @@ public class DashboardController(AppDbContext context) : Controller
         {
             ThoiDiemThongKe = now,
             TenDangNhapTimKiem = keyword,
+            MaNguoiDung = maNguoiDung,
             TrangHoSo = page,
             TongHoSoKetQua = resultCount,
             TongNguoiTimViec = await jobSeekers.CountAsync(cancellationToken),
@@ -76,7 +81,7 @@ public class DashboardController(AppDbContext context) : Controller
 
     [HttpGet]
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-    public async Task<IActionResult> ResumeDetails(int id, string? tenDangNhap = null, int trangHoSo = 1, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> ResumeDetails(int id, string? tenDangNhap = null, int trangHoSo = 1, CancellationToken cancellationToken = default, int? maNguoiDung = null)
     {
         var resume = await context.HoSoTimViecs.AsNoTracking().AsSplitQuery()
             .Include(x => x.MaNguoiDungNavigation)
@@ -93,12 +98,13 @@ public class DashboardController(AppDbContext context) : Controller
         ViewData["ResumeOwnerUsername"] = resume.MaNguoiDungNavigation.TenDangNhap;
         ViewData["TenDangNhapTimKiem"] = tenDangNhap?.Trim();
         ViewData["TrangHoSo"] = Math.Max(1, trangHoSo);
+        ViewData["MaNguoiDung"] = maNguoiDung;
         return View("~/Views/HoSo/Details.cshtml", HoSoDetailViewModel.FromResume(resume));
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteResume(int id, string? tenDangNhap = null, int trangHoSo = 1, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> DeleteResume(int id, string? tenDangNhap = null, int trangHoSo = 1, CancellationToken cancellationToken = default, int? maNguoiDung = null)
     {
         var resume = await context.HoSoTimViecs.SingleOrDefaultAsync(x => x.MaHoSo == id, cancellationToken);
         if (resume is null) return NotFound();
@@ -115,6 +121,6 @@ public class DashboardController(AppDbContext context) : Controller
             TempData["ErrorMessage"] = "Chưa thể xóa hồ sơ. Vui lòng tải lại trang và thử lại.";
         }
 
-        return RedirectToAction(nameof(Index), null, new { tenDangNhap = tenDangNhap?.Trim(), trangHoSo = Math.Max(1, trangHoSo) }, "dashboard-resumes");
+        return RedirectToAction(nameof(Index), null, new { tenDangNhap = tenDangNhap?.Trim(), trangHoSo = Math.Max(1, trangHoSo), maNguoiDung }, "dashboard-resumes");
     }
 }
