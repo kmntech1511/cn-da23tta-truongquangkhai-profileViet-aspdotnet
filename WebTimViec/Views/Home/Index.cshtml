@@ -213,28 +213,41 @@
                             <span class="public-resume-initial" aria-hidden="true">
                                 @if (!string.IsNullOrWhiteSpace(resume.AvatarUrl))
                                 {
-                                    <img src="@resume.AvatarUrl" alt="" width="42" height="42" loading="lazy" />
+                                    <img src="@resume.AvatarUrl" alt="" width="56" height="56" loading="lazy" />
                                 }
                                 else
                                 {
-                                    @resume.HoTen.FirstOrDefault()
+                                    @(string.IsNullOrWhiteSpace(resume.HoTen) ? "?" : resume.HoTen.Trim()[0].ToString().ToUpperInvariant())
                                 }
                             </span>
                             <div>
-                                <h3>@resume.TieuDe</h3>
-                                <p>@resume.HoTen</p>
+                                <p class="public-resume-name">@resume.HoTen</p>
+                                <h3><a asp-action="PublicResume" asp-route-id="@resume.Id" title="@resume.TieuDe">@resume.TieuDe</a></h3>
                             </div>
                         </div>
-                        @if (!string.IsNullOrWhiteSpace(resume.DiaDiem))
+                        @if (!string.IsNullOrWhiteSpace(resume.DiaDiem) || !string.IsNullOrWhiteSpace(resume.HinhThuc))
                         {
-                            <p class="public-resume-card-meta">@resume.DiaDiem</p>
+                            <div class="public-resume-card-meta">
+                                @if (!string.IsNullOrWhiteSpace(resume.DiaDiem))
+                                {
+                                    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>@resume.DiaDiem</span>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(resume.HinhThuc))
+                                {
+                                    <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12a22 22 0 0 0 18 0"/></svg>@resume.HinhThuc</span>
+                                }
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(resume.GioiThieu))
+                        {
+                            <p class="public-resume-summary">@resume.GioiThieu</p>
                         }
                         @if (!string.IsNullOrWhiteSpace(resume.TruongDaoTao) || resume.ChungChiTomTat.Count > 0)
                         {
                             <dl class="public-resume-card-credentials">
                                 @if (!string.IsNullOrWhiteSpace(resume.TruongDaoTao))
                                 {
-                                    <dt>Trường đào tạo</dt>
+                                    <dt>Học vấn</dt>
                                     <dd>@resume.TruongDaoTao</dd>
                                 }
                                 @if (resume.ChungChiTomTat.Count > 0)
@@ -257,7 +270,9 @@
                                 }
                             </ul>
                         }
-                        <a class="button button-small" asp-action="PublicResume" asp-route-id="@resume.Id">Xem hồ sơ</a>
+                        <div class="public-resume-card-footer">
+                            <a class="button button-small" asp-action="PublicResume" asp-route-id="@resume.Id" aria-label="Xem hồ sơ @resume.TieuDe của @resume.HoTen">Xem hồ sơ</a>
+                        </div>
                     </article>
                 }
             </div>
@@ -267,14 +282,31 @@
             <nav class="public-resume-pagination" aria-label="Phân trang hồ sơ">
                 @if (Model.Page > 1)
                 {
-                    <a class="text-link" asp-action="Index" asp-route-nhomNganh="@Model.SelectedGroup?.Id"
-                       asp-route-trang="@(Model.Page - 1)" asp-fragment="public-resumes">← Trang trước</a>
+                    <a class="public-resume-page-arrow" asp-action="Index" asp-route-nhomNganh="@Model.SelectedGroup?.Id"
+                       asp-route-trang="@(Model.Page - 1)" asp-fragment="public-resumes" aria-label="Trang trước" title="Trang trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
                 }
-                <span>Trang @Model.Page / @Model.PageCount</span>
+                else
+                {
+                    <span class="public-resume-page-arrow is-disabled" aria-disabled="true" aria-label="Trang trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></span>
+                }
+                <form class="public-resume-page-jump" asp-action="Index" asp-fragment="public-resumes" method="get">
+                    @if (Model.SelectedGroup is not null)
+                    {
+                        <input type="hidden" name="nhomNganh" value="@Model.SelectedGroup.Id" />
+                    }
+                    <label for="public-resume-page">Trang</label>
+                    <input id="public-resume-page" name="trang" type="number" inputmode="numeric" min="1" max="@Model.PageCount" step="1" value="@Model.Page" required aria-label="Số trang hồ sơ muốn xem" />
+                    <span>/ @Model.PageCount</span>
+                    <button type="submit">Đi</button>
+                </form>
                 @if (Model.Page < Model.PageCount)
                 {
-                    <a class="text-link" asp-action="Index" asp-route-nhomNganh="@Model.SelectedGroup?.Id"
-                       asp-route-trang="@(Model.Page + 1)" asp-fragment="public-resumes">Trang sau →</a>
+                    <a class="public-resume-page-arrow" asp-action="Index" asp-route-nhomNganh="@Model.SelectedGroup?.Id"
+                       asp-route-trang="@(Model.Page + 1)" asp-fragment="public-resumes" aria-label="Trang sau" title="Trang sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+                }
+                else
+                {
+                    <span class="public-resume-page-arrow is-disabled" aria-disabled="true" aria-label="Trang sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
                 }
             </nav>
         }

@@ -13,7 +13,7 @@ public class HomeController(AppDbContext context) : Controller
     [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> Index(int? nhomNganh, int trang = 1, CancellationToken cancellationToken = default)
     {
-        const int pageSize = 3;
+        const int pageSize = 6;
         var groups = await context.NhomNganhs.AsNoTracking()
             .Where(group => group.TrangThai)
             .OrderBy(group => group.TenNhomNganh)
