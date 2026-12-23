@@ -98,7 +98,24 @@ WebTimViec/
 └── wwwroot/             CSS, JavaScript, hình ảnh giao diện và ảnh tải lên
 ```
 
-Ảnh đại diện và ảnh danh mục do người dùng tải lên được lưu trong `WebTimViec/wwwroot/uploads/`. Các ảnh tải lên được Git bỏ qua, ngoại trừ 10 ảnh ngành nghề mẫu dưới đây. Khi chuyển dữ liệu sang máy khác cần sao chép các ảnh tải lên khác cùng với cơ sở dữ liệu.
+Ảnh đại diện và ảnh danh mục do người dùng tải lên được lưu trong `WebTimViec/wwwroot/uploads/`. Các ảnh tải lên được Git bỏ qua, ngoại trừ 10 ảnh ngành nghề và 8 ảnh nhóm ngành mẫu dưới đây. Khi chuyển dữ liệu sang máy khác cần sao chép các ảnh tải lên khác cùng với cơ sở dữ liệu.
+
+### Ảnh nhóm ngành mẫu
+
+Tám ảnh chụp thực tế nằm trong `WebTimViec/wwwroot/uploads/subject group/`, được gắn vào `NhomNganh.HinhAnhSmall`. Trang chủ dùng ảnh thu nhỏ, giữ bốn cột trên máy tính và dùng icon khi chưa có ảnh hoặc ảnh không tải được. Ảnh tải lên từ form quản lý nhóm ngành cũng lưu trong thư mục này. Đường dẫn URL dùng `subject%20group` vì tên thư mục có khoảng trắng.
+
+Nguồn ảnh theo [giấy phép Pexels](https://www.pexels.com/license/):
+
+| Tệp ảnh | Nguồn ảnh |
+|---|---|
+| `co-khi-dien-dien-tu.jpg` | [Thợ điện làm việc với tủ điện](https://www.pexels.com/photo/electricians-at-work-10871585/) |
+| `cong-nghe-thong-tin.jpg` | [Lập trình viên làm việc với máy tính](https://www.pexels.com/photo/people-using-computers-at-work-7988079/) |
+| `du-lich-nha-hang-khach-san.jpg` | [Nhân viên lễ tân khách sạn](https://www.pexels.com/photo/hospitable-woman-standing-behind-front-desk-3771087/) |
+| `giao-duc-dao-tao.jpg` | [Giảng dạy trong lớp học Việt Nam](https://www.pexels.com/photo/teacher-with-learners-in-classroom-18395403/) |
+| `ke-toan-tai-chinh.jpg` | [Kiểm tra chứng từ và tính toán](https://www.pexels.com/photo/a-person-examining-documents-8296970/) |
+| `kinh-doanh-ban-hang.jpg` | [Gặp gỡ và bắt tay đối tác](https://www.pexels.com/photo/three-people-working-in-the-office-7654594/) |
+| `logistics-van-tai.jpg` | [Nhân viên vận chuyển hàng trong kho](https://www.pexels.com/photo/men-carrying-parcels-in-a-warehouse-4487360/) |
+| `marketing-truyen-thong.jpg` | [Theo dõi số liệu website](https://www.pexels.com/photo/close-up-shot-of-a-laptop-computer-12969403/) |
 
 ### Ảnh ngành nghề mẫu
 
