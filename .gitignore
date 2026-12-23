@@ -494,3 +494,12 @@ $RECYCLE.BIN/
 !/WebTimViec/wwwroot/uploads/industries/giao-vien.jpg
 !/WebTimViec/wwwroot/uploads/industries/ky-su-dien.jpg
 /WebTimViec/wwwroot/uploads/industry-groups/
+/WebTimViec/wwwroot/uploads/subject group/*
+!/WebTimViec/wwwroot/uploads/subject group/co-khi-dien-dien-tu.jpg
+!/WebTimViec/wwwroot/uploads/subject group/cong-nghe-thong-tin.jpg
+!/WebTimViec/wwwroot/uploads/subject group/du-lich-nha-hang-khach-san.jpg
+!/WebTimViec/wwwroot/uploads/subject group/giao-duc-dao-tao.jpg
+!/WebTimViec/wwwroot/uploads/subject group/ke-toan-tai-chinh.jpg
+!/WebTimViec/wwwroot/uploads/subject group/kinh-doanh-ban-hang.jpg
+!/WebTimViec/wwwroot/uploads/subject group/logistics-van-tai.jpg
+!/WebTimViec/wwwroot/uploads/subject group/marketing-truyen-thong.jpg
