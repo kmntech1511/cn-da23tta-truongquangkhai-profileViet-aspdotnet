@@ -1,4 +1,100 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const resumeSearch = document.querySelector('.dashboard-resume-search');
+    const resumeResults = document.querySelector('[data-dashboard-resume-results]');
+    if (resumeSearch && resumeResults) {
+        const input = resumeSearch.elements.tenDangNhap;
+        const description = document.querySelector('[data-dashboard-resume-description]');
+        const status = document.querySelector('#dashboard-resume-search-status');
+        let timer;
+        let currentRequest;
+        let sequence = 0;
+        let composing = false;
+
+        const cancelPending = () => {
+            clearTimeout(timer);
+            currentRequest?.abort();
+            sequence++;
+        };
+        const busy = value => resumeResults.setAttribute('aria-busy', String(value));
+        const searchUrl = () => {
+            const url = new URL(resumeSearch.action);
+            url.searchParams.delete('trangHoSo');
+            url.searchParams.delete('tenDangNhap');
+            if (input.value.trim()) url.searchParams.set('tenDangNhap', input.value.trim());
+            return url;
+        };
+        const load = async (url, version) => {
+            const request = new AbortController();
+            currentRequest = request;
+            try {
+                const response = await fetch(url, { method: 'GET', credentials: 'same-origin', cache: 'no-store', signal: request.signal });
+                if (!response.ok || response.redirected) throw new Error('Could not load resume results');
+                const html = await response.text();
+                if (request.signal.aborted || version !== sequence) return;
+                const page = new DOMParser().parseFromString(html, 'text/html');
+                const nextResults = page.querySelector('[data-dashboard-resume-results]');
+                const nextDescription = page.querySelector('[data-dashboard-resume-description]');
+                if (!nextResults || !nextDescription) throw new Error('Missing resume results');
+                resumeResults.innerHTML = nextResults.innerHTML;
+                resumeResults.dataset.resultCount = nextResults.dataset.resultCount;
+                description.textContent = nextDescription.textContent;
+                status.textContent = Number(nextResults.dataset.resultCount) === 0
+                    ? 'Không tìm thấy hồ sơ phù hợp.' : nextDescription.textContent;
+                history.replaceState(history.state, '', url);
+            } catch {
+                if (!request.signal.aborted && version === sequence) {
+                    status.textContent = 'Chưa tải được kết quả. Nhấn kính lúp để thử lại.';
+                }
+            } finally {
+                if (version === sequence) {
+                    busy(false);
+                    currentRequest = null;
+                }
+            }
+        };
+        const schedule = (delay = 250, url = searchUrl()) => {
+            cancelPending();
+            busy(true);
+            status.textContent = 'Đang tìm hồ sơ…';
+            const version = sequence;
+            timer = setTimeout(() => load(url, version), delay);
+        };
+        input.addEventListener('compositionstart', () => {
+            composing = true;
+            cancelPending();
+            busy(true);
+            status.textContent = 'Đang nhập tên đăng nhập…';
+        });
+        input.addEventListener('compositionend', () => { composing = false; schedule(); });
+        input.addEventListener('input', event => {
+            if (!composing && !event.isComposing) schedule();
+        });
+        resumeSearch.addEventListener('submit', event => {
+            event.preventDefault();
+            if (!composing) schedule(0);
+        });
+        resumeResults.addEventListener('click', event => {
+            if (resumeResults.getAttribute('aria-busy') === 'true') {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                return;
+            }
+            const link = event.target.closest('.dashboard-resume-pagination a, [data-resume-reset]');
+            if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            const url = new URL(link.href);
+            input.value = url.searchParams.get('tenDangNhap') || '';
+            schedule(0, url);
+            if (link.hasAttribute('data-resume-reset')) input.focus();
+        }, true);
+        resumeResults.addEventListener('submit', event => {
+            if (resumeResults.getAttribute('aria-busy') === 'true') {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+            }
+        }, true);
+    }
+
     document.querySelectorAll('[data-resume-editor]').forEach((form) => {
         const salary = form.querySelector('[data-salary-input]');
         if (salary) {

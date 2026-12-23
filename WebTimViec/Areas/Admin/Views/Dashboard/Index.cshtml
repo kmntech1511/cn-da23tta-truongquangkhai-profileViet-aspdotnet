@@ -1,74 +1,243 @@
+@using System.Globalization
 @model WebTimViec.Models.Admin.DashboardViewModel
 @{
     Layout = "_AdminLayout";
     ViewData["Title"] = "Tổng quan";
+    ViewData["BodyClass"] = "admin-dashboard-page";
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+    var statistics = new[]
+    {
+        (Controller: "HoSoAdmin", Icon: "users", Color: "blue", Label: "Người tìm việc", Count: Model.TongNguoiTimViec,
+            Note: $"{Model.NguoiTimViecMoiTrongThang:N0} đăng ký mới tháng {Model.ThoiDiemThongKe:MM/yyyy}"),
+        (Controller: "ThongKe", Icon: "resume", Color: "green", Label: "Hồ sơ tìm việc", Count: Model.TongHoSo,
+            Note: $"{Model.HoSoCongKhai:N0} công khai · {Model.HoSoMoiTrongThang:N0} mới trong tháng"),
+        (Controller: "NhomNganh", Icon: "groups", Color: "orange", Label: "Nhóm ngành", Count: Model.TongNhomNganh,
+            Note: $"{Model.NhomNganhDangHien:N0} nhóm đang hiển thị"),
+        (Controller: "NganhNghe", Icon: "industry", Color: "purple", Label: "Ngành nghề", Count: Model.TongNganhNghe,
+            Note: $"{Model.NganhNgheDangHien:N0} ngành đang hiển thị")
+    };
+    var shortcuts = new[]
+    {
+        (Controller: "NhomNganh", Icon: "groups", Color: "orange", Title: "Nhóm ngành", Description: "Sắp xếp các lĩnh vực nghề nghiệp"),
+        (Controller: "NganhNghe", Icon: "industry", Color: "blue", Title: "Ngành nghề", Description: "Quản lý công việc và ảnh minh họa"),
+        (Controller: "KyNang", Icon: "skill", Color: "green", Title: "Kỹ năng", Description: "Cập nhật năng lực chuyên môn"),
+        (Controller: "BangCap", Icon: "degree", Color: "purple", Title: "Bằng cấp", Description: "Quản lý các trình độ đào tạo"),
+        (Controller: "ChungChi", Icon: "certificate", Color: "orange", Title: "Chứng chỉ", Description: "Cập nhật danh mục chứng nhận"),
+        (Controller: "HoSoAdmin", Icon: "users", Color: "blue", Title: "Người tìm việc", Description: "Xem và quản lý trạng thái tài khoản")
+    };
 }
 
-<div class="admin-page-heading">
-    <div>
-        <span class="eyebrow">KHU VỰC QUẢN TRỊ</span>
-        <h1>Tổng quan</h1>
-        <p>Quản lý dữ liệu và hoạt động của hệ thống ProfileViet.</p>
+<div class="admin-dashboard">
+    <svg class="dashboard-icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+            <symbol id="dashboard-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /><circle cx="9" cy="7" r="4" /></symbol>
+            <symbol id="dashboard-resume" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6" /></symbol>
+            <symbol id="dashboard-groups" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></symbol>
+            <symbol id="dashboard-industry" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a24 24 0 0 0 18 0m-9 0v3" /></symbol>
+            <symbol id="dashboard-skill" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z" /></symbol>
+            <symbol id="dashboard-degree" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5ZM6 11v6c4 3 8 3 12 0v-6m4-2v8" /></symbol>
+            <symbol id="dashboard-certificate" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" /><path d="m8.5 12-1 9 4.5-2.5 4.5 2.5-1-9" /></symbol>
+            <symbol id="dashboard-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V7m5 9v-8" /></symbol>
+            <symbol id="dashboard-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" /></symbol>
+            <symbol id="dashboard-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+            <symbol id="dashboard-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></symbol>
+            <symbol id="dashboard-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V4h6v2M5 6l1 15h12l1-15M10 10v7m4-7v7" /></symbol>
+        </defs>
+    </svg>
+
+    <div class="dashboard-hero">
+        <div class="dashboard-hero-copy">
+            <span class="eyebrow">KHU VỰC QUẢN TRỊ</span>
+            <h1>Tổng quan hệ thống</h1>
+            <p>Theo dõi hoạt động và quản lý dữ liệu ProfileViet tại một nơi.</p>
+            <span class="dashboard-updated">
+                <span class="dashboard-status-dot" aria-hidden="true"></span>
+                Dữ liệu cập nhật lúc
+                <time datetime="@Model.ThoiDiemThongKe.ToString("s")">@Model.ThoiDiemThongKe.ToString("HH:mm · dd/MM/yyyy")</time>
+            </span>
+        </div>
+        <a class="admin-primary-button dashboard-button" asp-area="Admin" asp-controller="ThongKe" asp-action="Index">
+            <svg class="dashboard-icon" aria-hidden="true"><use href="#dashboard-chart" /></svg>
+            Xem báo cáo
+        </a>
+    </div>
+
+    <section class="admin-stat-grid dashboard-stat-grid" aria-label="Số liệu tổng quan">
+        @foreach (var statistic in statistics)
+        {
+            <a class="admin-stat-card admin-stat-link dashboard-stat-card" asp-area="Admin" asp-controller="@statistic.Controller" asp-action="Index">
+                <span class="dashboard-stat-top">
+                    <span class="admin-stat-icon @statistic.Color" aria-hidden="true">
+                        <svg class="dashboard-icon"><use href="#dashboard-@statistic.Icon" /></svg>
+                    </span>
+                    <svg class="dashboard-stat-arrow dashboard-icon" aria-hidden="true"><use href="#dashboard-arrow" /></svg>
+                </span>
+                <strong>@statistic.Count.ToString("N0", vi)</strong>
+                <span class="dashboard-stat-label">@statistic.Label</span>
+                <small>@statistic.Note</small>
+            </a>
+        }
+    </section>
+
+    <section class="admin-panel dashboard-panel" aria-labelledby="dashboard-shortcuts-heading">
+        <div class="admin-panel-heading dashboard-panel-heading">
+            <div>
+                <h2 id="dashboard-shortcuts-heading">Thao tác nhanh</h2>
+                <p>Chọn khu vực cần quản lý để bắt đầu.</p>
+            </div>
+            <a class="admin-secondary-button dashboard-button" asp-area="Admin" asp-controller="NganhNghe" asp-action="Create">
+                <svg class="dashboard-icon" aria-hidden="true"><use href="#dashboard-plus" /></svg>
+                Thêm ngành nghề
+            </a>
+        </div>
+        <div class="dashboard-shortcuts">
+            @foreach (var shortcut in shortcuts)
+            {
+                <a class="dashboard-shortcut" asp-area="Admin" asp-controller="@shortcut.Controller" asp-action="Index">
+                    <span class="dashboard-shortcut-icon @shortcut.Color" aria-hidden="true">
+                        <svg class="dashboard-icon"><use href="#dashboard-@shortcut.Icon" /></svg>
+                    </span>
+                    <span class="dashboard-shortcut-copy">
+                        <strong>@shortcut.Title</strong>
+                        <small>@shortcut.Description</small>
+                    </span>
+                    <svg class="dashboard-shortcut-arrow dashboard-icon" aria-hidden="true"><use href="#dashboard-arrow" /></svg>
+                </a>
+            }
+        </div>
+    </section>
+
+    <div class="dashboard-activity">
+        <section class="admin-panel dashboard-panel" id="dashboard-resumes" aria-labelledby="dashboard-resumes-heading">
+            <div class="admin-panel-heading dashboard-panel-heading dashboard-resume-heading">
+                <div>
+                    <h2 id="dashboard-resumes-heading">Hồ sơ mới nhất</h2>
+                    <p data-dashboard-resume-description>@(Model.TenDangNhapTimKiem is null ? "Gõ tên đăng nhập để tìm hồ sơ ngay khi nhập." : $"Tìm được {Model.TongHoSoKetQua} hồ sơ theo tên đăng nhập.")</p>
+                </div>
+                <form class="dashboard-resume-search" asp-area="Admin" asp-controller="Dashboard" asp-action="Index" asp-fragment="dashboard-resumes" method="get" role="search">
+                    <label class="dashboard-search-label" for="dashboard-username-search">Tìm hồ sơ theo tên đăng nhập</label>
+                    <input id="dashboard-username-search" type="search" name="tenDangNhap" value="@Model.TenDangNhapTimKiem" maxlength="50" placeholder="Gõ tên đăng nhập để tìm" autocomplete="off" aria-describedby="dashboard-resume-search-status" />
+                    <button type="submit" aria-label="Tìm hồ sơ theo tên đăng nhập" title="Tìm hồ sơ">
+                        <svg class="dashboard-icon" aria-hidden="true"><use href="#dashboard-search" /></svg>
+                    </button>
+                </form>
+            </div>
+            <p class="dashboard-resume-search-status" id="dashboard-resume-search-status" role="status" aria-live="polite"></p>
+            <div data-dashboard-resume-results data-result-count="@Model.TongHoSoKetQua" aria-busy="false">
+            @if (TempData["SuccessMessage"] is string successMessage)
+            {
+                <p class="dashboard-resume-alert is-success" role="status">@successMessage</p>
+            }
+            @if (TempData["ErrorMessage"] is string errorMessage)
+            {
+                <p class="dashboard-resume-alert is-error" role="alert">@errorMessage</p>
+            }
+            @if (Model.TenDangNhapTimKiem is not null)
+            {
+                <div class="dashboard-search-summary">
+                    <span>Tên đăng nhập: <strong>@Model.TenDangNhapTimKiem</strong></span>
+                    <a class="dashboard-text-link" data-resume-reset asp-area="Admin" asp-controller="Dashboard" asp-action="Index" asp-fragment="dashboard-resumes">Xóa tìm kiếm</a>
+                </div>
+            }
+            @if (Model.HoSoMoiNhat.Count == 0)
+            {
+                <div class="dashboard-empty">
+                    <svg class="dashboard-icon" aria-hidden="true"><use href="#dashboard-resume" /></svg>
+                    <strong>@(Model.TenDangNhapTimKiem is null ? "Chưa có hồ sơ tìm việc" : "Không tìm thấy hồ sơ phù hợp")</strong>
+                    <p>@(Model.TenDangNhapTimKiem is null ? "Các hồ sơ mới tạo sẽ xuất hiện tại đây." : "Kiểm tra lại tên đăng nhập hoặc thử tìm một phần tên.")</p>
+                </div>
+            }
+            else
+            {
+                <ul class="dashboard-activity-list">
+                    @foreach (var resume in Model.HoSoMoiNhat)
+                    {
+                        <li class="dashboard-activity-row">
+                            <span class="dashboard-activity-marker blue" aria-hidden="true">
+                                <svg class="dashboard-icon"><use href="#dashboard-resume" /></svg>
+                            </span>
+                            <div class="dashboard-activity-copy">
+                                <strong><a class="dashboard-resume-title" asp-area="Admin" asp-controller="Dashboard" asp-action="ResumeDetails" asp-route-id="@resume.MaHoSo"
+                                           asp-route-tenDangNhap="@Model.TenDangNhapTimKiem" asp-route-trangHoSo="@Model.TrangHoSo">@resume.TieuDe</a></strong>
+                                <a class="dashboard-owner-link" asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-route-tuKhoa="@resume.TenDangNhap"
+                                   aria-label="Quản lý tài khoản @resume.TenDangNhap">@resume.HoTen</a>
+                                <small>Tên đăng nhập: @resume.TenDangNhap</small>
+                                <time datetime="@resume.NgayTao.ToString("s")">@resume.NgayTao.ToString("dd/MM/yyyy · HH:mm")</time>
+                                <div class="dashboard-resume-actions">
+                                    <a class="dashboard-resume-view" asp-area="Admin" asp-controller="Dashboard" asp-action="ResumeDetails" asp-route-id="@resume.MaHoSo"
+                                       asp-route-tenDangNhap="@Model.TenDangNhapTimKiem" asp-route-trangHoSo="@Model.TrangHoSo">Xem hồ sơ</a>
+                                    <form asp-area="Admin" asp-controller="Dashboard" asp-action="DeleteResume" method="post"
+                                          onsubmit="return confirm('Bạn có chắc muốn xóa hồ sơ này? Nội dung liên quan cũng sẽ bị xóa và không thể khôi phục.');">
+                                        <input type="hidden" name="id" value="@resume.MaHoSo" />
+                                        <input type="hidden" name="tenDangNhap" value="@Model.TenDangNhapTimKiem" />
+                                        <input type="hidden" name="trangHoSo" value="@Model.TrangHoSo" />
+                                        <button class="admin-resume-delete" type="submit" aria-label="Xóa hồ sơ @resume.TieuDe của @resume.TenDangNhap">
+                                            <svg class="dashboard-icon" aria-hidden="true"><use href="#dashboard-trash" /></svg> Xóa
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                            <span class="dashboard-badge @(resume.DangCongKhai ? "is-public" : "")">@(resume.DangCongKhai ? "Công khai" : "Chưa công khai")</span>
+                        </li>
+                    }
+                </ul>
+                <div class="dashboard-resume-pagination">
+                    <span>Hiển thị @((Model.TrangHoSo - 1) * DashboardViewModel.SoHoSoMoiTrang + 1)–@Math.Min(Model.TrangHoSo * DashboardViewModel.SoHoSoMoiTrang, Model.TongHoSoKetQua) / @Model.TongHoSoKetQua hồ sơ</span>
+                    @if (Model.SoTrangHoSo > 1)
+                    {
+                        <nav aria-label="Phân trang hồ sơ">
+                            @if (Model.TrangHoSo > 1)
+                            {
+                                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" asp-route-tenDangNhap="@Model.TenDangNhapTimKiem" asp-route-trangHoSo="@(Model.TrangHoSo - 1)" asp-fragment="dashboard-resumes">← Trước</a>
+                            }
+                            <span>Trang @Model.TrangHoSo / @Model.SoTrangHoSo</span>
+                            @if (Model.TrangHoSo < Model.SoTrangHoSo)
+                            {
+                                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" asp-route-tenDangNhap="@Model.TenDangNhapTimKiem" asp-route-trangHoSo="@(Model.TrangHoSo + 1)" asp-fragment="dashboard-resumes">Sau →</a>
+                            }
+                        </nav>
+                    }
+                </div>
+            }
+            </div>
+        </section>
+
+        <section class="admin-panel dashboard-panel" aria-labelledby="dashboard-users-heading">
+            <div class="admin-panel-heading dashboard-panel-heading">
+                <div>
+                    <h2 id="dashboard-users-heading">Tài khoản mới nhất</h2>
+                    <p>Người tìm việc vừa đăng ký hệ thống.</p>
+                </div>
+                <a class="dashboard-text-link" asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index">Xem tất cả <span aria-hidden="true">→</span></a>
+            </div>
+            @if (Model.TaiKhoanMoiNhat.Count == 0)
+            {
+                <div class="dashboard-empty">
+                    <svg class="dashboard-icon" aria-hidden="true"><use href="#dashboard-users" /></svg>
+                    <strong>Chưa có người tìm việc</strong>
+                    <p>Tài khoản đăng ký mới sẽ xuất hiện tại đây.</p>
+                </div>
+            }
+            else
+            {
+                <ul class="dashboard-activity-list">
+                    @foreach (var account in Model.TaiKhoanMoiNhat)
+                    {
+                        var initial = string.IsNullOrWhiteSpace(account.HoTen) ? "?" : account.HoTen.Trim()[0].ToString().ToUpperInvariant();
+                        <li>
+                            <a class="dashboard-activity-row dashboard-account-link" asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-route-tuKhoa="@account.TenDangNhap">
+                                <span class="dashboard-account-avatar" aria-hidden="true">@initial</span>
+                                <span class="dashboard-activity-copy">
+                                    <strong>@account.HoTen</strong>
+                                    <small>Tên đăng nhập: @account.TenDangNhap</small>
+                                    <time datetime="@account.NgayDangKy.ToString("s")">@account.NgayDangKy.ToString("dd/MM/yyyy · HH:mm")</time>
+                                </span>
+                                <span class="dashboard-badge @(account.TrangThai ? "is-public" : "is-locked")">@(account.TrangThai ? "Hoạt động" : "Đã khóa")</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            }
+        </section>
     </div>
 </div>
-
-<div class="admin-stat-grid">
-    <a class="admin-stat-card admin-stat-link" asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index">
-        <span class="admin-stat-icon blue" aria-hidden="true">♙</span>
-        <div>
-            <strong>@Model.TongNguoiTimViec</strong>
-            <small>Tài khoản người tìm việc</small>
-        </div>
-    </a>
-
-    <div class="admin-stat-card">
-        <span class="admin-stat-icon green">▣</span>
-        <div>
-            <strong>@Model.TongHoSo</strong>
-            <small>Tổng hồ sơ tìm việc</small>
-            <small class="admin-stat-secondary">@Model.HoSoCongKhai hồ sơ công khai</small>
-        </div>
-    </div>
-
-    <a class="admin-stat-card admin-stat-link" asp-area="Admin" asp-controller="NhomNganh" asp-action="Index">
-        <span class="admin-stat-icon orange" aria-hidden="true">⌂</span>
-        <div>
-            <strong>@Model.TongNhomNganh</strong>
-            <small>Tổng nhóm ngành</small>
-        </div>
-    </a>
-
-    <a class="admin-stat-card admin-stat-link" asp-area="Admin" asp-controller="NganhNghe" asp-action="Index">
-        <span class="admin-stat-icon purple" aria-hidden="true">✦</span>
-        <div>
-            <strong>@Model.TongNganhNghe</strong>
-            <small>Tổng ngành nghề</small>
-        </div>
-    </a>
-</div>
-
-<section class="admin-panel">
-    <div class="admin-panel-heading">
-        <div>
-            <h2>Thao tác nhanh</h2>
-            <p>Quản lý các danh mục được sử dụng trong hồ sơ.</p>
-        </div>
-    </div>
-
-    <div class="admin-quick-grid">
-        <a asp-area="Admin" asp-controller="NhomNganh" asp-action="Index">
-            <strong>Quản lý nhóm ngành</strong>
-            <span>Xem và cập nhật các nhóm ngành</span>
-        </a>
-
-        <a asp-area="Admin" asp-controller="NganhNghe" asp-action="Create">
-            <strong>Thêm ngành nghề</strong>
-            <span>Tạo ngành nghề trong một nhóm có sẵn</span>
-        </a>
-
-        <a asp-area="Admin" asp-controller="KyNang" asp-action="Index">
-            <strong>Quản lý kỹ năng</strong>
-            <span>Cập nhật danh mục kỹ năng</span>
-        </a>
-    </div>
-</section>

@@ -13,7 +13,7 @@
         <link rel="stylesheet" href="~/css/admin-crud.css" asp-append-version="true" />
         <link rel="stylesheet" href="~/css/admin-state.css" asp-append-version="true" />
     </head>
-    <body>
+    <body class="@ViewData["BodyClass"]">
         <header class="admin-header">
             <div class="container admin-nav">
                 <a class="brand" asp-area="" asp-controller="Home" asp-action="Index">
