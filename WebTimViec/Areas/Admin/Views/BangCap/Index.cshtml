@@ -74,17 +74,13 @@
     </div>
 </section>
 
-<dialog class="admin-group-dialog" data-catalog-delete-dialog
-        aria-labelledby="degree-delete-title" aria-describedby="degree-delete-description">
+<template data-catalog-delete-notice>
     <h2 id="degree-delete-title">Chưa thể xóa bằng cấp</h2>
     <p id="degree-delete-description">
         Bằng cấp <strong data-blocked-catalog-name></strong> đang được dùng trong hồ sơ.
         Bạn có thể ẩn bằng cấp để ngừng hiển thị trong danh sách lựa chọn.
     </p>
-    <form method="dialog">
-        <button class="admin-primary-button" autofocus>Đã hiểu</button>
-    </form>
-</dialog>
+</template>
 
 @section Scripts {
     <script src="~/js/admin-catalog-search.js" asp-append-version="true"></script>

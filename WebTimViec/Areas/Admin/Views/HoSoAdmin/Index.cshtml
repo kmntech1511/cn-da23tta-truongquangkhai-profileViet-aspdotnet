@@ -157,7 +157,7 @@
                                 <td data-label="Thao tác">
                                     <div class="jobseeker-actions">
                                         <form asp-area="Admin" asp-controller="HoSoAdmin" asp-action="ToggleStatus" method="post" class="jobseeker-status-form"
-                                              data-confirm-message="@confirmation" onsubmit="return confirm(this.dataset.confirmMessage);">
+                                              data-confirm-message="@confirmation">
                                             <input type="hidden" name="id" value="@user.MaNguoiDung" />
                                             <input type="hidden" name="tuKhoa" value="@Model.TuKhoa" />
                                             <input type="hidden" name="trangThai" value="@statusValue" />
@@ -168,7 +168,7 @@
                                             </button>
                                         </form>
                                         <form asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Delete" method="post" class="jobseeker-status-form"
-                                              data-confirm-message="@deleteConfirmation" onsubmit="return confirm(this.dataset.confirmMessage);">
+                                              data-confirm-message="@deleteConfirmation">
                                             <input type="hidden" name="id" value="@user.MaNguoiDung" />
                                             <input type="hidden" name="tuKhoa" value="@Model.TuKhoa" />
                                             <input type="hidden" name="trangThai" value="@statusValue" />

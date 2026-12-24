@@ -20,7 +20,7 @@
                    asp-route-tenDangNhap="@ViewData["TenDangNhapTimKiem"]" asp-route-trangHoSo="@ViewData["TrangHoSo"]" asp-route-maNguoiDung="@ViewData["MaNguoiDung"]" asp-fragment="dashboard-resumes">← Danh sách hồ sơ</a>
                 <span class="admin-resume-owner">Tài khoản sở hữu: <strong>@ViewData["ResumeOwnerUsername"]</strong></span>
                 <form asp-area="Admin" asp-controller="Dashboard" asp-action="DeleteResume" method="post"
-                      onsubmit="return confirm('Bạn có chắc muốn xóa hồ sơ này? Nội dung liên quan cũng sẽ bị xóa và không thể khôi phục.');">
+                      data-confirm-message="Bạn có chắc muốn xóa hồ sơ này? Nội dung liên quan cũng sẽ bị xóa và không thể khôi phục.">
                     <input type="hidden" name="id" value="@Model.MaHoSo" />
                     <input type="hidden" name="tenDangNhap" value="@ViewData["TenDangNhapTimKiem"]" />
                     <input type="hidden" name="trangHoSo" value="@ViewData["TrangHoSo"]" />

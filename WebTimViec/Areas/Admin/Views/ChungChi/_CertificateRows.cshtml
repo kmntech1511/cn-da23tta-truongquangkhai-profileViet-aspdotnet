@@ -28,7 +28,7 @@
         <td data-label="Thao tác">
             <div class="admin-group-actions">
                 <a class="admin-action-link admin-group-edit" asp-action="Edit" asp-route-id="@certificate.MaChungChi">Sửa</a>
-                <form asp-action="ToggleStatus" asp-route-id="@certificate.MaChungChi" method="post">
+                <form asp-action="ToggleStatus" asp-route-id="@certificate.MaChungChi" method="post" data-confirm-title="@(certificate.TrangThai ? "Ẩn chứng chỉ" : "Hiện chứng chỉ")" data-confirm-message="@($"Bạn có chắc muốn {(certificate.TrangThai ? "ẩn" : "hiện")} chứng chỉ “{certificate.TenChungChi}”?")">
                     <button class="admin-action-button" type="submit">@(certificate.TrangThai ? "Ẩn" : "Hiện")</button>
                 </form>
                 @if (usageCount > 0)
@@ -41,7 +41,7 @@
                 else
                 {
                     <form asp-action="Delete" asp-route-id="@certificate.MaChungChi" method="post"
-                          onsubmit="return confirm('Bạn có chắc muốn xóa chứng chỉ này không?');">
+                          data-confirm-message="Bạn có chắc muốn xóa chứng chỉ này không?">
                         <button class="admin-action-button danger" type="submit">Xóa</button>
                     </form>
                 }

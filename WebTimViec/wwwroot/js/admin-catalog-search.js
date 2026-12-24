@@ -3,7 +3,6 @@ const results = document.querySelector('[data-catalog-results]');
 const count = document.querySelector('[data-catalog-count]');
 const keyword = form.elements.tuKhoa;
 const status = form.elements.trangThai;
-const deleteDialog = document.querySelector('[data-catalog-delete-dialog]');
 let timer;
 let currentRequest;
 
@@ -67,15 +66,4 @@ form.querySelector('[data-catalog-reset]').addEventListener('click', (event) => 
     keyword.value = '';
     status.value = '';
     scheduleSearch(0);
-});
-
-results.addEventListener('submit', (event) => {
-    const itemName = event.target.dataset.blockedCatalogDelete;
-    if (itemName === undefined || typeof deleteDialog?.showModal !== 'function') {
-        return;
-    }
-
-    event.preventDefault();
-    deleteDialog.querySelector('[data-blocked-catalog-name]').textContent = itemName;
-    deleteDialog.showModal();
 });

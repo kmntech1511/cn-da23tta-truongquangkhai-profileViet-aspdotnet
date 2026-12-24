@@ -25,7 +25,7 @@
         <td data-label="Thao tác">
             <div class="admin-group-actions">
                 <a class="admin-action-link admin-group-edit" asp-action="Edit" asp-route-id="@group.MaNhomNganh">Sửa</a>
-                <form asp-action="ToggleStatus" asp-route-id="@group.MaNhomNganh" method="post">
+                <form asp-action="ToggleStatus" asp-route-id="@group.MaNhomNganh" method="post" data-confirm-title="@(group.TrangThai ? "Ẩn nhóm ngành" : "Hiện nhóm ngành")" data-confirm-message="@($"Bạn có chắc muốn {(group.TrangThai ? "ẩn" : "hiện")} nhóm ngành “{group.TenNhomNganh}”?")">
                     <button class="admin-action-button" type="submit">@(group.TrangThai ? "Ẩn" : "Hiện")</button>
                 </form>
                 @if (usageCount > 0)
@@ -38,7 +38,7 @@
                 else
                 {
                     <form asp-action="Delete" asp-route-id="@group.MaNhomNganh" method="post"
-                          onsubmit="return confirm('Bạn có chắc muốn xóa nhóm ngành này không?');">
+                          data-confirm-message="Bạn có chắc muốn xóa nhóm ngành này không?">
                         <button class="admin-action-button danger" type="submit">Xóa</button>
                     </form>
                 }

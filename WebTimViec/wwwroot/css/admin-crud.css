@@ -176,36 +176,6 @@
     text-decoration: underline;
 }
 
-.admin-group-dialog {
-    box-sizing: border-box;
-    width: min(420px, calc(100% - 32px));
-    padding: 24px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    color: var(--ink);
-    box-shadow: 0 20px 48px #17243b30;
-}
-
-.admin-group-dialog::backdrop {
-    background: #17243b66;
-}
-
-.admin-group-dialog h2 {
-    margin: 0 0 8px;
-    font-size: 20px;
-}
-
-.admin-group-dialog p {
-    margin: 0 0 18px;
-    color: var(--muted);
-    overflow-wrap: anywhere;
-}
-
-.admin-group-dialog form {
-    display: flex;
-    justify-content: flex-end;
-}
-
 .admin-filter-field {
     display: grid;
     gap: 7px;

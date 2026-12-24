@@ -27,7 +27,7 @@
         </div>
         <div class="experience-actions">
             <a class="outline-button" asp-action="EditDegree" asp-route-id="@item.MaBangCap" asp-route-resumeId="@ViewBag.ResumeId" aria-label="Sửa bằng cấp @item.TenBangCap">Sửa</a>
-            <form asp-action="DeleteDegree" method="post" onsubmit="return confirm('Bạn có chắc muốn xóa bằng cấp này?');">
+            <form asp-action="DeleteDegree" method="post" data-confirm-message="Bạn có chắc muốn xóa bằng cấp này?">
                 <input type="hidden" name="id" value="@item.MaBangCap" />
                 <input type="hidden" name="resumeId" value="@ViewBag.ResumeId" />
                 <button class="delete-button" type="submit">Xóa</button>

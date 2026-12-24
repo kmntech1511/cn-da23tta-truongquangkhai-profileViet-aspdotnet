@@ -134,7 +134,7 @@
                                             @if (resume.TrangThai || resume.CongKhai)
                                             {
                                                 <form asp-action="SetPublic" asp-route-id="@resume.MaHoSo" method="post"
-                                                      onsubmit="return this.elements.congKhai.value !== 'true' || confirm('Công khai đầy đủ sẽ hiển thị toàn bộ nội dung CV, bao gồm email, số điện thoại, mức lương mong muốn, ngày tạo/cập nhật, kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề. Mọi người đều có thể xem qua liên kết. Bạn muốn tiếp tục?');">
+                                                      data-confirm-when="congKhai" data-confirm-title="Công khai hồ sơ" data-confirm-message="Công khai đầy đủ sẽ hiển thị toàn bộ nội dung CV, bao gồm email, số điện thoại, mức lương mong muốn, ngày tạo/cập nhật, kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề. Mọi người đều có thể xem qua liên kết. Bạn muốn tiếp tục?">
                                                     <input type="hidden" name="congKhai" value="@(resume.CongKhai ? "false" : "true")" />
                                                     <input type="hidden" name="congKhaiChiTiet" value="@(resume.CongKhai ? "false" : "true")" />
                                                     <button class="outline-button" type="submit">@(resume.CongKhai ? "Thu hồi" : "Công khai đầy đủ")</button>
@@ -144,7 +144,7 @@
                                             {
                                                 <a class="outline-button" asp-controller="Home" asp-action="PublicResume" asp-route-id="@resume.MaHoSo">Xem bản công khai</a>
                                                 <form asp-action="SetPublic" asp-route-id="@resume.MaHoSo" method="post"
-                                                      onsubmit="return this.elements.congKhaiChiTiet.value !== 'true' || confirm('Công khai đầy đủ sẽ hiển thị toàn bộ nội dung CV, bao gồm email, số điện thoại, mức lương mong muốn, ngày tạo/cập nhật, kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề. Mọi người đều có thể xem qua liên kết. Bạn muốn tiếp tục?');">
+                                                      data-confirm-when="congKhaiChiTiet" data-confirm-title="Công khai hồ sơ" data-confirm-message="Công khai đầy đủ sẽ hiển thị toàn bộ nội dung CV, bao gồm email, số điện thoại, mức lương mong muốn, ngày tạo/cập nhật, kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề. Mọi người đều có thể xem qua liên kết. Bạn muốn tiếp tục?">
                                                     <input type="hidden" name="congKhai" value="true" />
                                                     <input type="hidden" name="congKhaiChiTiet" value="@(resume.CongKhaiChiTiet ? "false" : "true")" />
                                                     <button class="outline-button" type="submit">@(resume.CongKhaiChiTiet ? "Chỉ hiện bản cơ bản" : "Công khai đầy đủ")</button>
@@ -154,8 +154,8 @@
                                     </section>
                                     <div class="dashboard-delete-zone">
                                         <div><strong>Xóa hồ sơ</strong><p>Xóa vĩnh viễn hồ sơ này cùng kinh nghiệm, kỹ năng, bằng cấp và chứng chỉ đã thêm. Các hồ sơ khác được giữ nguyên.</p></div>
-                                        <form asp-action="Delete" asp-route-id="@resume.MaHoSo" method="post" data-resume-title="@resume.TieuDe"
-                                              onsubmit="return confirm('Xóa vĩnh viễn hồ sơ “' + this.dataset.resumeTitle + '”?\n\nToàn bộ nội dung của hồ sơ sẽ bị xóa và liên kết công khai ngừng hoạt động. Thao tác này không thể hoàn tác.');">
+                                        <form asp-action="Delete" asp-route-id="@resume.MaHoSo" method="post"
+                                              data-confirm-title="Xóa hồ sơ" data-confirm-message="@($"Xóa vĩnh viễn hồ sơ “{resume.TieuDe}”? Toàn bộ nội dung của hồ sơ sẽ bị xóa và liên kết công khai ngừng hoạt động. Thao tác này không thể hoàn tác.")">
                                             <button class="outline-button dashboard-delete-button" type="submit" aria-label="Xóa hồ sơ @resume.TieuDe">Xóa hồ sơ</button>
                                         </form>
                                     </div>

@@ -1,4 +1,104 @@
 document.addEventListener('DOMContentLoaded', () => {
+    let modal;
+    let pendingAction;
+    let previousFocus;
+    const approvedForms = new WeakSet();
+    let submittedForms = new WeakSet();
+
+    const openModal = options => {
+        if (!modal) {
+            modal = document.createElement('dialog');
+            modal.className = 'app-modal';
+            modal.setAttribute('aria-labelledby', 'app-modal-title');
+            modal.setAttribute('aria-describedby', 'app-modal-message');
+            modal.innerHTML = '<button class="app-modal-close" type="button" aria-label="Đóng thông báo">×</button><span class="app-modal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></svg></span><h2 id="app-modal-title"></h2><p id="app-modal-message"></p><div class="app-modal-actions"><button class="app-modal-cancel" type="button">Hủy</button><button class="app-modal-accept" type="button">Xác nhận</button></div>';
+            document.body.append(modal);
+            modal.querySelector('.app-modal-close').addEventListener('click', () => modal.close());
+            modal.querySelector('.app-modal-cancel').addEventListener('click', () => modal.close());
+            modal.addEventListener('close', () => {
+                if (modal.open) return;
+                pendingAction = null;
+                document.body.classList.remove('app-modal-open');
+                if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+            });
+            modal.querySelector('.app-modal-accept').addEventListener('click', () => {
+                const action = pendingAction;
+                if (!action) return;
+                pendingAction = null;
+                modal.querySelector('.app-modal-accept').disabled = true;
+                modal.close();
+                if (!action.form) return;
+                const form = action.form;
+                if (!form.isConnected || form.closest('[aria-busy="true"]') ||
+                    (action.submitter && (!action.submitter.isConnected || action.submitter.form !== form))) {
+                    openModal({ title: 'Danh sách đã thay đổi', message: 'Vui lòng chọn lại thao tác trên danh sách hiện tại.', label: 'Đã hiểu', notice: true });
+                    return;
+                }
+                approvedForms.add(form);
+                try {
+                    form.requestSubmit(action.submitter || undefined);
+                } finally {
+                    approvedForms.delete(form);
+                }
+            });
+        }
+        if (modal.open) return;
+        previousFocus = document.activeElement;
+        pendingAction = options;
+        modal.className = 'app-modal is-' + (options.tone || 'info');
+        modal.querySelector('#app-modal-title').textContent = options.title;
+        modal.querySelector('#app-modal-message').textContent = options.message;
+        const accept = modal.querySelector('.app-modal-accept');
+        const cancel = modal.querySelector('.app-modal-cancel');
+        accept.textContent = options.label;
+        accept.disabled = false;
+        cancel.hidden = Boolean(options.notice);
+        document.body.classList.add('app-modal-open');
+        modal.showModal();
+        (options.notice ? accept : cancel).focus();
+    };
+
+    document.addEventListener('submit', event => {
+        const form = event.target;
+        if (event.defaultPrevented || !(form instanceof HTMLFormElement)) return;
+        if (submittedForms.has(form)) {
+            event.preventDefault();
+            return;
+        }
+        if (approvedForms.has(form)) {
+            submittedForms.add(form);
+            return;
+        }
+        if (form.hasAttribute('data-blocked-catalog-delete')) {
+            event.preventDefault();
+            const template = document.querySelector('[data-catalog-delete-notice]');
+            const content = template?.content.cloneNode(true);
+            const name = form.dataset.blockedCatalogDelete;
+            const item = content?.querySelector('[data-blocked-catalog-name]');
+            if (item) item.textContent = name;
+            openModal({
+                title: content?.querySelector('h2')?.textContent || 'Chưa thể xóa',
+                message: content?.querySelector('p')?.textContent.trim() || ('“' + name + '” đang được sử dụng. Bạn có thể ẩn mục này.'),
+                label: 'Đã hiểu', notice: true
+            });
+            return;
+        }
+        const message = form.dataset.confirmMessage;
+        if (!message) return;
+        const condition = form.dataset.confirmWhen;
+        if (condition && form.elements.namedItem(condition)?.value !== 'true') return;
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const isDelete = /\/Delete[^/]*(?:\/|$)/i.test(new URL(form.action).pathname);
+        const label = event.submitter?.textContent.trim() || 'Xác nhận';
+        openModal({
+            form, submitter: event.submitter,
+            title: form.dataset.confirmTitle || (isDelete ? 'Xác nhận xóa' : label + ' tài khoản'),
+            message, label, tone: isDelete ? 'danger' : (condition ? 'info' : 'warning')
+        });
+    });
+    window.addEventListener('pageshow', () => { submittedForms = new WeakSet(); });
+
     document.querySelectorAll('[data-group-photo]').forEach(photo => {
         const showIcon = () => {
             photo.hidden = true;
