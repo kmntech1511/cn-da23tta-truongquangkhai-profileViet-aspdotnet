@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="WebTimViec/wwwroot/images/branding/logo-icon-512.png" width="72" height="72" alt="" />
+  <img src="WebTimViec/wwwroot/images/branding/logo-icon-512.png" width="72" height="72" alt="Logo ProfileViet" />
 </p>
 
 <h1 align="center">ProfileViet</h1>
@@ -12,29 +12,34 @@
   Đồ án chuyên ngành · ASP.NET Core MVC · .NET 10 · SQL Server
 </p>
 
-## Tính năng
+## Giới thiệu
 
-### Người tìm việc
+ProfileViet là đồ án chuyên ngành với đề tài **Xây dựng website hỗ trợ tìm kiếm việc làm cho người lao động**. Website giúp người tìm việc tập hợp thông tin, quản lý nhiều CV và chia sẻ hồ sơ công khai để người xem tìm hiểu năng lực ứng viên.
 
-- Đăng ký, đăng nhập, cập nhật thông tin cá nhân và ảnh đại diện.
-- Tạo hồ sơ với kinh nghiệm làm việc, kỹ năng, bằng cấp, chứng chỉ và ngành nghề mong muốn.
-- Công khai bản cơ bản hoặc đầy đủ, chia sẻ liên kết và thu hồi công khai khi cần.
+Hệ thống có hai vai trò tài khoản: **Người tìm việc** và **Quản trị viên**. Khách chưa đăng nhập có thể xem những hồ sơ được cho phép công khai.
 
-### Khách truy cập
+## Chức năng chính
 
-- Xem hồ sơ công khai, lọc theo nhóm ngành và duyệt kết quả theo trang.
+| Đối tượng | Chức năng |
+| --- | --- |
+| Người tìm việc | Đăng ký, đăng nhập; cập nhật thông tin cá nhân và ảnh đại diện; tạo, sửa, xóa CV; quản lý kinh nghiệm, kỹ năng, bằng cấp, chứng chỉ và ngành nghề mong muốn. |
+| Khách truy cập | Xem hồ sơ công khai, lọc theo nhóm ngành và chuyển trang kết quả. |
+| Quản trị viên | Quản lý nhóm ngành, ngành nghề, kỹ năng, bằng cấp và chứng chỉ; tìm kiếm, khóa, mở khóa và xóa tài khoản người tìm việc; xem, xóa CV; thống kê người đăng ký theo tháng, năm và hồ sơ theo nhóm ngành. |
 
-### Quản trị viên
+Chủ hồ sơ có thể chọn công khai cơ bản hoặc đầy đủ, chia sẻ liên kết và thu hồi công khai khi cần.
 
-- Quản lý nhóm ngành, ngành nghề, kỹ năng, bằng cấp và chứng chỉ. Tìm kiếm danh mục và lọc theo trạng thái.
-- Quản lý trạng thái tài khoản người tìm việc.
-- Xem số đăng ký theo tháng, năm và số hồ sơ theo nhóm ngành.
+## Công nghệ
 
-## Chạy trên máy cá nhân
+- **Ứng dụng:** C#, ASP.NET Core MVC, .NET 10 và Razor Views.
+- **Dữ liệu:** Entity Framework Core 10 và SQL Server.
+- **Giao diện:** HTML, CSS, JavaScript; phông chữ Be Vietnam Pro.
+- **Xác thực:** cookie và phân quyền theo vai trò.
 
-### 1. Chuẩn bị
+## Cài đặt và chạy
 
-Cài **.NET 10 SDK** và **SQL Server**. Có thể dùng SQL Server Management Studio (SSMS) để chạy script.
+### 1. Chuẩn bị và tải mã nguồn
+
+Cài **Git**, **.NET 10 SDK**, **SQL Server** và **SQL Server Management Studio (SSMS)**. Máy cần kết nối Internet trong lần đầu khôi phục các gói NuGet.
 
 ```powershell
 git clone https://github.com/kmntech1511/CN-WebtsiteHoTroTimKiemViecLam.git
@@ -57,15 +62,7 @@ dotnet run --launch-profile http
 
 Mở [http://localhost:5262](http://localhost:5262). Biến môi trường trên ghi đè `ConnectionStrings:DefaultConnection` cho phiên PowerShell hiện tại. Khi mở terminal mới, đặt lại biến trước khi chạy. Để kiểm tra biên dịch riêng, dùng `dotnet build` trong thư mục `WebTimViec`.
 
-## Chạy thử các chức năng
-
-### Hồ sơ công khai
-
-1. Đăng ký, đăng nhập và tạo một hồ sơ.
-2. Chọn ngành nghề mong muốn, sau đó bấm **Công khai đầy đủ** trong mục **Hồ sơ của tôi**.
-3. Mở trang chủ trong cửa sổ riêng tư, chọn nhóm ngành tương ứng và bấm **Xem hồ sơ**.
-
-### Trang quản trị
+### 4. Tạo tài khoản quản trị trên máy cá nhân
 
 Đăng ký một tài khoản dùng cho quản trị trên website. Sau đó chạy đoạn SQL dưới đây trên **cơ sở dữ liệu cục bộ** và thay `ten_dang_nhap_admin` bằng tên đăng nhập đã tạo.
 
@@ -82,12 +79,11 @@ WHERE nguoiDung.TenDangNhap = N'ten_dang_nhap_admin'
 
 Đăng xuất rồi đăng nhập lại bằng tài khoản này để vào trang quản trị. Khi đã đăng nhập, bạn cũng có thể mở [trang tổng quan quản trị](http://localhost:5262/Admin/Dashboard/Index).
 
-## Mã nguồn
-
-Giao diện dùng Razor, HTML, CSS và JavaScript thuần với font Be Vietnam Pro. Ứng dụng dùng Entity Framework Core để truy cập SQL Server.
+## Cấu trúc thư mục
 
 ```text
-database/                Script khởi tạo SQL Server
+database/               Script khởi tạo SQL Server
+thesis/                 Báo cáo Word, slide và bản PDF khi có
 WebTimViec/
 ├── Areas/Admin/         Razor view cho khu vực quản trị
 ├── Controllers/         Luồng xử lý của website và khu vực quản trị
@@ -98,36 +94,16 @@ WebTimViec/
 └── wwwroot/             CSS, JavaScript, hình ảnh giao diện và ảnh tải lên
 ```
 
-Ảnh đại diện và ảnh danh mục do người dùng tải lên được lưu trong `WebTimViec/wwwroot/uploads/`. Các ảnh tải lên được Git bỏ qua, ngoại trừ 10 ảnh ngành nghề và 8 ảnh nhóm ngành mẫu dưới đây. Khi chuyển dữ liệu sang máy khác cần sao chép các ảnh tải lên khác cùng với cơ sở dữ liệu.
+Khi chuyển dự án sang máy khác, sao chép cơ sở dữ liệu và các ảnh tải lên trong `WebTimViec/wwwroot/uploads/`. Git chỉ lưu các ảnh danh mục mẫu được cho phép trong `.gitignore`.
 
-### Ảnh nhóm ngành mẫu
+## Tài liệu đồ án
 
-Tám ảnh chụp thực tế nằm trong `WebTimViec/wwwroot/uploads/subject group/`, được gắn vào `NhomNganh.HinhAnhSmall`. Trang chủ dùng ảnh thu nhỏ, giữ bốn cột trên máy tính và dùng icon khi chưa có ảnh hoặc ảnh không tải được. Ảnh tải lên từ form quản lý nhóm ngành cũng lưu trong thư mục này. Đường dẫn URL dùng `subject%20group` vì tên thư mục có khoảng trắng.
+- [Báo cáo Word](thesis/doc/BaoCaoCN.docx).
+- [Slide thuyết trình](thesis/abs/SlideBaoCao.pptx).
+- Thư mục `thesis/pdf/` dành cho bản báo cáo PDF sau khi xuất từ Word.
 
-Nguồn ảnh theo [giấy phép Pexels](https://www.pexels.com/license/):
+## Thực hiện
 
-| Tệp ảnh | Nguồn ảnh |
-|---|---|
-| `co-khi-dien-dien-tu.jpg` | [Thợ điện làm việc với tủ điện](https://www.pexels.com/photo/electricians-at-work-10871585/) |
-| `cong-nghe-thong-tin.jpg` | [Lập trình viên làm việc với máy tính](https://www.pexels.com/photo/people-using-computers-at-work-7988079/) |
-| `du-lich-nha-hang-khach-san.jpg` | [Nhân viên lễ tân khách sạn](https://www.pexels.com/photo/hospitable-woman-standing-behind-front-desk-3771087/) |
-| `giao-duc-dao-tao.jpg` | [Giảng dạy trong lớp học Việt Nam](https://www.pexels.com/photo/teacher-with-learners-in-classroom-18395403/) |
-| `ke-toan-tai-chinh.jpg` | [Kiểm tra chứng từ và tính toán](https://www.pexels.com/photo/a-person-examining-documents-8296970/) |
-| `kinh-doanh-ban-hang.jpg` | [Gặp gỡ và bắt tay đối tác](https://www.pexels.com/photo/three-people-working-in-the-office-7654594/) |
-| `logistics-van-tai.jpg` | [Nhân viên vận chuyển hàng trong kho](https://www.pexels.com/photo/men-carrying-parcels-in-a-warehouse-4487360/) |
-| `marketing-truyen-thong.jpg` | [Theo dõi số liệu website](https://www.pexels.com/photo/close-up-shot-of-a-laptop-computer-12969403/) |
-
-### Ảnh ngành nghề mẫu
-
-Ảnh nằm trong `WebTimViec/wwwroot/uploads/industries/`, đặt tên tiếng Việt không dấu theo ngành nghề. Script khởi tạo cơ sở dữ liệu đã gắn đường dẫn ảnh cho 10 ngành nghề mẫu. Hai ảnh `kiem-thu-phan-mem.webp` và `ky-su-dien.jpg` được giữ từ ảnh sẵn có của dự án. Tám ảnh chụp còn lại lấy từ Pexels theo [giấy phép Pexels](https://www.pexels.com/license/):
-
-| Tệp ảnh | Nguồn ảnh |
-|---|---|
-| `lap-trinh-vien-web.jpg` | [Bibek ghosh — màn hình HTML](https://www.pexels.com/photo/programming-data-on-a-computer-14553707/) |
-| `lap-trinh-vien-mobile.jpg` | [Christina Morillo — lập trình với laptop và điện thoại](https://www.pexels.com/photo/person-holding-smartphone-while-using-laptop-1181244/) |
-| `quan-tri-co-so-du-lieu.jpg` | [panumas nikhomkhai — vận hành máy chủ](https://www.pexels.com/photo/it-technician-working-in-data-center-server-room-37605911/) |
-| `nhan-vien-kinh-doanh.jpg` | [Pavel Danilyuk — gặp gỡ đối tác](https://www.pexels.com/photo/three-people-working-in-the-office-7654594/) |
-| `cham-soc-khach-hang.jpg` | [MART PRODUCTION — nhân viên hỗ trợ với tai nghe](https://www.pexels.com/photo/a-woman-talking-on-a-headset-while-working-7709091/) |
-| `ke-toan-tong-hop.jpg` | [Mikhail Nilov — kiểm tra chứng từ và máy tính](https://www.pexels.com/photo/a-person-examining-documents-8296970/) |
-| `digital-marketing.jpg` | [Atlantic Ambience — theo dõi số liệu website](https://www.pexels.com/photo/close-up-shot-of-a-laptop-computer-12969403/) |
-| `giao-vien.jpg` | [C.T. PHAT — giảng dạy tại lớp học Việt Nam](https://www.pexels.com/photo/teacher-with-learners-in-classroom-18395403/) |
+- **Sinh viên:** Trương Quang Khải — MSSV: 110123019 — Lớp: DA23TTA.
+- **Giảng viên hướng dẫn:** TS. Nguyễn Trần Diễm Hạnh.
+- **Liên hệ:** buufact1511@gmail.com · 0947 045 501.
