@@ -7,11 +7,21 @@
 
 <svg class="about-icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-        <symbol id="about-document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h5"/></symbol>
-        <symbol id="about-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
-        <symbol id="about-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Zm-4 10 3 3 5-6"/></symbol>
-        <symbol id="about-link" viewBox="0 0 24 24"><path d="m10 13 4-4m-6 6-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 3 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></symbol>
-        <symbol id="about-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+        <symbol id="about-document" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h5"/>
+        </symbol>
+        <symbol id="about-star" viewBox="0 0 24 24">
+            <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>
+        </symbol>
+        <symbol id="about-shield" viewBox="0 0 24 24">
+            <path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6l8-4Zm-4 10 3 3 5-6"/>
+        </symbol>
+        <symbol id="about-link" viewBox="0 0 24 24">
+            <path d="m10 13 4-4m-6 6-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 3 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/>
+        </symbol>
+        <symbol id="about-check" viewBox="0 0 24 24">
+            <path d="m5 12 4 4L19 6"/>
+        </symbol>
     </defs>
 </svg>
 
@@ -19,7 +29,10 @@
     <div class="container about-hero-grid">
         <div class="about-intro">
             <span class="eyebrow">VỀ PROFILEVIET</span>
-            <h1 id="about-title">Giới thiệu năng lực.<br /><em>Mở thêm cơ hội.</em></h1>
+            <h1 id="about-title">Giới thiệu năng lực.
+                <br />
+                <em>Mở thêm cơ hội.</em>
+            </h1>
             <p>ProfileViet giúp bạn tập hợp kinh nghiệm, kỹ năng và bằng cấp vào một hồ sơ rõ ràng, dễ cập nhật và sẵn sàng chia sẻ khi có cơ hội việc làm.</p>
             <div class="about-actions">
                 @if (signedIn)
@@ -32,20 +45,39 @@
                 }
                 <a class="about-guide" asp-action="Index" asp-fragment="how-it-works">Xem hướng dẫn</a>
             </div>
-            <div class="about-intro-note"><span></span>Tạo, quản lý và chia sẻ hồ sơ tại một nơi.</div>
+            <div class="about-intro-note">
+                <span></span>Tạo, quản lý và chia sẻ hồ sơ tại một nơi.
+            </div>
         </div>
 
         <aside class="about-purpose" aria-labelledby="about-purpose-title">
             <div class="about-purpose-brand">
                 <img src="~/images/branding/logo-icon.svg" alt="" width="48" height="48" />
-                <div><strong>ProfileViet</strong><span>Hồ sơ của bạn, câu chuyện của bạn.</span></div>
+                <div>
+                    <strong>ProfileViet</strong>
+                    <span>Hồ sơ của bạn, câu chuyện của bạn.</span>
+                </div>
             </div>
-            <h2 id="about-purpose-title">Để thông tin tìm việc<br />không còn rời rạc.</h2>
+            <h2 id="about-purpose-title">Để thông tin tìm việc
+                <br />không còn rời rạc.
+            </h2>
             <p>Mỗi kinh nghiệm và kỹ năng đều góp phần thể hiện bạn là ai. ProfileViet sắp xếp chúng thành một hồ sơ có cấu trúc để người xem dễ nắm bắt.</p>
             <ul class="about-purpose-list">
-                <li><svg class="about-icon" aria-hidden="true"><use href="#about-check"/></svg>Bổ sung thông tin theo từng hồ sơ</li>
-                <li><svg class="about-icon" aria-hidden="true"><use href="#about-check"/></svg>Chủ động chọn nội dung công khai</li>
-                <li><svg class="about-icon" aria-hidden="true"><use href="#about-check"/></svg>Chia sẻ thuận tiện bằng liên kết</li>
+                <li>
+                    <svg class="about-icon" aria-hidden="true">
+                        <use href="#about-check"/>
+                    </svg>Bổ sung thông tin theo từng hồ sơ
+                </li>
+                <li>
+                    <svg class="about-icon" aria-hidden="true">
+                        <use href="#about-check"/>
+                    </svg>Chủ động chọn nội dung công khai
+                </li>
+                <li>
+                    <svg class="about-icon" aria-hidden="true">
+                        <use href="#about-check"/>
+                    </svg>Chia sẻ thuận tiện bằng liên kết
+                </li>
             </ul>
         </aside>
     </div>
@@ -60,22 +92,38 @@
         </div>
         <div class="about-feature-grid">
             <article>
-                <span class="about-feature-icon blue" aria-hidden="true"><svg class="about-icon"><use href="#about-document"/></svg></span>
+                <span class="about-feature-icon blue" aria-hidden="true">
+                    <svg class="about-icon">
+                        <use href="#about-document"/>
+                    </svg>
+                </span>
                 <h3>Thông tin rõ ràng</h3>
                 <p>Giới thiệu bản thân, mục tiêu và công việc mong muốn trong một bố cục dễ đọc.</p>
             </article>
             <article>
-                <span class="about-feature-icon purple" aria-hidden="true"><svg class="about-icon"><use href="#about-star"/></svg></span>
+                <span class="about-feature-icon purple" aria-hidden="true">
+                    <svg class="about-icon">
+                        <use href="#about-star"/>
+                    </svg>
+                </span>
                 <h3>Năng lực có cấu trúc</h3>
                 <p>Sắp xếp kinh nghiệm, kỹ năng, bằng cấp và chứng chỉ theo từng hồ sơ.</p>
             </article>
             <article>
-                <span class="about-feature-icon green" aria-hidden="true"><svg class="about-icon"><use href="#about-shield"/></svg></span>
+                <span class="about-feature-icon green" aria-hidden="true">
+                    <svg class="about-icon">
+                        <use href="#about-shield"/>
+                    </svg>
+                </span>
                 <h3>Chủ động công khai</h3>
                 <p>Chọn bản công khai cơ bản hoặc đầy đủ, và thu hồi công khai khi cần.</p>
             </article>
             <article>
-                <span class="about-feature-icon orange" aria-hidden="true"><svg class="about-icon"><use href="#about-link"/></svg></span>
+                <span class="about-feature-icon orange" aria-hidden="true">
+                    <svg class="about-icon">
+                        <use href="#about-link"/>
+                    </svg>
+                </span>
                 <h3>Chia sẻ thuận tiện</h3>
                 <p>Gửi liên kết hồ sơ cho nhà tuyển dụng để họ có thể xem thông tin bạn đã công khai.</p>
             </article>

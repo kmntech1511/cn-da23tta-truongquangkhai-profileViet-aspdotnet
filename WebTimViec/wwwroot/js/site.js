@@ -11,27 +11,54 @@ document.addEventListener('DOMContentLoaded', () => {
             modal.className = 'app-modal';
             modal.setAttribute('aria-labelledby', 'app-modal-title');
             modal.setAttribute('aria-describedby', 'app-modal-message');
-            modal.innerHTML = '<button class="app-modal-close" type="button" aria-label="Đóng thông báo">×</button><span class="app-modal-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/></svg></span><h2 id="app-modal-title"></h2><p id="app-modal-message"></p><div class="app-modal-actions"><button class="app-modal-cancel" type="button">Hủy</button><button class="app-modal-accept" type="button">Xác nhận</button></div>';
+            modal.innerHTML = '<button class="app-modal-close" type="button" aria-label="Đóng thông báo">×</button>' +
+                '<span class="app-modal-icon" aria-hidden="true">' +
+                '<svg viewBox="0 0 24 24">' +
+                '<circle cx="12" cy="12" r="9"/>' +
+                '<path d="M12 7v6m0 4h.01"/>' +
+                '</svg>' +
+                '</span>' +
+                '<h2 id="app-modal-title">' +
+                '</h2>' +
+                '<p id="app-modal-message">' +
+                '</p>' +
+                '<div class="app-modal-actions">' +
+                '<button class="app-modal-cancel" type="button">Hủy</button>' +
+                '<button class="app-modal-accept" type="button">Xác nhận</button>' +
+                '</div>';
             document.body.append(modal);
             modal.querySelector('.app-modal-close').addEventListener('click', () => modal.close());
             modal.querySelector('.app-modal-cancel').addEventListener('click', () => modal.close());
             modal.addEventListener('close', () => {
-                if (modal.open) return;
+                if (modal.open) {
+                    return;
+                }
                 pendingAction = null;
                 document.body.classList.remove('app-modal-open');
-                if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+                if (previousFocus?.isConnected) {
+                    previousFocus.focus({ preventScroll: true });
+                }
             });
             modal.querySelector('.app-modal-accept').addEventListener('click', () => {
                 const action = pendingAction;
-                if (!action) return;
+                if (!action) {
+                    return;
+                }
                 pendingAction = null;
                 modal.querySelector('.app-modal-accept').disabled = true;
                 modal.close();
-                if (!action.form) return;
+                if (!action.form) {
+                    return;
+                }
                 const form = action.form;
                 if (!form.isConnected || form.closest('[aria-busy="true"]') ||
                     (action.submitter && (!action.submitter.isConnected || action.submitter.form !== form))) {
-                    openModal({ title: 'Danh sách đã thay đổi', message: 'Vui lòng chọn lại thao tác trên danh sách hiện tại.', label: 'Đã hiểu', notice: true });
+                    openModal({
+                        title: 'Danh sách đã thay đổi',
+                        message: 'Vui lòng chọn lại thao tác trên danh sách hiện tại.',
+                        label: 'Đã hiểu',
+                        notice: true
+                    });
                     return;
                 }
                 approvedForms.add(form);
@@ -42,7 +69,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         }
-        if (modal.open) return;
+        if (modal.open) {
+            return;
+        }
         previousFocus = document.activeElement;
         pendingAction = options;
         modal.className = 'app-modal is-' + (options.tone || 'info');
@@ -60,7 +89,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.addEventListener('submit', event => {
         const form = event.target;
-        if (event.defaultPrevented || !(form instanceof HTMLFormElement)) return;
+        if (event.defaultPrevented || !(form instanceof HTMLFormElement)) {
+            return;
+        }
         if (submittedForms.has(form)) {
             event.preventDefault();
             return;
@@ -75,7 +106,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const content = template?.content.cloneNode(true);
             const name = form.dataset.blockedCatalogDelete;
             const item = content?.querySelector('[data-blocked-catalog-name]');
-            if (item) item.textContent = name;
+            if (item) {
+                item.textContent = name;
+            }
             openModal({
                 title: content?.querySelector('h2')?.textContent || 'Chưa thể xóa',
                 message: content?.querySelector('p')?.textContent.trim() || ('“' + name + '” đang được sử dụng. Bạn có thể ẩn mục này.'),
@@ -84,11 +117,17 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         const message = form.dataset.confirmMessage;
-        if (!message) return;
+        if (!message) {
+            return;
+        }
         const condition = form.dataset.confirmWhen;
-        if (condition && form.elements.namedItem(condition)?.value !== 'true') return;
+        if (condition && form.elements.namedItem(condition)?.value !== 'true') {
+            return;
+        }
         event.preventDefault();
-        if (!form.reportValidity()) return;
+        if (!form.reportValidity()) {
+            return;
+        }
         const isDelete = /\/Delete[^/]*(?:\/|$)/i.test(new URL(form.action).pathname);
         const label = event.submitter?.textContent.trim() || 'Xác nhận';
         openModal({
@@ -97,7 +136,9 @@ document.addEventListener('DOMContentLoaded', () => {
             message, label, tone: isDelete ? 'danger' : (condition ? 'info' : 'warning')
         });
     });
-    window.addEventListener('pageshow', () => { submittedForms = new WeakSet(); });
+    window.addEventListener('pageshow', () => {
+        submittedForms = new WeakSet();
+    });
 
     document.querySelectorAll('[data-group-photo]').forEach(photo => {
         const showIcon = () => {
@@ -105,7 +146,9 @@ document.addEventListener('DOMContentLoaded', () => {
             photo.closest('.category-card').querySelector('.category-icon').hidden = false;
         };
         photo.addEventListener('error', showIcon);
-        if (photo.complete && photo.naturalWidth === 0) showIcon();
+        if (photo.complete && photo.naturalWidth === 0) {
+            showIcon();
+        }
     });
 
     document.querySelectorAll('[data-admin-live-search]').forEach(searchForm => {
@@ -113,7 +156,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const resultsSelector = `[data-admin-live-results="${key}"]`;
         const descriptionSelector = `[data-admin-live-description="${key}"]`;
         const results = document.querySelector(resultsSelector);
-        if (!results) return;
+        if (!results) {
+            return;
+        }
         const keywordField = searchForm.dataset.liveKeyword;
         const input = searchForm.elements[keywordField];
         const filters = [...searchForm.querySelectorAll('select[name]')];
@@ -136,7 +181,9 @@ document.addEventListener('DOMContentLoaded', () => {
             url.searchParams.delete('maNguoiDung');
             new FormData(searchForm).forEach((value, name) => {
                 url.searchParams.delete(name);
-                if (typeof value === 'string' && value.trim()) url.searchParams.set(name, value.trim());
+                if (typeof value === 'string' && value.trim()) {
+                    url.searchParams.set(name, value.trim());
+                }
             });
             return url;
         };
@@ -144,17 +191,30 @@ document.addEventListener('DOMContentLoaded', () => {
             const request = new AbortController();
             currentRequest = request;
             try {
-                const response = await fetch(url, { method: 'GET', credentials: 'same-origin', cache: 'no-store', signal: request.signal });
-                if (!response.ok || response.redirected) throw new Error('Could not load search results');
+                const response = await fetch(url, {
+                    method: 'GET',
+                    credentials: 'same-origin',
+                    cache: 'no-store',
+                    signal: request.signal
+                });
+                if (!response.ok || response.redirected) {
+                    throw new Error('Could not load search results');
+                }
                 const html = await response.text();
-                if (request.signal.aborted || version !== sequence) return;
+                if (request.signal.aborted || version !== sequence) {
+                    return;
+                }
                 const page = new DOMParser().parseFromString(html, 'text/html');
                 const nextResults = page.querySelector(resultsSelector);
                 const nextDescription = page.querySelector(descriptionSelector);
-                if (!nextResults || (description && !nextDescription)) throw new Error('Missing search results');
+                if (!nextResults || (description && !nextDescription)) {
+                    throw new Error('Missing search results');
+                }
                 results.innerHTML = nextResults.innerHTML;
                 results.dataset.resultCount = nextResults.dataset.resultCount;
-                if (description) description.textContent = nextDescription.textContent;
+                if (description) {
+                    description.textContent = nextDescription.textContent;
+                }
                 status.textContent = nextDescription
                     ? (Number(nextResults.dataset.resultCount) === 0 ? searchForm.dataset.liveEmptyMessage : nextDescription.textContent)
                     : '';
@@ -183,14 +243,20 @@ document.addEventListener('DOMContentLoaded', () => {
             busy(true);
             status.textContent = 'Đang nhập từ khóa…';
         });
-        input.addEventListener('compositionend', () => { composing = false; schedule(); });
+        input.addEventListener('compositionend', () => {
+            composing = false; schedule();
+        });
         input.addEventListener('input', event => {
-            if (!composing && !event.isComposing) schedule();
+            if (!composing && !event.isComposing) {
+                schedule();
+            }
         });
         filters.forEach(filter => filter.addEventListener('change', () => schedule(0)));
         searchForm.addEventListener('submit', event => {
             event.preventDefault();
-            if (!composing) schedule(0);
+            if (!composing) {
+                schedule(0);
+            }
         });
         const handleResultLink = event => {
             if (results.contains(event.target) && results.getAttribute('aria-busy') === 'true') {
@@ -199,13 +265,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
             const link = event.target.closest('.dashboard-resume-pagination a, [data-resume-reset], [data-admin-live-page], [data-admin-live-reset]');
-            if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+                return;
+            }
             event.preventDefault();
             const url = new URL(link.href);
             input.value = url.searchParams.get(keywordField) || '';
-            filters.forEach(filter => { filter.value = url.searchParams.get(filter.name) || ''; });
+            filters.forEach(filter => {
+                filter.value = url.searchParams.get(filter.name) || '';
+            });
             schedule(0, url);
-            if (link.matches('[data-resume-reset], [data-admin-live-reset]')) input.focus();
+            if (link.matches('[data-resume-reset], [data-admin-live-reset]')) {
+                input.focus();
+            }
         };
         results.addEventListener('click', handleResultLink, true);
         searchForm.addEventListener('click', handleResultLink, true);
@@ -216,13 +288,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
             const jump = event.target.closest('form[data-admin-live-jump]');
-            if (!jump) return;
+            if (!jump) {
+                return;
+            }
             event.preventDefault();
-            if (!jump.reportValidity()) return;
+            if (!jump.reportValidity()) {
+                return;
+            }
             const url = new URL(jump.action);
             new FormData(jump).forEach((value, name) => {
                 url.searchParams.delete(name);
-                if (typeof value === 'string' && value.trim()) url.searchParams.set(name, value.trim());
+                if (typeof value === 'string' && value.trim()) {
+                    url.searchParams.set(name, value.trim());
+                }
             });
             schedule(0, url);
         }, true);
@@ -242,21 +320,29 @@ document.addEventListener('DOMContentLoaded', () => {
                     : digits.length > 18 ? 'Mức lương tối đa 18 chữ số.' : '';
                 salary.setCustomValidity(message);
                 salaryError.textContent = message;
-                if (!validCharacters) return;
+                if (!validCharacters) {
+                    return;
+                }
                 const formatted = digits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
                 salary.value = formatted;
                 let position = 0;
                 let seen = 0;
                 while (position < formatted.length && seen < digitsBeforeCaret) {
-                    if (/\d/.test(formatted[position])) seen++;
+                    if (/\d/.test(formatted[position])) {
+                        seen++;
+                    }
                     position++;
                 }
-                if (document.activeElement === salary) salary.setSelectionRange(position, position);
+                if (document.activeElement === salary) {
+                    salary.setSelectionRange(position, position);
+                }
             };
             salary.addEventListener('input', formatSalary);
             salary.addEventListener('paste', (event) => {
                 const pasted = event.clipboardData?.getData('text').trim();
-                if (!pasted) return;
+                if (!pasted) {
+                    return;
+                }
                 event.preventDefault();
                 if (!/^(?:[0-9]+|[0-9]{1,3}(?:\.[0-9]{3})+)$/.test(pasted)) {
                     salaryError.textContent = 'Dán số tiền nguyên, ví dụ 100000 hoặc 100.000.';
@@ -267,22 +353,30 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             salary.addEventListener('beforeinput', (event) => {
                 const caret = salary.selectionStart;
-                if (caret !== salary.selectionEnd) return;
+                if (caret !== salary.selectionEnd) {
+                    return;
+                }
                 if (event.inputType === 'deleteContentBackward' && salary.value[caret - 1] === '.') {
                     salary.setSelectionRange(caret - 1, caret - 1);
                 } else if (event.inputType === 'deleteContentForward' && salary.value[caret] === '.') {
                     salary.setSelectionRange(caret + 1, caret + 1);
                 }
             });
-            if (/^[0-9]*$/.test(salary.value)) formatSalary();
+            if (/^[0-9]*$/.test(salary.value)) {
+                formatSalary();
+            }
         }
 
         form.addEventListener('invalid', (event) => {
-            if (event.target.matches('[data-skill-years]')) event.target.closest('details').open = true;
+            if (event.target.matches('[data-skill-years]')) {
+                event.target.closest('details').open = true;
+            }
         }, true);
 
         const select = form.querySelector('[data-province-select], [data-skill-select], [data-certificate-select]');
-        if (!select) return;
+        if (!select) {
+            return;
+        }
         const isSkill = select.hasAttribute('data-skill-select');
         const isCertificate = select.hasAttribute('data-certificate-select');
         const isCatalogChoice = isSkill || isCertificate;
@@ -340,7 +434,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const message = invalid ? `Hãy chọn ${subject} trong danh sách gợi ý.` : '';
             input.setCustomValidity(message);
             input.setAttribute('aria-invalid', String(invalid && (showError || Boolean(error.textContent))));
-            if (showError || !invalid) error.textContent = message;
+            if (showError || !invalid) {
+                error.textContent = message;
+            }
         };
         const choose = (option) => {
             select.value = option.value;
@@ -376,7 +472,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 item.setAttribute('role', 'option');
                 item.setAttribute('aria-selected', String(option.value === select.value));
                 item.textContent = option.textContent;
-                item.addEventListener('click', () => { choose(option); input.focus(); close(); });
+                item.addEventListener('click', () => {
+                    choose(option); input.focus(); close();
+                });
                 list.append(item);
             });
             if (!matches.length) {
@@ -392,20 +490,32 @@ document.addEventListener('DOMContentLoaded', () => {
             status.textContent = `${matches.length} ${subject} phù hợp`;
         };
         input.addEventListener('focus', () => render(select.value ? '' : input.value));
-        input.addEventListener('compositionstart', () => { composing = true; });
-        input.addEventListener('compositionend', () => { composing = false; select.value = ''; error.textContent = ''; render(); validateLocation(); });
+        input.addEventListener('compositionstart', () => {
+            composing = true;
+        });
+        input.addEventListener('compositionend', () => {
+            composing = false; select.value = ''; error.textContent = ''; render(); validateLocation();
+        });
         input.addEventListener('input', () => {
             select.value = '';
             error.textContent = '';
-            if (!composing) render();
+            if (!composing) {
+                render();
+            }
             validateLocation();
         });
         input.addEventListener('keydown', (event) => {
-            if (composing || event.isComposing) return;
+            if (composing || event.isComposing) {
+                return;
+            }
             if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
                 event.preventDefault();
-                if (list.hidden) render(select.value ? '' : input.value);
-                if (matches.length) highlight((active + (event.key === 'ArrowDown' ? 1 : (active < 0 ? 0 : -1)) + matches.length) % matches.length);
+                if (list.hidden) {
+                    render(select.value ? '' : input.value);
+                }
+                if (matches.length) {
+                    highlight((active + (event.key === 'ArrowDown' ? 1 : (active < 0 ? 0 : -1)) + matches.length) % matches.length);
+                }
             } else if (event.key === 'Enter' && !list.hidden && active >= 0) {
                 event.preventDefault();
                 choose(matches[active]);
@@ -416,8 +526,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         input.addEventListener('blur', () => {
             const exact = options.find(option => nameOnly(labelOf(option)) === nameOnly(input.value));
-            if (exact) choose(exact);
-            else if (!input.value.trim()) select.value = '';
+            if (exact) {
+                choose(exact);
+            }
+            else if (!input.value.trim()) {
+                select.value = '';
+            }
             validateLocation(true);
             close();
         });
@@ -426,7 +540,9 @@ document.addEventListener('DOMContentLoaded', () => {
         toggle.addEventListener('click', () => {
             const wasOpen = !list.hidden;
             input.focus();
-            if (wasOpen) close(); else render(select.value ? '' : input.value);
+            if (wasOpen) {
+                close();
+            } else render(select.value ? '' : input.value);
         });
         form.addEventListener('submit', () => validateLocation(true));
         select.id = `${id}-value`;
@@ -452,7 +568,9 @@ document.addEventListener('DOMContentLoaded', () => {
             let visible = 0;
             searchableCards.forEach(({ card, text }) => {
                 card.hidden = !text.includes(keyword) || (group.value !== '' && card.dataset.industryCategory !== group.value);
-                if (!card.hidden) visible++;
+                if (!card.hidden) {
+                    visible++;
+                }
             });
             industryForm.querySelector('[data-industry-results]').textContent = `Hiển thị ${visible} / ${cards.length} ngành nghề`;
             industryForm.querySelector('[data-industry-empty]').hidden = visible > 0 || cards.length === 0;
@@ -553,7 +671,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.main-nav');
     const actions = document.querySelector('.nav-actions');
-    if (!toggle) return;
+    if (!toggle) {
+        return;
+    }
     toggle.addEventListener('click', () => {
         const open = nav.classList.toggle('open');
         actions.classList.toggle('open', open);

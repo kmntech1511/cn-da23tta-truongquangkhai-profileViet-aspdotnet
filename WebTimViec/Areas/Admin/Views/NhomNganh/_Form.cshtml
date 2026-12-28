@@ -16,16 +16,16 @@
     <div class="form-group admin-industry-upload">
         <label asp-for="AnhTaiLen"></label>
         <img data-group-image-preview src="@(string.IsNullOrWhiteSpace(Model.HinhAnhSmall) ? null : Url.Content(Model.HinhAnhSmall))"
-             alt="Xem trước ảnh đại diện nhóm ngành" width="144" height="108" hidden="@string.IsNullOrWhiteSpace(Model.HinhAnhSmall)" />
+            alt="Xem trước ảnh đại diện nhóm ngành" width="144" height="108" hidden="@string.IsNullOrWhiteSpace(Model.HinhAnhSmall)" />
         <input asp-for="AnhTaiLen" type="file" accept="image/png,image/jpeg,image/webp"
-               aria-describedby="group-image-hint group-image-error" data-group-image-input />
+            aria-describedby="group-image-hint group-image-error" data-group-image-input />
         <p id="group-image-hint">PNG, JPEG hoặc WebP, tối đa 2 MB. Ảnh tải lên được dùng làm ảnh đại diện của nhóm.</p>
         <p role="status" data-group-image-status hidden></p>
         <span asp-validation-for="AnhTaiLen" id="group-image-error" class="field-validation-error"></span>
     </div>
 
     <details class="admin-industry-image-links admin-form-field-wide"
-             open="@(ViewData.ModelState["HinhAnhSmall"]?.Errors.Count > 0)">
+        open="@(ViewData.ModelState["HinhAnhSmall"]?.Errors.Count > 0)">
         <summary>Đường dẫn ảnh tùy chọn</summary>
         <div class="admin-form-grid">
             <div class="form-group admin-form-field-wide">

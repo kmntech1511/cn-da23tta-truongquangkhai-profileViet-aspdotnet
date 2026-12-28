@@ -17,14 +17,35 @@
 <div class="admin-dashboard admin-jobseekers">
     <svg class="dashboard-icon-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <defs>
-            <symbol id="people-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /><circle cx="9" cy="7" r="4" /></symbol>
-            <symbol id="people-active" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></symbol>
-            <symbol id="people-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v2" /></symbol>
-            <symbol id="people-unlock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V6a4 4 0 0 1 7.5-2m-3.5 11v2" /></symbol>
-            <symbol id="people-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></symbol>
-            <symbol id="people-resume" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6" /></symbol>
-            <symbol id="people-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7" /></symbol>
-            <symbol id="people-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+            <symbol id="people-users" viewBox="0 0 24 24">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                <circle cx="9" cy="7" r="4" />
+            </symbol>
+            <symbol id="people-active" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m8 12 3 3 5-6" />
+            </symbol>
+            <symbol id="people-lock" viewBox="0 0 24 24">
+                <rect x="4" y="10" width="16" height="11" rx="2" />
+                <path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v2" />
+            </symbol>
+            <symbol id="people-unlock" viewBox="0 0 24 24">
+                <rect x="4" y="10" width="16" height="11" rx="2" />
+                <path d="M8 10V6a4 4 0 0 1 7.5-2m-3.5 11v2" />
+            </symbol>
+            <symbol id="people-search" viewBox="0 0 24 24">
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m16 16 5 5" />
+            </symbol>
+            <symbol id="people-resume" viewBox="0 0 24 24">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6" />
+            </symbol>
+            <symbol id="people-trash" viewBox="0 0 24 24">
+                <path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7" />
+            </symbol>
+            <symbol id="people-chevron" viewBox="0 0 24 24">
+                <path d="m9 5 7 7-7 7" />
+            </symbol>
         </defs>
     </svg>
 
@@ -41,7 +62,11 @@
         @foreach (var statistic in statistics)
         {
             <div class="admin-stat-card dashboard-stat-card">
-                <span class="admin-stat-icon @statistic.Color" aria-hidden="true"><svg class="dashboard-icon"><use href="#people-@statistic.Icon" /></svg></span>
+                <span class="admin-stat-icon @statistic.Color" aria-hidden="true">
+                    <svg class="dashboard-icon">
+                        <use href="#people-@statistic.Icon" />
+                    </svg>
+                </span>
                 <strong>@statistic.Count.ToString("N0", vi)</strong>
                 <span class="dashboard-stat-label">@statistic.Label</span>
             </div>
@@ -49,13 +74,32 @@
     </section>
 
     <section class="admin-panel jobseeker-filter-panel" aria-label="Tìm và lọc người tìm việc">
-        <form asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-fragment="jobseeker-results" method="get"
-              class="jobseeker-filter-form" role="search" data-admin-live-search="users" data-live-keyword="tuKhoa" data-live-page="trang"
-              data-live-subject="người tìm việc" data-live-empty-message="Không tìm thấy người tìm việc phù hợp.">
+        <form
+            asp-area="Admin"
+            asp-controller="HoSoAdmin"
+            asp-action="Index"
+            asp-fragment="jobseeker-results"
+            method="get"
+            class="jobseeker-filter-form"
+            role="search"
+            data-admin-live-search="users"
+            data-live-keyword="tuKhoa"
+            data-live-page="trang"
+            data-live-subject="người tìm việc"
+            data-live-empty-message="Không tìm thấy người tìm việc phù hợp."
+        >
             <div class="admin-filter-field">
                 <label for="tuKhoa">Tìm người tìm việc</label>
-                <input id="tuKhoa" name="tuKhoa" type="search" value="@Model.TuKhoa" maxlength="254" placeholder="Họ tên, tên đăng nhập hoặc email"
-                       autocomplete="off" aria-describedby="jobseeker-search-status" />
+                <input
+                    id="tuKhoa"
+                    name="tuKhoa"
+                    type="search"
+                    value="@Model.TuKhoa"
+                    maxlength="254"
+                    placeholder="Họ tên, tên đăng nhập hoặc email"
+                    autocomplete="off"
+                    aria-describedby="jobseeker-search-status"
+                />
             </div>
             <div class="admin-filter-field">
                 <label for="trangThai">Trạng thái tài khoản</label>
@@ -65,13 +109,26 @@
                         <option value="true" selected="@(Model.TrangThai == true)">Đang hoạt động</option>
                         <option value="false" selected="@(Model.TrangThai == false)">Đã khóa</option>
                     </select>
-                    <span aria-hidden="true"><svg class="dashboard-icon"><use href="#people-chevron" /></svg></span>
+                    <span aria-hidden="true">
+                        <svg class="dashboard-icon">
+                            <use href="#people-chevron" />
+                        </svg>
+                    </span>
                 </div>
             </div>
             <button class="admin-primary-button dashboard-button" type="submit">
-                <svg class="dashboard-icon" aria-hidden="true"><use href="#people-search" /></svg> Tìm kiếm
+                <svg class="dashboard-icon" aria-hidden="true">
+                    <use href="#people-search" />
+                </svg> Tìm kiếm
             </button>
-            <a class="admin-secondary-button dashboard-button" data-admin-live-reset asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-fragment="jobseeker-results">Xóa bộ lọc</a>
+            <a
+                class="admin-secondary-button dashboard-button"
+                data-admin-live-reset
+                asp-area="Admin"
+                asp-controller="HoSoAdmin"
+                asp-action="Index"
+                asp-fragment="jobseeker-results"
+            >Xóa bộ lọc</a>
         </form>
         <p class="dashboard-resume-search-status" id="jobseeker-search-status" data-admin-live-status="users" role="status" aria-live="polite"></p>
     </section>
@@ -106,13 +163,17 @@
                     <tbody>
                         @if (Model.NguoiDung.Count == 0)
                         {
-                            <tr class="jobseeker-empty-row"><td colspan="7">
-                                <div class="dashboard-empty">
-                                    <svg class="dashboard-icon" aria-hidden="true"><use href="#people-users" /></svg>
-                                    <strong>Không tìm thấy người tìm việc phù hợp</strong>
-                                    <p>Thử từ khóa khác hoặc xóa bộ lọc để xem tất cả tài khoản.</p>
-                                </div>
-                            </td></tr>
+                            <tr class="jobseeker-empty-row">
+                                <td colspan="7">
+                                    <div class="dashboard-empty">
+                                        <svg class="dashboard-icon" aria-hidden="true">
+                                            <use href="#people-users" />
+                                        </svg>
+                                        <strong>Không tìm thấy người tìm việc phù hợp</strong>
+                                        <p>Thử từ khóa khác hoặc xóa bộ lọc để xem tất cả tài khoản.</p>
+                                    </div>
+                                </td>
+                            </tr>
                         }
                         @foreach (var user in Model.NguoiDung)
                         {
@@ -124,57 +185,111 @@
                                 <td data-label="Tài khoản">
                                     <div class="jobseeker-identity">
                                         <span class="dashboard-account-avatar" aria-hidden="true">@initial</span>
-                                        <div><strong class="admin-table-name">@user.HoTen</strong><small class="admin-table-subtext">Tên đăng nhập: @user.TenDangNhap</small></div>
+                                        <div>
+                                            <strong class="admin-table-name">@user.HoTen</strong>
+                                            <small class="admin-table-subtext">Tên đăng nhập: @user.TenDangNhap</small>
+                                        </div>
                                     </div>
                                 </td>
                                 <td data-label="Liên hệ">
                                     <div class="jobseeker-contact">
                                         <a href="mailto:@user.Email">@user.Email</a>
-                                        @if (!string.IsNullOrWhiteSpace(user.Sdt)) { <a href="tel:@user.Sdt">@user.Sdt</a> }
-                                        else { <small>Chưa có số điện thoại</small> }
+                                        @if (!string.IsNullOrWhiteSpace(user.Sdt))
+                                        {
+                                            <a href="tel:@user.Sdt">@user.Sdt</a>
+                                        }
+                                        else
+                                        {
+                                            <small>Chưa có số điện thoại</small>
+                                        }
                                     </div>
                                 </td>
-                                <td data-label="Ngày đăng ký"><time datetime="@user.NgayDangKy.ToString("s")">@user.NgayDangKy.ToString("dd/MM/yyyy")</time></td>
+                                <td data-label="Ngày đăng ký">
+                                    <time datetime="@user.NgayDangKy.ToString("s")">@user.NgayDangKy.ToString("dd/MM/yyyy")</time>
+                                </td>
                                 <td data-label="Đăng nhập cuối">
                                     @if (user.LanDangNhapCuoi is DateTime login)
                                     {
-                                        <time datetime="@login.ToString("s")">@login.ToString("dd/MM/yyyy")<small class="admin-table-subtext">@login.ToString("HH:mm")</small></time>
+                                        <time datetime="@login.ToString("s")">@login.ToString("dd/MM/yyyy")
+                                            <small class="admin-table-subtext">@login.ToString("HH:mm")</small>
+                                        </time>
                                     }
-                                    else { <span class="jobseeker-muted">Chưa đăng nhập</span> }
+                                    else
+                                    {
+                                        <span class="jobseeker-muted">Chưa đăng nhập</span>
+                                    }
                                 </td>
                                 <td data-label="Hồ sơ">
                                     @if (user.SoLuongHoSo > 0)
                                     {
-                                        <a class="jobseeker-resume-count" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"
-                                           asp-route-maNguoiDung="@user.MaNguoiDung" asp-route-tenDangNhap="@user.TenDangNhap" asp-fragment="dashboard-resumes"
-                                           aria-label="Xem @user.SoLuongHoSo hồ sơ của @user.TenDangNhap">
-                                            <svg class="dashboard-icon" aria-hidden="true"><use href="#people-resume" /></svg>@user.SoLuongHoSo
+                                        <a
+                                            class="jobseeker-resume-count"
+                                            asp-area="Admin"
+                                            asp-controller="Dashboard"
+                                            asp-action="Index"
+                                            asp-route-maNguoiDung="@user.MaNguoiDung"
+                                            asp-route-tenDangNhap="@user.TenDangNhap"
+                                            asp-fragment="dashboard-resumes"
+                                            aria-label="Xem @user.SoLuongHoSo hồ sơ của @user.TenDangNhap"
+                                        >
+                                            <svg class="dashboard-icon" aria-hidden="true">
+                                                <use href="#people-resume" />
+                                            </svg>@user.SoLuongHoSo
                                         </a>
                                     }
-                                    else { <span class="jobseeker-muted">0 hồ sơ</span> }
+                                    else
+                                    {
+                                        <span class="jobseeker-muted">0 hồ sơ</span>
+                                    }
                                 </td>
-                                <td data-label="Trạng thái"><span class="admin-status @(user.TrangThai ? "active" : "inactive")">@(user.TrangThai ? "Hoạt động" : "Đã khóa")</span></td>
+                                <td data-label="Trạng thái">
+                                    <span class="admin-status @(user.TrangThai ? "active" : "inactive")">@(user.TrangThai ? "Hoạt động" : "Đã khóa")</span>
+                                </td>
                                 <td data-label="Thao tác">
                                     <div class="jobseeker-actions">
-                                        <form asp-area="Admin" asp-controller="HoSoAdmin" asp-action="ToggleStatus" method="post" class="jobseeker-status-form"
-                                              data-confirm-message="@confirmation">
+                                        <form
+                                            asp-area="Admin"
+                                            asp-controller="HoSoAdmin"
+                                            asp-action="ToggleStatus"
+                                            method="post"
+                                            class="jobseeker-status-form"
+                                            data-confirm-message="@confirmation"
+                                        >
                                             <input type="hidden" name="id" value="@user.MaNguoiDung" />
                                             <input type="hidden" name="tuKhoa" value="@Model.TuKhoa" />
                                             <input type="hidden" name="trangThai" value="@statusValue" />
                                             <input type="hidden" name="trang" value="@Model.Trang" />
                                             <input type="hidden" name="trangThaiMoi" value="@(!user.TrangThai ? "true" : "false")" />
-                                            <button class="jobseeker-status-button @(user.TrangThai ? "is-lock" : "is-unlock")" type="submit" aria-label="@actionLabel tài khoản @user.TenDangNhap">
-                                                <svg class="dashboard-icon" aria-hidden="true"><use href="#people-@(user.TrangThai ? "lock" : "unlock")" /></svg>@actionLabel
+                                            <button
+                                                class="jobseeker-status-button @(user.TrangThai ? "is-lock" : "is-unlock")"
+                                                type="submit"
+                                                aria-label="@actionLabel tài khoản @user.TenDangNhap"
+                                            >
+                                                <svg class="dashboard-icon" aria-hidden="true">
+                                                    <use href="#people-@(user.TrangThai ? "lock" : "unlock")" />
+                                                </svg>@actionLabel
                                             </button>
                                         </form>
-                                        <form asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Delete" method="post" class="jobseeker-status-form"
-                                              data-confirm-message="@deleteConfirmation">
+                                        <form
+                                            asp-area="Admin"
+                                            asp-controller="HoSoAdmin"
+                                            asp-action="Delete"
+                                            method="post"
+                                            class="jobseeker-status-form"
+                                            data-confirm-message="@deleteConfirmation"
+                                        >
                                             <input type="hidden" name="id" value="@user.MaNguoiDung" />
                                             <input type="hidden" name="tuKhoa" value="@Model.TuKhoa" />
                                             <input type="hidden" name="trangThai" value="@statusValue" />
                                             <input type="hidden" name="trang" value="@Model.Trang" />
-                                            <button class="jobseeker-status-button is-delete" type="submit" aria-label="Xóa tài khoản @user.TenDangNhap">
-                                                <svg class="dashboard-icon" aria-hidden="true"><use href="#people-trash" /></svg>Xóa
+                                            <button
+                                                class="jobseeker-status-button is-delete"
+                                                type="submit"
+                                                aria-label="Xóa tài khoản @user.TenDangNhap"
+                                            >
+                                                <svg class="dashboard-icon" aria-hidden="true">
+                                                    <use href="#people-trash" />
+                                                </svg>Xóa
                                             </button>
                                         </form>
                                     </div>
@@ -189,27 +304,86 @@
                 <nav class="jobseeker-pagination" aria-label="Phân trang người tìm việc">
                     @if (Model.Trang > 1)
                     {
-                        <a class="jobseeker-page-arrow is-previous" data-admin-live-page asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-route-tuKhoa="@Model.TuKhoa" asp-route-trangThai="@statusValue" asp-route-trang="@(Model.Trang - 1)" asp-fragment="jobseeker-results" aria-label="Trang trước" title="Trang trước"><svg class="dashboard-icon" aria-hidden="true"><use href="#people-chevron" /></svg></a>
+                        <a
+                            class="jobseeker-page-arrow is-previous"
+                            data-admin-live-page
+                            asp-area="Admin"
+                            asp-controller="HoSoAdmin"
+                            asp-action="Index"
+                            asp-route-tuKhoa="@Model.TuKhoa"
+                            asp-route-trangThai="@statusValue"
+                            asp-route-trang="@(Model.Trang - 1)"
+                            asp-fragment="jobseeker-results"
+                            aria-label="Trang trước"
+                            title="Trang trước"
+                        >
+                            <svg class="dashboard-icon" aria-hidden="true">
+                                <use href="#people-chevron" />
+                            </svg>
+                        </a>
                     }
                     else
                     {
-                        <span class="jobseeker-page-arrow is-previous is-disabled" aria-disabled="true" aria-label="Trang trước"><svg class="dashboard-icon" aria-hidden="true"><use href="#people-chevron" /></svg></span>
+                        <span class="jobseeker-page-arrow is-previous is-disabled" aria-disabled="true" aria-label="Trang trước">
+                            <svg class="dashboard-icon" aria-hidden="true">
+                                <use href="#people-chevron" />
+                            </svg>
+                        </span>
                     }
-                    <form class="jobseeker-page-jump" data-admin-live-jump asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-fragment="jobseeker-results" method="get">
+                    <form
+                        class="jobseeker-page-jump"
+                        data-admin-live-jump
+                        asp-area="Admin"
+                        asp-controller="HoSoAdmin"
+                        asp-action="Index"
+                        asp-fragment="jobseeker-results"
+                        method="get"
+                    >
                         <input type="hidden" name="tuKhoa" value="@Model.TuKhoa" />
                         <input type="hidden" name="trangThai" value="@statusValue" />
                         <label for="jobseeker-page">Trang</label>
-                        <input id="jobseeker-page" name="trang" type="number" inputmode="numeric" min="1" max="@Model.SoTrang" step="1" required value="@Model.Trang" aria-label="Số trang muốn xem" />
+                        <input
+                            id="jobseeker-page"
+                            name="trang"
+                            type="number"
+                            inputmode="numeric"
+                            min="1"
+                            max="@Model.SoTrang"
+                            step="1"
+                            required
+                            value="@Model.Trang"
+                            aria-label="Số trang muốn xem"
+                        />
                         <span>/ @Model.SoTrang</span>
                         <button type="submit">Đi</button>
                     </form>
                     @if (Model.Trang < Model.SoTrang)
                     {
-                        <a class="jobseeker-page-arrow" data-admin-live-page asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index" asp-route-tuKhoa="@Model.TuKhoa" asp-route-trangThai="@statusValue" asp-route-trang="@(Model.Trang + 1)" asp-fragment="jobseeker-results" aria-label="Trang sau" title="Trang sau"><svg class="dashboard-icon" aria-hidden="true"><use href="#people-chevron" /></svg></a>
+                        <a
+                            class="jobseeker-page-arrow"
+                            data-admin-live-page
+                            asp-area="Admin"
+                            asp-controller="HoSoAdmin"
+                            asp-action="Index"
+                            asp-route-tuKhoa="@Model.TuKhoa"
+                            asp-route-trangThai="@statusValue"
+                            asp-route-trang="@(Model.Trang + 1)"
+                            asp-fragment="jobseeker-results"
+                            aria-label="Trang sau"
+                            title="Trang sau"
+                        >
+                            <svg class="dashboard-icon" aria-hidden="true">
+                                <use href="#people-chevron" />
+                            </svg>
+                        </a>
                     }
                     else
                     {
-                        <span class="jobseeker-page-arrow is-disabled" aria-disabled="true" aria-label="Trang sau"><svg class="dashboard-icon" aria-hidden="true"><use href="#people-chevron" /></svg></span>
+                        <span class="jobseeker-page-arrow is-disabled" aria-disabled="true" aria-label="Trang sau">
+                            <svg class="dashboard-icon" aria-hidden="true">
+                                <use href="#people-chevron" />
+                            </svg>
+                        </span>
                     }
                 </nav>
             }

@@ -16,7 +16,13 @@
 </div>
 
 <section class="admin-panel admin-form-panel">
-    <div class="admin-catalog-form-heading"><span aria-hidden="true">01</span><div><h2>Thông tin chứng chỉ</h2><p>Điền các mục bắt buộc trước khi lưu.</p></div></div>
+    <div class="admin-catalog-form-heading">
+        <span aria-hidden="true">01</span>
+        <div>
+            <h2>Thông tin chứng chỉ</h2>
+            <p>Điền các mục bắt buộc trước khi lưu.</p>
+        </div>
+    </div>
     <form class="admin-nhomnganh-form" action="@Url.Action("Edit", "ChungChi", new { area = "Admin" })" method="post">
         @Html.AntiForgeryToken()
         <input asp-for="MaChungChi" type="hidden" />

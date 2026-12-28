@@ -45,32 +45,72 @@
             <aside class="admin-sidebar">
                 <span class="admin-label">QUẢN LÝ HỆ THỐNG</span>
 
-                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                <a
+                    class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")"
+                    asp-area="Admin"
+                    asp-controller="Dashboard"
+                    asp-action="Index"
+                >
                     Tổng quan
                 </a>
-                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "NhomNganh" ? "active" : "")" asp-area="Admin" asp-controller="NhomNganh" asp-action="Index">
+                <a
+                    class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "NhomNganh" ? "active" : "")"
+                    asp-area="Admin"
+                    asp-controller="NhomNganh"
+                    asp-action="Index"
+                >
                     Nhóm ngành
                 </a>
-                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "NganhNghe" ? "active" : "")" asp-area="Admin" asp-controller="NganhNghe" asp-action="Index">
+                <a
+                    class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "NganhNghe" ? "active" : "")"
+                    asp-area="Admin"
+                    asp-controller="NganhNghe"
+                    asp-action="Index"
+                >
                     Ngành nghề
                 </a>
-                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "KyNang" ? "active" : "")" asp-area="Admin" asp-controller="KyNang" asp-action="Index">
+                <a
+                    class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "KyNang" ? "active" : "")"
+                    asp-area="Admin"
+                    asp-controller="KyNang"
+                    asp-action="Index"
+                >
                     Kỹ năng
                 </a>
-                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "BangCap" ? "active" : "")" asp-area="Admin" asp-controller="BangCap" asp-action="Index">
+                <a
+                    class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "BangCap" ? "active" : "")"
+                    asp-area="Admin"
+                    asp-controller="BangCap"
+                    asp-action="Index"
+                >
                     Bằng cấp
                 </a>
-                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "ChungChi" ? "active" : "")" asp-area="Admin" asp-controller="ChungChi" asp-action="Index">
+                <a
+                    class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "ChungChi" ? "active" : "")"
+                    asp-area="Admin"
+                    asp-controller="ChungChi"
+                    asp-action="Index"
+                >
                     Chứng chỉ
                 </a>
 
                 <span class="admin-label">BÁO CÁO</span>
-                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "ThongKe" ? "active" : "")" asp-area="Admin" asp-controller="ThongKe" asp-action="Index">
+                <a
+                    class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "ThongKe" ? "active" : "")"
+                    asp-area="Admin"
+                    asp-controller="ThongKe"
+                    asp-action="Index"
+                >
                     Báo cáo thống kê
                 </a>
 
                 <span class="admin-label">QUẢN LÝ TÀI KHOẢN</span>
-                <a class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "HoSoAdmin" ? "active" : "")" asp-area="Admin" asp-controller="HoSoAdmin" asp-action="Index">
+                <a
+                    class="admin-nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "HoSoAdmin" ? "active" : "")"
+                    asp-area="Admin"
+                    asp-controller="HoSoAdmin"
+                    asp-action="Index"
+                >
                     Người tìm việc
                 </a>
             </aside>

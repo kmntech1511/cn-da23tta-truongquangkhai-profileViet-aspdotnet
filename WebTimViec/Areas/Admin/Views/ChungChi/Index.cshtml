@@ -27,34 +27,53 @@
 }
 
 <section class="admin-panel admin-catalog-filter">
-<form asp-area="Admin" asp-controller="ChungChi" asp-action="Index" method="get" role="search"
-      aria-label="Tìm chứng chỉ" class="admin-filter-form admin-filter-panel" data-catalog-search="chứng chỉ">
-    <div class="admin-filter-field">
-        <label for="tuKhoa">Tìm theo tên chứng chỉ</label>
-        <input id="tuKhoa" name="tuKhoa" type="search" value="@keyword" placeholder="Nhập tên chứng chỉ" />
-    </div>
-    <div class="admin-filter-field">
-        <label for="trangThai">Trạng thái</label>
-        <select id="trangThai" name="trangThai">
-            <option value="">Tất cả</option>
-            <option value="true" selected="@(trangThai == true)">Đang hoạt động</option>
-            <option value="false" selected="@(trangThai == false)">Đang ẩn</option>
-        </select>
-    </div>
-    <button class="admin-primary-button admin-search-button" type="submit">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-             stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <path d="m16 16 4 4" />
-        </svg>
-        Tìm kiếm
-    </button>
-    <a class="admin-secondary-button" asp-area="Admin" asp-controller="ChungChi" asp-action="Index" data-catalog-reset>Xóa bộ lọc</a>
-</form>
+    <form
+        asp-area="Admin"
+        asp-controller="ChungChi"
+        asp-action="Index"
+        method="get"
+        role="search"
+        aria-label="Tìm chứng chỉ"
+        class="admin-filter-form admin-filter-panel"
+        data-catalog-search="chứng chỉ"
+    >
+        <div class="admin-filter-field">
+            <label for="tuKhoa">Tìm theo tên chứng chỉ</label>
+            <input id="tuKhoa" name="tuKhoa" type="search" value="@keyword" placeholder="Nhập tên chứng chỉ" />
+        </div>
+        <div class="admin-filter-field">
+            <label for="trangThai">Trạng thái</label>
+            <select id="trangThai" name="trangThai">
+                <option value="">Tất cả</option>
+                <option value="true" selected="@(trangThai == true)">Đang hoạt động</option>
+                <option value="false" selected="@(trangThai == false)">Đang ẩn</option>
+            </select>
+        </div>
+        <button class="admin-primary-button admin-search-button" type="submit">
+            <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+            >
+                <circle cx="10.5" cy="10.5" r="6.5" />
+                <path d="m16 16 4 4" />
+            </svg>
+            Tìm kiếm
+        </button>
+        <a class="admin-secondary-button" asp-area="Admin" asp-controller="ChungChi" asp-action="Index" data-catalog-reset>Xóa bộ lọc</a>
+    </form>
 </section>
 
 <section class="admin-panel admin-table-panel admin-group-panel">
-    <div class="admin-catalog-list-heading"><h2>Danh sách chứng chỉ</h2><p class="admin-group-result-count" role="status" data-catalog-count>@Model.Count chứng chỉ</p></div>
+    <div class="admin-catalog-list-heading">
+        <h2>Danh sách chứng chỉ</h2>
+        <p class="admin-group-result-count" role="status" data-catalog-count>@Model.Count chứng chỉ</p>
+    </div>
     <div class="admin-table-wrapper">
         <table class="admin-table admin-group-table">
             <thead>

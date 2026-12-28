@@ -33,7 +33,12 @@
                     <label class="profile-photo-picker" asp-for="Avatar">
                         <input asp-for="Avatar" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="avatar-hint" />
                         <span class="profile-photo-initial" aria-hidden="true">@Model.HoTen.FirstOrDefault()</span>
-                        <img class="profile-photo-preview" src="@Model.AvatarUrl" alt="" hidden="@(string.IsNullOrEmpty(Model.AvatarUrl))" />
+                        <img
+                            class="profile-photo-preview"
+                            src="@Model.AvatarUrl"
+                            alt=""
+                            hidden="@(string.IsNullOrEmpty(Model.AvatarUrl))"
+                        />
                         <span class="profile-photo-action">Đổi ảnh đại diện</span>
                     </label>
                     <div class="profile-photo-copy">

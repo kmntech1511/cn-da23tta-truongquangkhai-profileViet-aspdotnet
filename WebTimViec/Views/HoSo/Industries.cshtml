@@ -18,13 +18,22 @@
             <form asp-action="Industries" method="post" class="resume-form" data-industry-form>
                 <input asp-for="MaHoSo" type="hidden" />
                 <div class="form-section-title">
-                    <h2><span class="editor-step" aria-hidden="true">01</span> Chọn ngành nghề phù hợp</h2>
+                    <h2>
+                        <span class="editor-step" aria-hidden="true">01</span> Chọn ngành nghề phù hợp
+                    </h2>
                     <p>Bấm vào thẻ để chọn hoặc bỏ chọn. Bạn có thể chọn nhiều ngành nghề phù hợp với định hướng tìm việc.</p>
                 </div>
                 <div class="industry-toolbar" data-industry-toolbar hidden>
                     <div class="compact-resume-field">
                         <label for="industry-search">Tìm ngành nghề</label>
-                        <input id="industry-search" type="search" placeholder="Tìm ngành nghề, có thể gõ không dấu" autocomplete="off" data-industry-search aria-controls="industry-options" />
+                        <input
+                            id="industry-search"
+                            type="search"
+                            placeholder="Tìm ngành nghề, có thể gõ không dấu"
+                            autocomplete="off"
+                            data-industry-search
+                            aria-controls="industry-options"
+                        />
                     </div>
                     <div class="compact-resume-field">
                         <label for="industry-group">Nhóm ngành</label>
@@ -49,7 +58,14 @@
                             <span class="industry-option-image" aria-hidden="true">
                                 @if (!string.IsNullOrWhiteSpace(item.AnhDaiDien))
                                 {
-                                    <img src="@Url.Content(item.AnhDaiDien)" alt="" loading="lazy" decoding="async" width="800" height="600" />
+                                    <img
+                                        src="@Url.Content(item.AnhDaiDien)"
+                                        alt=""
+                                        loading="lazy"
+                                        decoding="async"
+                                        width="800"
+                                        height="600"
+                                    />
                                 }
                                 else
                                 {

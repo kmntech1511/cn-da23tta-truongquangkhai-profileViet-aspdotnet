@@ -28,20 +28,34 @@
         <td data-label="Thao tác">
             <div class="admin-group-actions">
                 <a class="admin-action-link admin-group-edit" asp-action="Edit" asp-route-id="@skill.MaKyNang">Sửa</a>
-                <form asp-action="ToggleStatus" asp-route-id="@skill.MaKyNang" method="post" data-confirm-title="@(skill.TrangThai ? "Ẩn kỹ năng" : "Hiện kỹ năng")" data-confirm-message="@($"Bạn có chắc muốn {(skill.TrangThai ? "ẩn" : "hiện")} kỹ năng “{skill.TenKyNang}”?")">
+                <form
+                    asp-action="ToggleStatus"
+                    asp-route-id="@skill.MaKyNang"
+                    method="post"
+                    data-confirm-title="@(skill.TrangThai ? "Ẩn kỹ năng" : "Hiện kỹ năng")"
+                    data-confirm-message="@($"Bạn có chắc muốn {(skill.TrangThai ? "ẩn" : "hiện")} kỹ năng “{skill.TenKyNang}”?")"
+                >
                     <button class="admin-action-button" type="submit">@(skill.TrangThai ? "Ẩn" : "Hiện")</button>
                 </form>
                 @if (usageCount > 0)
                 {
-                    <form asp-action="Delete" asp-route-id="@skill.MaKyNang" method="post"
-                          data-blocked-catalog-delete="@skill.TenKyNang">
+                    <form
+                        asp-action="Delete"
+                        asp-route-id="@skill.MaKyNang"
+                        method="post"
+                        data-blocked-catalog-delete="@skill.TenKyNang"
+                    >
                         <button class="admin-action-button danger" type="submit" aria-haspopup="dialog">Xóa</button>
                     </form>
                 }
                 else
                 {
-                    <form asp-action="Delete" asp-route-id="@skill.MaKyNang" method="post"
-                          data-confirm-message="Bạn có chắc muốn xóa kỹ năng này không?">
+                    <form
+                        asp-action="Delete"
+                        asp-route-id="@skill.MaKyNang"
+                        method="post"
+                        data-confirm-message="Bạn có chắc muốn xóa kỹ năng này không?"
+                    >
                         <button class="admin-action-button danger" type="submit">Xóa</button>
                     </form>
                 }

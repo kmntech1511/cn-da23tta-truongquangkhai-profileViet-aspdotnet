@@ -5,15 +5,26 @@
     <script src="~/js/home-carousel.js" asp-append-version="true"></script>
 }
 <link rel="stylesheet" href="~/css/public-resumes.css" asp-append-version="true" />
-<section class="hero hero--full-photo hero-carousel" aria-label="Giới thiệu ProfileViet"
-         aria-roledescription="trình chiếu" data-hero-carousel>
-    <article class="hero-slide is-active" id="hero-slide-1"
-             role="group" aria-roledescription="trang chiếu" aria-label="1 / 3"
-             data-hero-slide>
+<section
+    class="hero hero--full-photo hero-carousel"
+    aria-label="Giới thiệu ProfileViet"
+    aria-roledescription="trình chiếu"
+    data-hero-carousel
+>
+    <article
+        class="hero-slide is-active"
+        id="hero-slide-1"
+        role="group"
+        aria-roledescription="trang chiếu"
+        aria-label="1 / 3"
+        data-hero-slide
+    >
         <div class="container hero-grid">
             <div class="hero-copy">
                 <span class="eyebrow">CƠ HỘI BẮT ĐẦU TỪ MỘT HỒ SƠ TỐT</span>
-                <h1 class="hero-slide-title">Tự tin giới thiệu <em>năng lực</em> của bạn.</h1>
+                <h1 class="hero-slide-title">Tự tin giới thiệu
+                    <em>năng lực</em> của bạn.
+                </h1>
                 <p>ProfileViet giúp bạn tạo và hoàn thiện hồ sơ tìm việc với kinh nghiệm, kỹ năng và bằng cấp được trình bày rõ ràng.</p>
                 <div class="hero-actions">
                     @if (User.Identity?.IsAuthenticated == true)
@@ -28,23 +39,39 @@
                             Tạo hồ sơ tìm việc <span aria-hidden="true">→</span>
                         </a>
                     }
-                    <a class="text-link" href="#categories">Khám phá ngành nghề <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="#categories">Khám phá ngành nghề
+                        <span aria-hidden="true">↗</span>
+                    </a>
                 </div>
             </div>
             <div class="hero-art">
-                <img src="~/images/home/vanphong.jpg" asp-append-version="true"
-                     width="6000" height="4000" fetchpriority="high"
-                     alt="" />
+                <img
+                    src="~/images/home/vanphong.jpg"
+                    asp-append-version="true"
+                    width="6000"
+                    height="4000"
+                    fetchpriority="high"
+                    alt=""
+                />
             </div>
         </div>
     </article>
-    <article class="hero-slide" id="hero-slide-2"
-             role="group" aria-roledescription="trang chiếu" aria-label="2 / 3"
-             aria-hidden="true" inert data-hero-slide>
+    <article
+        class="hero-slide"
+        id="hero-slide-2"
+        role="group"
+        aria-roledescription="trang chiếu"
+        aria-label="2 / 3"
+        aria-hidden="true"
+        inert
+        data-hero-slide
+    >
         <div class="container hero-grid">
             <div class="hero-copy">
                 <span class="eyebrow">TỪNG TRẢI NGHIỆM ĐỀU CÓ GIÁ TRỊ</span>
-                <h2 class="hero-slide-title">Kể về câu chuyện <em>nghề nghiệp</em> của bạn.</h2>
+                <h2 class="hero-slide-title">Kể về câu chuyện
+                    <em>nghề nghiệp</em> của bạn.
+                </h2>
                 <p>Ghi lại kinh nghiệm, kỹ năng và thành tựu để người xem hiểu rõ những gì bạn có thể đóng góp.</p>
                 <div class="hero-actions">
                     @if (User.Identity?.IsAuthenticated == true)
@@ -59,23 +86,39 @@
                             Bắt đầu tạo hồ sơ <span aria-hidden="true">→</span>
                         </a>
                     }
-                    <a class="text-link" href="#how-it-works">Hướng dẫn tạo hồ sơ <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="#how-it-works">Hướng dẫn tạo hồ sơ
+                        <span aria-hidden="true">↗</span>
+                    </a>
                 </div>
             </div>
             <div class="hero-art">
-                <img src="~/images/home/rename.jpg" asp-append-version="true"
-                     width="6000" height="4000" fetchpriority="low"
-                     alt="" />
+                <img
+                    src="~/images/home/rename.jpg"
+                    asp-append-version="true"
+                    width="6000"
+                    height="4000"
+                    fetchpriority="low"
+                    alt=""
+                />
             </div>
         </div>
     </article>
-    <article class="hero-slide" id="hero-slide-3"
-             role="group" aria-roledescription="trang chiếu" aria-label="3 / 3"
-             aria-hidden="true" inert data-hero-slide>
+    <article
+        class="hero-slide"
+        id="hero-slide-3"
+        role="group"
+        aria-roledescription="trang chiếu"
+        aria-label="3 / 3"
+        aria-hidden="true"
+        inert
+        data-hero-slide
+    >
         <div class="container hero-grid">
             <div class="hero-copy">
                 <span class="eyebrow">CHỦ ĐỘNG CHIA SẺ CƠ HỘI</span>
-                <h2 class="hero-slide-title">Và đưa hồ sơ đến <em>người cần bạn nhất.</em></h2>
+                <h2 class="hero-slide-title">Và đưa hồ sơ đến
+                    <em>người cần bạn nhất.</em>
+                </h2>
                 <p>Chọn thông tin muốn công khai và chia sẻ hồ sơ của bạn. Khám phá những hồ sơ theo từng nhóm ngành ngay trên ProfileViet.</p>
                 <div class="hero-actions">
                     @if (User.Identity?.IsAuthenticated == true)
@@ -90,13 +133,20 @@
                             Tạo tài khoản <span aria-hidden="true">→</span>
                         </a>
                     }
-                    <a class="text-link" href="#public-resumes">Khám phá hồ sơ <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="#public-resumes">Khám phá hồ sơ
+                        <span aria-hidden="true">↗</span>
+                    </a>
                 </div>
             </div>
             <div class="hero-art">
-                <img src="~/images/home/batay.jpg" asp-append-version="true"
-                     width="6144" height="3456" fetchpriority="low"
-                     alt="" />
+                <img
+                    src="~/images/home/batay.jpg"
+                    asp-append-version="true"
+                    width="6144"
+                    height="3456"
+                    fetchpriority="low"
+                    alt=""
+                />
             </div>
         </div>
     </article>
@@ -105,12 +155,30 @@
             <span aria-hidden="true">‹</span>
         </button>
         <div class="hero-dots" role="group" aria-label="Chọn banner">
-            <button class="hero-dot" type="button" aria-label="Banner 1: cơ hội bắt đầu từ một hồ sơ tốt"
-                    aria-controls="hero-slide-1" aria-current="true" data-hero-dot></button>
-            <button class="hero-dot" type="button" aria-label="Banner 2: từng trải nghiệm đều có giá trị"
-                    aria-controls="hero-slide-2" aria-current="false" data-hero-dot></button>
-            <button class="hero-dot" type="button" aria-label="Banner 3: chủ động chia sẻ cơ hội"
-                    aria-controls="hero-slide-3" aria-current="false" data-hero-dot></button>
+            <button
+                class="hero-dot"
+                type="button"
+                aria-label="Banner 1: cơ hội bắt đầu từ một hồ sơ tốt"
+                aria-controls="hero-slide-1"
+                aria-current="true"
+                data-hero-dot
+            ></button>
+            <button
+                class="hero-dot"
+                type="button"
+                aria-label="Banner 2: từng trải nghiệm đều có giá trị"
+                aria-controls="hero-slide-2"
+                aria-current="false"
+                data-hero-dot
+            ></button>
+            <button
+                class="hero-dot"
+                type="button"
+                aria-label="Banner 3: chủ động chia sẻ cơ hội"
+                aria-controls="hero-slide-3"
+                aria-current="false"
+                data-hero-dot
+            ></button>
         </div>
         <button class="hero-arrow" type="button" aria-label="Banner tiếp theo" data-hero-next>
             <span aria-hidden="true">›</span>
@@ -141,32 +209,54 @@
                     var (iconPath, iconColor) = name switch
                     {
                         _ when name.StartsWith("cơ khí", StringComparison.Ordinal) =>
-                            ("M13 6a5 5 0 0 0-6 6l-4 4a2.8 2.8 0 0 0 4 4l4-4a5 5 0 0 0 6-6l-3 3-3-3 3-3Z", "blue"),
+                        ("M13 6a5 5 0 0 0-6 6l-4 4a2.8 2.8 0 0 0 4 4l4-4a5 5 0 0 0 6-6l-3 3-3-3 3-3Z", "blue"),
                         _ when name.StartsWith("công nghệ thông tin", StringComparison.Ordinal) =>
-                            ("M4 4h16a1 1 0 0 1 1 1v11H3V5a1 1 0 0 1 1-1ZM3 16l-1 4h20l-1-4M9 8l-2 2 2 2m6-4 2 2-2 2", "purple"),
+                        ("M4 4h16a1 1 0 0 1 1 1v11H3V5a1 1 0 0 1 1-1ZM3 16l-1 4h20l-1-4M9 8l-2 2 2 2m6-4 2 2-2 2", "purple"),
                         _ when name.StartsWith("du lịch", StringComparison.Ordinal) =>
-                            ("M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M5 6h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm3 3v9m8-9v9", "orange"),
+                        ("M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M5 6h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Zm3 3v9m8-9v9", "orange"),
                         _ when name.StartsWith("giáo dục", StringComparison.Ordinal) =>
-                            ("m2 9 10-5 10 5-10 5L2 9Zm4 2v6a11 11 0 0 0 12 0v-6m4-2v7", "green"),
+                        ("m2 9 10-5 10 5-10 5L2 9Zm4 2v6a11 11 0 0 0 12 0v-6m4-2v7", "green"),
                         _ when name.StartsWith("kế toán", StringComparison.Ordinal) =>
-                            ("M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm1 4h8M8 12h1m3 0h1m3 0h.01M8 16h1m3 0h1m3 0h.01", "green"),
+                        ("M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm1 4h8M8 12h1m3 0h1m3 0h.01M8 16h1m3 0h1m3 0h.01", "green"),
                         _ when name.StartsWith("kinh doanh", StringComparison.Ordinal) =>
-                            ("M3 4h2l2.2 11h10.9l2.4-7H6m3 12h.01m7.99 0h.01M9 19a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm8 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z", "orange"),
+                        ("M3 4h2l2.2 11h10.9l2.4-7H6m3 12h.01m7.99 0h.01M9 19a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm8 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z", "orange"),
                         _ when name.StartsWith("logistics", StringComparison.Ordinal) =>
-                            ("M2 5h12v12H2V5Zm12 4h4l4 4v4h-8M14 13h8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z", "blue"),
+                        ("M2 5h12v12H2V5Zm12 4h4l4 4v4h-8M14 13h8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z", "blue"),
                         _ when name.StartsWith("marketing", StringComparison.Ordinal) =>
-                            ("M4 9h5l10-5v15l-10-5H4a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2Zm3 5 2 7h3l-2-6m12-6v5", "purple"),
+                        ("M4 9h5l10-5v15l-10-5H4a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2Zm3 5 2 7h3l-2-6m12-6v5", "purple"),
                         _ => ("M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z", "blue")
                     };
-                    <a class="category-card" asp-action="Index" asp-route-nhomNganh="@group.Id"
-                       asp-fragment="public-resumes" aria-current="@(Model.SelectedGroup?.Id == group.Id ? "true" : null)">
+                    <a
+                        class="category-card"
+                        asp-action="Index"
+                        asp-route-nhomNganh="@group.Id"
+                        asp-fragment="public-resumes"
+                        aria-current="@(Model.SelectedGroup?.Id == group.Id ? "true" : null)"
+                    >
                         @if (!string.IsNullOrWhiteSpace(group.ImageUrl))
                         {
-                            <img class="category-photo" src="@Url.Content(group.ImageUrl)" alt="" width="480" height="320" loading="lazy" decoding="async" data-group-photo />
+                            <img
+                                class="category-photo"
+                                src="@Url.Content(group.ImageUrl)"
+                                alt=""
+                                width="480"
+                                height="320"
+                                loading="lazy"
+                                decoding="async"
+                                data-group-photo
+                            />
                         }
                         <span class="category-icon @iconColor" aria-hidden="true" hidden="@(!string.IsNullOrWhiteSpace(group.ImageUrl))">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                 stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <svg
+                                width="22"
+                                height="22"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.75"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
                                 <path d="@iconPath" />
                             </svg>
                         </span>
@@ -189,7 +279,9 @@
                 <h2>Khám phá hồ sơ</h2>
                 @if (Model.SelectedGroup is { } selectedGroup)
                 {
-                    <p>Nhóm ngành <strong>@selectedGroup.Name</strong></p>
+                    <p>Nhóm ngành
+                        <strong>@selectedGroup.Name</strong>
+                    </p>
                 }
             </div>
             @if (Model.SelectedGroup is not null)
@@ -222,7 +314,9 @@
                             </span>
                             <div>
                                 <p class="public-resume-name">@resume.HoTen</p>
-                                <h3><a asp-action="PublicResume" asp-route-id="@resume.Id" title="@resume.TieuDe">@resume.TieuDe</a></h3>
+                                <h3>
+                                    <a asp-action="PublicResume" asp-route-id="@resume.Id" title="@resume.TieuDe">@resume.TieuDe</a>
+                                </h3>
                             </div>
                         </div>
                         @if (!string.IsNullOrWhiteSpace(resume.DiaDiem) || !string.IsNullOrWhiteSpace(resume.HinhThuc))
@@ -230,11 +324,21 @@
                             <div class="public-resume-card-meta">
                                 @if (!string.IsNullOrWhiteSpace(resume.DiaDiem))
                                 {
-                                    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>@resume.DiaDiem</span>
+                                    <span>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/>
+                                            <circle cx="12" cy="10" r="2.5"/>
+                                        </svg>@resume.DiaDiem
+                                    </span>
                                 }
                                 @if (!string.IsNullOrWhiteSpace(resume.HinhThuc))
                                 {
-                                    <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V3h8v4M3 12a22 22 0 0 0 18 0"/></svg>@resume.HinhThuc</span>
+                                    <span>
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <rect x="3" y="7" width="18" height="14" rx="2"/>
+                                            <path d="M8 7V3h8v4M3 12a22 22 0 0 0 18 0"/>
+                                        </svg>@resume.HinhThuc
+                                    </span>
                                 }
                             </div>
                         }
@@ -271,7 +375,12 @@
                             </ul>
                         }
                         <div class="public-resume-card-footer">
-                            <a class="button button-small" asp-action="PublicResume" asp-route-id="@resume.Id" aria-label="Xem hồ sơ @resume.TieuDe của @resume.HoTen">Xem hồ sơ</a>
+                            <a
+                                class="button button-small"
+                                asp-action="PublicResume"
+                                asp-route-id="@resume.Id"
+                                aria-label="Xem hồ sơ @resume.TieuDe của @resume.HoTen"
+                            >Xem hồ sơ</a>
                         </div>
                     </article>
                 }
@@ -282,12 +391,23 @@
             <nav class="public-resume-pagination" aria-label="Phân trang hồ sơ">
                 @if (Model.Page > 1)
                 {
-                    <a class="public-resume-page-arrow" asp-action="Index" asp-route-nhomNganh="@Model.SelectedGroup?.Id"
-                       asp-route-trang="@(Model.Page - 1)" asp-fragment="public-resumes" aria-label="Trang trước" title="Trang trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
+                    <a
+                        class="public-resume-page-arrow"
+                        asp-action="Index"
+                        asp-route-nhomNganh="@Model.SelectedGroup?.Id"
+                        asp-route-trang="@(Model.Page - 1)"
+                        asp-fragment="public-resumes"
+                        aria-label="Trang trước"
+                        title="Trang trước"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></a>
                 }
                 else
                 {
-                    <span class="public-resume-page-arrow is-disabled" aria-disabled="true" aria-label="Trang trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></span>
+                    <span class="public-resume-page-arrow is-disabled" aria-disabled="true" aria-label="Trang trước">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m15 5-7 7 7 7"/>
+                        </svg>
+                    </span>
                 }
                 <form class="public-resume-page-jump" asp-action="Index" asp-fragment="public-resumes" method="get">
                     @if (Model.SelectedGroup is not null)
@@ -295,18 +415,40 @@
                         <input type="hidden" name="nhomNganh" value="@Model.SelectedGroup.Id" />
                     }
                     <label for="public-resume-page">Trang</label>
-                    <input id="public-resume-page" name="trang" type="number" inputmode="numeric" min="1" max="@Model.PageCount" step="1" value="@Model.Page" required aria-label="Số trang hồ sơ muốn xem" />
+                    <input
+                        id="public-resume-page"
+                        name="trang"
+                        type="number"
+                        inputmode="numeric"
+                        min="1"
+                        max="@Model.PageCount"
+                        step="1"
+                        value="@Model.Page"
+                        required
+                        aria-label="Số trang hồ sơ muốn xem"
+                    />
                     <span>/ @Model.PageCount</span>
                     <button type="submit">Đi</button>
                 </form>
                 @if (Model.Page < Model.PageCount)
                 {
-                    <a class="public-resume-page-arrow" asp-action="Index" asp-route-nhomNganh="@Model.SelectedGroup?.Id"
-                       asp-route-trang="@(Model.Page + 1)" asp-fragment="public-resumes" aria-label="Trang sau" title="Trang sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+                    <a
+                        class="public-resume-page-arrow"
+                        asp-action="Index"
+                        asp-route-nhomNganh="@Model.SelectedGroup?.Id"
+                        asp-route-trang="@(Model.Page + 1)"
+                        asp-fragment="public-resumes"
+                        aria-label="Trang sau"
+                        title="Trang sau"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
                 }
                 else
                 {
-                    <span class="public-resume-page-arrow is-disabled" aria-disabled="true" aria-label="Trang sau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>
+                    <span class="public-resume-page-arrow is-disabled" aria-disabled="true" aria-label="Trang sau">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="m9 5 7 7-7 7"/>
+                        </svg>
+                    </span>
                 }
             </nav>
         }
@@ -323,7 +465,10 @@
             <li class="process-step process-step--account">
                 <span class="process-number" aria-hidden="true">01</span>
                 <span class="process-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m3-15v6m-3-3h6"/></svg>
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m3-15v6m-3-3h6"/>
+                    </svg>
                 </span>
                 <h3>Tạo tài khoản</h3>
                 <p>Đăng ký để lưu và quản lý hồ sơ của bạn.</p>
@@ -331,7 +476,9 @@
             <li class="process-step process-step--profile">
                 <span class="process-number" aria-hidden="true">02</span>
                 <span class="process-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6m-12 5h4m-4 4h3m3-1 2 2 4-5"/></svg>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6m-12 5h4m-4 4h3m3-1 2 2 4-5"/>
+                    </svg>
                 </span>
                 <h3>Hoàn thiện hồ sơ</h3>
                 <p>Bổ sung kinh nghiệm, kỹ năng, bằng cấp và chứng chỉ.</p>
@@ -339,7 +486,9 @@
             <li class="process-step process-step--share">
                 <span class="process-number" aria-hidden="true">03</span>
                 <span class="process-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="m10 13 4-4m-6 6-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 3 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/></svg>
+                    <svg viewBox="0 0 24 24">
+                        <path d="m10 13 4-4m-6 6-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 3 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"/>
+                    </svg>
                 </span>
                 <h3>Công khai và chia sẻ</h3>
                 <p>Chọn thông tin muốn công khai, sao chép liên kết gửi nhà tuyển dụng.</p>

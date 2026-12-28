@@ -16,9 +16,21 @@
 </div>
 
 <section class="admin-panel admin-form-panel admin-industry-panel">
-    <div class="admin-catalog-form-heading"><span aria-hidden="true">01</span><div><h2>Thông tin ngành nghề</h2><p>Điền các mục bắt buộc trước khi lưu.</p></div></div>
-    <form class="admin-nhomnganh-form" asp-area="Admin" asp-controller="NganhNghe" asp-action="Edit"
-          method="post" enctype="multipart/form-data">
+    <div class="admin-catalog-form-heading">
+        <span aria-hidden="true">01</span>
+        <div>
+            <h2>Thông tin ngành nghề</h2>
+            <p>Điền các mục bắt buộc trước khi lưu.</p>
+        </div>
+    </div>
+    <form
+        class="admin-nhomnganh-form"
+        asp-area="Admin"
+        asp-controller="NganhNghe"
+        asp-action="Edit"
+        method="post"
+        enctype="multipart/form-data"
+    >
         <input asp-for="MaNganh" type="hidden" />
         <partial name="_IndustryForm" model="Model" />
 

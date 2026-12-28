@@ -16,11 +16,26 @@
         <div class="detail-actions">
             @if (isAdminView)
             {
-                <a class="outline-button" asp-area="Admin" asp-controller="Dashboard" asp-action="Index"
-                   asp-route-tenDangNhap="@ViewData["TenDangNhapTimKiem"]" asp-route-trangHoSo="@ViewData["TrangHoSo"]" asp-route-maNguoiDung="@ViewData["MaNguoiDung"]" asp-fragment="dashboard-resumes">← Danh sách hồ sơ</a>
-                <span class="admin-resume-owner">Tài khoản sở hữu: <strong>@ViewData["ResumeOwnerUsername"]</strong></span>
-                <form asp-area="Admin" asp-controller="Dashboard" asp-action="DeleteResume" method="post"
-                      data-confirm-message="Bạn có chắc muốn xóa hồ sơ này? Nội dung liên quan cũng sẽ bị xóa và không thể khôi phục.">
+                <a
+                    class="outline-button"
+                    asp-area="Admin"
+                    asp-controller="Dashboard"
+                    asp-action="Index"
+                    asp-route-tenDangNhap="@ViewData["TenDangNhapTimKiem"]"
+                    asp-route-trangHoSo="@ViewData["TrangHoSo"]"
+                    asp-route-maNguoiDung="@ViewData["MaNguoiDung"]"
+                    asp-fragment="dashboard-resumes"
+                >← Danh sách hồ sơ</a>
+                <span class="admin-resume-owner">Tài khoản sở hữu:
+                    <strong>@ViewData["ResumeOwnerUsername"]</strong>
+                </span>
+                <form
+                    asp-area="Admin"
+                    asp-controller="Dashboard"
+                    asp-action="DeleteResume"
+                    method="post"
+                    data-confirm-message="Bạn có chắc muốn xóa hồ sơ này? Nội dung liên quan cũng sẽ bị xóa và không thể khôi phục."
+                >
                     <input type="hidden" name="id" value="@Model.MaHoSo" />
                     <input type="hidden" name="tenDangNhap" value="@ViewData["TenDangNhapTimKiem"]" />
                     <input type="hidden" name="trangHoSo" value="@ViewData["TrangHoSo"]" />
@@ -59,16 +74,30 @@
                         {
                             @if (!string.IsNullOrWhiteSpace(Model.Email))
                             {
-                                <a href="mailto:@Model.Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 6 9 7 9-7" /></svg> @Model.Email</a>
+                                <a href="mailto:@Model.Email">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                                        <path d="m3 6 9 7 9-7" />
+                                    </svg> @Model.Email
+                                </a>
                             }
                             @if (!string.IsNullOrWhiteSpace(Model.Sdt))
                             {
-                                <a href="tel:@Model.Sdt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 3 3 5-3 3a18 18 0 0 0 6 6l3-3 5 3-1 4C10 23 1 14 3 4Z" /></svg> @Model.Sdt</a>
+                                <a href="tel:@Model.Sdt">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                        <path d="m7 3 3 5-3 3a18 18 0 0 0 6 6l3-3 5 3-1 4C10 23 1 14 3 4Z" />
+                                    </svg> @Model.Sdt
+                                </a>
                             }
                         }
                         @if (!string.IsNullOrWhiteSpace(Model.DiaDiemMongMuon) || showFullContent)
                         {
-                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.5" /></svg> @(string.IsNullOrWhiteSpace(Model.DiaDiemMongMuon) ? "Chưa cập nhật địa điểm" : Model.DiaDiemMongMuon)</span>
+                            <span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                    <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+                                    <circle cx="12" cy="10" r="2.5" />
+                                </svg> @(string.IsNullOrWhiteSpace(Model.DiaDiemMongMuon) ? "Chưa cập nhật địa điểm" : Model.DiaDiemMongMuon)
+                            </span>
                         }
                     </div>
                 </div>
@@ -77,18 +106,56 @@
             @if (showFullContent || !string.IsNullOrWhiteSpace(Model.HinhThucLamViec))
             {
                 <div class="detail-meta @(!showFullContent ? "detail-meta-public" : "")">
-                    <div><span class="cv-meta-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span><span>Hình thức làm việc</span><strong>@(string.IsNullOrWhiteSpace(Model.HinhThucLamViec) ? "Chưa cập nhật" : Model.HinhThucLamViec)</strong></div>
+                    <div>
+                        <span class="cv-meta-symbol" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M12 7v5l3 2" />
+                            </svg>
+                        </span>
+                        <span>Hình thức làm việc</span>
+                        <strong>@(string.IsNullOrWhiteSpace(Model.HinhThucLamViec) ? "Chưa cập nhật" : Model.HinhThucLamViec)</strong>
+                    </div>
                     @if (showFullContent)
                     {
                         @if (Model.MucLuongMongMuon is decimal salary)
                         {
-                            <div><span class="cv-meta-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="15" rx="2" /><path d="M16 11h5v5h-5a2.5 2.5 0 0 1 0-5ZM3 9h18" /></svg></span><span>Mức lương mong muốn</span><strong>@salary.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) <small>VNĐ</small></strong></div>
+                            <div>
+                                <span class="cv-meta-symbol" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                        <rect x="3" y="5" width="18" height="15" rx="2" />
+                                        <path d="M16 11h5v5h-5a2.5 2.5 0 0 1 0-5ZM3 9h18" />
+                                    </svg>
+                                </span>
+                                <span>Mức lương mong muốn</span>
+                                <strong>@salary.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))
+                                    <small>VNĐ</small>
+                                </strong>
+                            </div>
                         }
                         else
                         {
-                            <div><span class="cv-meta-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="15" rx="2" /><path d="M16 11h5v5h-5a2.5 2.5 0 0 1 0-5ZM3 9h18" /></svg></span><span>Mức lương mong muốn</span><strong>Chưa cập nhật</strong></div>
+                            <div>
+                                <span class="cv-meta-symbol" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                        <rect x="3" y="5" width="18" height="15" rx="2" />
+                                        <path d="M16 11h5v5h-5a2.5 2.5 0 0 1 0-5ZM3 9h18" />
+                                    </svg>
+                                </span>
+                                <span>Mức lương mong muốn</span>
+                                <strong>Chưa cập nhật</strong>
+                            </div>
                         }
-                        <div><span class="cv-meta-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v5M17 3v5M3 11h18m-14 5h3m4 0h3" /></svg></span><span>@(Model.NgayCapNhat.HasValue ? "Cập nhật gần nhất" : "Ngày tạo hồ sơ")</span><strong>@((Model.NgayCapNhat ?? Model.NgayTao).ToString("dd/MM/yyyy"))</strong></div>
+                        <div>
+                            <span class="cv-meta-symbol" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                    <rect x="3" y="5" width="18" height="16" rx="2" />
+                                    <path d="M7 3v5M17 3v5M3 11h18m-14 5h3m4 0h3" />
+                                </svg>
+                            </span>
+                            <span>@(Model.NgayCapNhat.HasValue ? "Cập nhật gần nhất" : "Ngày tạo hồ sơ")</span>
+                            <strong>@((Model.NgayCapNhat ?? Model.NgayTao).ToString("dd/MM/yyyy"))</strong>
+                        </div>
                     }
                 </div>
             }
@@ -101,29 +168,69 @@
                         {
                             <section class="detail-section cv-intro">
                                 <div class="section-title-row">
-                                    <h3><span class="cv-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.5" /><path d="M5 21v-3a7 7 0 0 1 14 0v3M3 3h3M18 3h3" /></svg></span>Giới thiệu bản thân</h3>
-                                    @if (canManage) { <a asp-action="Edit" asp-route-id="@Model.MaHoSo">Chỉnh sửa</a> }
+                                    <h3>
+                                        <span class="cv-section-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                                <circle cx="12" cy="8" r="3.5" />
+                                                <path d="M5 21v-3a7 7 0 0 1 14 0v3M3 3h3M18 3h3" />
+                                            </svg>
+                                        </span>Giới thiệu bản thân
+                                    </h3>
+                                    @if (canManage)
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@Model.MaHoSo">Chỉnh sửa</a>
+                                    }
                                 </div>
-                                @if (!string.IsNullOrWhiteSpace(Model.GioiThieuBanThan)) { <p class="pre-line">@Model.GioiThieuBanThan</p> }
-                                else { <p class="muted-text">Thêm vài dòng giới thiệu thế mạnh và công việc bạn đang tìm kiếm.</p> }
+                                @if (!string.IsNullOrWhiteSpace(Model.GioiThieuBanThan))
+                                {
+                                    <p class="pre-line">@Model.GioiThieuBanThan</p>
+                                }
+                                else
+                                {
+                                    <p class="muted-text">Thêm vài dòng giới thiệu thế mạnh và công việc bạn đang tìm kiếm.</p>
+                                }
                             </section>
                         }
                         @if (Model.ShowAdditionalSections && (showFullContent || !string.IsNullOrWhiteSpace(Model.MucTieuNgheNghiep)))
                         {
                             <section class="detail-section cv-goal">
                                 <div class="section-title-row">
-                                    <h3><span class="cv-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><path d="m12 12 8-8M16 4h4v4" /></svg></span>Mục tiêu nghề nghiệp</h3>
-                                    @if (canManage) { <a asp-action="Edit" asp-route-id="@Model.MaHoSo">Chỉnh sửa</a> }
+                                    <h3>
+                                        <span class="cv-section-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                                <circle cx="12" cy="12" r="9" />
+                                                <circle cx="12" cy="12" r="5" />
+                                                <path d="m12 12 8-8M16 4h4v4" />
+                                            </svg>
+                                        </span>Mục tiêu nghề nghiệp
+                                    </h3>
+                                    @if (canManage)
+                                    {
+                                        <a asp-action="Edit" asp-route-id="@Model.MaHoSo">Chỉnh sửa</a>
+                                    }
                                 </div>
-                                @if (!string.IsNullOrWhiteSpace(Model.MucTieuNgheNghiep)) { <p class="pre-line">@Model.MucTieuNgheNghiep</p> }
-                                else { <p class="muted-text">Chia sẻ định hướng công việc và những giá trị bạn muốn đóng góp.</p> }
+                                @if (!string.IsNullOrWhiteSpace(Model.MucTieuNgheNghiep))
+                                {
+                                    <p class="pre-line">@Model.MucTieuNgheNghiep</p>
+                                }
+                                else
+                                {
+                                    <p class="muted-text">Chia sẻ định hướng công việc và những giá trị bạn muốn đóng góp.</p>
+                                }
                             </section>
                         }
                         @if (Model.ShowAdditionalSections && (showFullContent || Model.KinhNghiems.Count > 0))
                         {
                             <section class="detail-section">
                                 <div class="section-title-row">
-                                    <h3><span class="cv-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a22 22 0 0 0 18 0M10 13h4" /></svg></span>Kinh nghiệm làm việc</h3>
+                                    <h3>
+                                        <span class="cv-section-icon" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                                <rect x="3" y="7" width="18" height="14" rx="2" />
+                                                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12a22 22 0 0 0 18 0M10 13h4" />
+                                            </svg>
+                                        </span>Kinh nghiệm làm việc
+                                    </h3>
                                     @if (canManage)
                                     {
                                         <a asp-action="Experiences" asp-route-id="@Model.MaHoSo">Quản lý</a>
@@ -141,7 +248,10 @@
                                             <h4>@item.ChucDanh</h4>
                                             <strong>@item.TenCongTy</strong>
                                             <small class="experience-period">@item.TuNgay.ToString("dd/MM/yyyy") – @(item.DenNgay?.ToString("dd/MM/yyyy") ?? "Hiện tại")</small>
-                                            @if (!string.IsNullOrWhiteSpace(item.DiaDiem)) { <small>@item.DiaDiem</small> }
+                                            @if (!string.IsNullOrWhiteSpace(item.DiaDiem))
+                                            {
+                                                <small>@item.DiaDiem</small>
+                                            }
                                             @if (!string.IsNullOrWhiteSpace(item.MoTa))
                                             {
                                                 <p class="pre-line">@item.MoTa</p>
@@ -160,7 +270,13 @@
                         {
                             <section class="detail-section">
                                 <div class="section-title-row">
-                                    <h3><span class="cv-section-icon cv-icon-teal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 2.6 5.6L21 9.5l-4.5 4.4 1 6.3-5.5-3-5.5 3 1-6.3L3 9.5l6.4-.9Z" /></svg></span>Kỹ năng</h3>
+                                    <h3>
+                                        <span class="cv-section-icon cv-icon-teal" aria-hidden="true">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                                <path d="m12 3 2.6 5.6L21 9.5l-4.5 4.4 1 6.3-5.5-3-5.5 3 1-6.3L3 9.5l6.4-.9Z" />
+                                            </svg>
+                                        </span>Kỹ năng
+                                    </h3>
                                     @if (canManage)
                                     {
                                         <a asp-action="Skills" asp-route-id="@Model.MaHoSo">Quản lý</a>
@@ -177,7 +293,10 @@
                                         {
                                             <span>
                                                 <strong>@skill.TenKyNang</strong>
-                                                @if (!string.IsNullOrWhiteSpace(skill.MucDo)) { <small>@skill.MucDo</small> }
+                                                @if (!string.IsNullOrWhiteSpace(skill.MucDo))
+                                                {
+                                                    <small>@skill.MucDo</small>
+                                                }
                                                 @if (skill.SoNamSuDung is decimal years)
                                                 {
                                                     <small>@years.ToString("0.##", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")) năm sử dụng</small>
@@ -194,7 +313,13 @@
                             {
                                 <section class="detail-section">
                                     <div class="section-title-row">
-                                        <h3><span class="cv-section-icon cv-icon-violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m2 9 10-5 10 5-10 5ZM6 11v6c4 3 8 3 12 0v-6M22 9v8" /></svg></span>Bằng cấp</h3>
+                                        <h3>
+                                            <span class="cv-section-icon cv-icon-violet" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                                    <path d="m2 9 10-5 10 5-10 5ZM6 11v6c4 3 8 3 12 0v-6M22 9v8" />
+                                                </svg>
+                                            </span>Bằng cấp
+                                        </h3>
                                         @if (canManage)
                                         {
                                             <a asp-action="Degrees" asp-route-id="@Model.MaHoSo">Quản lý</a>
@@ -214,8 +339,14 @@
                                                 {
                                                     <span>@item.NoiCap</span>
                                                 }
-                                                @if (!string.IsNullOrWhiteSpace(item.ChuyenNganh)) { <span>@item.ChuyenNganh</span> }
-                                                @if (item.NamTotNghiep is int year) { <span>Tốt nghiệp: @year</span> }
+                                                @if (!string.IsNullOrWhiteSpace(item.ChuyenNganh))
+                                                {
+                                                    <span>@item.ChuyenNganh</span>
+                                                }
+                                                @if (item.NamTotNghiep is int year)
+                                                {
+                                                    <span>Tốt nghiệp: @year</span>
+                                                }
                                             </div>
                                         }
                                     }
@@ -226,7 +357,14 @@
                             {
                                 <section class="detail-section">
                                     <div class="section-title-row">
-                                        <h3><span class="cv-section-icon cv-icon-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="9" r="6" /><path d="m8 14-2 8 6-3 6 3-2-8m-7-5 2 2 4-4" /></svg></span>Chứng chỉ</h3>
+                                        <h3>
+                                            <span class="cv-section-icon cv-icon-amber" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                                    <circle cx="12" cy="9" r="6" />
+                                                    <path d="m8 14-2 8 6-3 6 3-2-8m-7-5 2 2 4-4" />
+                                                </svg>
+                                            </span>Chứng chỉ
+                                        </h3>
                                         @if (canManage)
                                         {
                                             <a asp-action="Certificates" asp-route-id="@Model.MaHoSo">Quản lý</a>
@@ -242,7 +380,10 @@
                                         {
                                             <div class="compact-item">
                                                 <strong>@item.Ten</strong>
-                                                @if (!string.IsNullOrWhiteSpace(item.NoiCap)) { <span>@item.NoiCap</span> }
+                                                @if (!string.IsNullOrWhiteSpace(item.NoiCap))
+                                                {
+                                                    <span>@item.NoiCap</span>
+                                                }
                                                 @if (item.NgayCap is DateOnly issued)
                                                 {
                                                     <span>Ngày cấp: @issued.ToString("dd/MM/yyyy")</span>
@@ -261,7 +402,16 @@
                             {
                                 <section class="detail-section">
                                     <div class="section-title-row">
-                                        <h3><span class="cv-section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="3" width="8" height="5" rx="1" /><rect x="2" y="16" width="8" height="5" rx="1" /><rect x="14" y="16" width="8" height="5" rx="1" /><path d="M12 8v4M6 16v-4h12v4" /></svg></span>Ngành nghề mong muốn</h3>
+                                        <h3>
+                                            <span class="cv-section-icon" aria-hidden="true">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                                    <rect x="8" y="3" width="8" height="5" rx="1" />
+                                                    <rect x="2" y="16" width="8" height="5" rx="1" />
+                                                    <rect x="14" y="16" width="8" height="5" rx="1" />
+                                                    <path d="M12 8v4M6 16v-4h12v4" />
+                                                </svg>
+                                            </span>Ngành nghề mong muốn
+                                        </h3>
                                         @if (canManage)
                                         {
                                             <a asp-action="Industries" asp-route-id="@Model.MaHoSo">Quản lý</a>

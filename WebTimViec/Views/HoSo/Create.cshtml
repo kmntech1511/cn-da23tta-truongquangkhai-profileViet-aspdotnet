@@ -21,13 +21,23 @@
                 <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
 
                 <div class="form-section-title">
-                    <h2><span class="editor-step" aria-hidden="true">01</span> Thông tin cơ bản</h2>
+                    <h2>
+                        <span class="editor-step" aria-hidden="true">01</span> Thông tin cơ bản
+                    </h2>
                     <p>Đặt tên hồ sơ và chọn công việc phù hợp với bạn.</p>
                 </div>
 
                 <div class="compact-resume-field">
-                    <label asp-for="TieuDe">Tiêu đề hồ sơ <span class="compact-resume-required">(bắt buộc)</span></label>
-                    <input asp-for="TieuDe" maxlength="200" placeholder="Ví dụ: Nhân viên hỗ trợ kỹ thuật" required aria-describedby="resume-title-error" />
+                    <label asp-for="TieuDe">Tiêu đề hồ sơ
+                        <span class="compact-resume-required">(bắt buộc)</span>
+                    </label>
+                    <input
+                        asp-for="TieuDe"
+                        maxlength="200"
+                        placeholder="Ví dụ: Nhân viên hỗ trợ kỹ thuật"
+                        required
+                        aria-describedby="resume-title-error"
+                    />
                     <span asp-validation-for="TieuDe" id="resume-title-error" class="field-error"></span>
                 </div>
 
@@ -45,7 +55,11 @@
                     </div>
                     <div class="compact-resume-field">
                         <label asp-for="DiaDiemMongMuon"></label>
-                        <select asp-for="DiaDiemMongMuon" data-province-select aria-describedby="resume-location-hint resume-location-error">
+                        <select
+                            asp-for="DiaDiemMongMuon"
+                            data-province-select
+                            aria-describedby="resume-location-hint resume-location-error"
+                        >
                             <option value="">Chưa xác định</option>
                             @foreach (var province in WebTimViec.Models.HoSo.CreateHoSoViewModel.TinhThanh)
                             {
@@ -58,7 +72,16 @@
                     <div class="compact-resume-field">
                         <label asp-for="MucLuongMongMuon">Mức lương mong muốn (VND)</label>
                         <div class="editor-money-field">
-                            <input asp-for="MucLuongMongMuon" asp-format="{0:0}" type="text" inputmode="numeric" maxlength="23" data-salary-input placeholder="Ví dụ: 10.000.000" aria-describedby="resume-salary-hint resume-salary-error" />
+                            <input
+                                asp-for="MucLuongMongMuon"
+                                asp-format="{0:0}"
+                                type="text"
+                                inputmode="numeric"
+                                maxlength="23"
+                                data-salary-input
+                                placeholder="Ví dụ: 10.000.000"
+                                aria-describedby="resume-salary-hint resume-salary-error"
+                            />
                             <span aria-hidden="true">VND</span>
                         </div>
                         <p id="resume-salary-hint" class="form-hint">Tự phân cách hàng nghìn. Để trống nếu muốn thỏa thuận.</p>
@@ -67,7 +90,9 @@
                 </div>
 
                 <div class="form-section-title compact-resume-summary">
-                    <h2><span class="editor-step" aria-hidden="true">02</span> Giới thiệu và định hướng</h2>
+                    <h2>
+                        <span class="editor-step" aria-hidden="true">02</span> Giới thiệu và định hướng
+                    </h2>
                     <p>Giúp nhà tuyển dụng hiểu thế mạnh và mục tiêu của bạn.</p>
                 </div>
                 <div class="compact-resume-grid">
@@ -78,7 +103,12 @@
                     </div>
                     <div class="compact-resume-field">
                         <label asp-for="MucTieuNgheNghiep"></label>
-                        <textarea asp-for="MucTieuNgheNghiep" rows="4" maxlength="500" placeholder="Bạn muốn làm công việc gì và phát triển theo hướng nào?"></textarea>
+                        <textarea
+                            asp-for="MucTieuNgheNghiep"
+                            rows="4"
+                            maxlength="500"
+                            placeholder="Bạn muốn làm công việc gì và phát triển theo hướng nào?"
+                        ></textarea>
                         <span asp-validation-for="MucTieuNgheNghiep" class="field-error"></span>
                     </div>
                 </div>

@@ -16,7 +16,13 @@
 </div>
 
 <section class="admin-panel admin-form-panel admin-catalog-create-panel">
-    <div class="admin-catalog-form-heading"><span aria-hidden="true">01</span><div><h2>Thông tin chứng chỉ</h2><p>Điền các mục bắt buộc trước khi lưu.</p></div></div>
+    <div class="admin-catalog-form-heading">
+        <span aria-hidden="true">01</span>
+        <div>
+            <h2>Thông tin chứng chỉ</h2>
+            <p>Điền các mục bắt buộc trước khi lưu.</p>
+        </div>
+    </div>
     <form class="admin-nhomnganh-form" asp-area="Admin" asp-controller="ChungChi" asp-action="Create" method="post">
         <div asp-validation-summary="ModelOnly" class="form-validation"></div>
 
@@ -35,8 +41,12 @@
 
             <div class="form-group admin-form-field-wide">
                 <label asp-for="MoTa"></label>
-                <textarea asp-for="MoTa" rows="3" maxlength="500"
-                          placeholder="Ví dụ: Chứng chỉ đánh giá năng lực tiếng Anh."></textarea>
+                <textarea
+                    asp-for="MoTa"
+                    rows="3"
+                    maxlength="500"
+                    placeholder="Ví dụ: Chứng chỉ đánh giá năng lực tiếng Anh."
+                ></textarea>
                 <span asp-validation-for="MoTa" class="field-validation-error"></span>
             </div>
 
