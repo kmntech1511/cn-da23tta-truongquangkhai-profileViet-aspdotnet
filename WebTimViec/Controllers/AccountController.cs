@@ -5,6 +5,7 @@ using System.Globalization;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.RateLimiting;
 using WebTimViec.Data;
 using WebTimViec.Models.Account;
 using WebTimViec.Models.Entities;
@@ -12,7 +13,11 @@ using WebTimViec.Services;
 
 namespace WebTimViec.Controllers;
 
-public class AccountController(AppDbContext context, IWebHostEnvironment environment) : Controller
+public class AccountController(
+    AppDbContext context,
+    IWebHostEnvironment environment,
+    PasswordResetService passwordReset,
+    IPasswordResetEmailQueue resetEmails) : Controller
 {
     [Authorize]
     [HttpGet]
@@ -181,6 +186,7 @@ public class AccountController(AppDbContext context, IWebHostEnvironment environ
             new(ClaimTypes.NameIdentifier, user.MaNguoiDung.ToString()),
             new(ClaimTypes.Name, user.HoTen),
             new(ClaimTypes.Email, user.Email),
+            new(PasswordService.SecurityStampClaim, PasswordService.GetSecurityStamp(user.MatKhau)),
             new(ClaimTypes.Role, user.MaVaiTroNavigation.TenVaiTro)
         };
 
@@ -207,6 +213,97 @@ public class AccountController(AppDbContext context, IWebHostEnvironment environ
         }
 
         return RedirectToAction("Index", "Home");
+    }
+
+    [HttpGet]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public IActionResult ForgotPassword(bool sent = false)
+    {
+        ViewData["ResetRequested"] = sent;
+        return View(new ForgotPasswordViewModel());
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [EnableRateLimiting("ForgotPassword")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public IActionResult ForgotPassword(ForgotPasswordViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        if (!resetEmails.IsConfigured)
+        {
+            ModelState.AddModelError(string.Empty,
+                "Chức năng gửi email chưa được cấu hình. Vui lòng liên hệ quản trị viên.");
+            return View(model);
+        }
+
+        // Lookup and delivery run in the background for the same response to all accounts.
+        if (!resetEmails.TryQueue(model.Email.Trim()))
+        {
+            ModelState.AddModelError(string.Empty,
+                "Hệ thống đang bận. Vui lòng thử lại sau ít phút.");
+            return View(model);
+        }
+
+        return RedirectToAction(nameof(ForgotPassword), new { sent = true });
+    }
+
+    [HttpGet]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> ResetPassword(string? code)
+    {
+        Response.Headers["Referrer-Policy"] = "no-referrer";
+        var model = new ResetPasswordViewModel { Code = code ?? string.Empty };
+        if (passwordReset.TryReadToken(code, out var ticket))
+        {
+            var user = await context.NguoiDungs.AsNoTracking()
+                .SingleOrDefaultAsync(user => user.MaNguoiDung == ticket.UserId);
+            model.LinkValid = passwordReset.IsValidFor(ticket, user);
+        }
+
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [EnableRateLimiting("ResetPassword")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+    public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model)
+    {
+        Response.Headers["Referrer-Policy"] = "no-referrer";
+        if (!passwordReset.TryReadToken(model.Code, out var ticket))
+        {
+            return View(model);
+        }
+
+        var user = await context.NguoiDungs.AsNoTracking()
+            .SingleOrDefaultAsync(user => user.MaNguoiDung == ticket.UserId);
+        model.LinkValid = passwordReset.IsValidFor(ticket, user);
+        if (!model.LinkValid || !ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        string previousPassword = user!.MatKhau;
+        string newPassword = PasswordService.Hash(model.MatKhau);
+        // Only one concurrent request can consume a token for this password version.
+        int changed = await context.NguoiDungs
+            .Where(account => account.MaNguoiDung == ticket.UserId && account.TrangThai
+                && account.Email == user.Email && account.MatKhau == previousPassword)
+            .ExecuteUpdateAsync(update => update.SetProperty(account => account.MatKhau, newPassword));
+        if (changed != 1)
+        {
+            model.LinkValid = false;
+            return View(model);
+        }
+
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+        TempData["SuccessMessage"] = "Đã đặt lại mật khẩu. Bạn có thể đăng nhập bằng mật khẩu mới.";
+        return RedirectToAction(nameof(Login));
     }
 
     [HttpPost]

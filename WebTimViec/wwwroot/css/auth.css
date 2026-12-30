@@ -386,3 +386,101 @@
         display: none;
     }
 }
+
+.recovery-page .auth-panel {
+    min-height: 500px;
+}
+
+.recovery-page .auth-form-wrap {
+    align-content: center;
+}
+
+.recovery-steps {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    color: #e2e8f0;
+}
+
+.recovery-steps li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.recovery-steps span {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border: 1px solid #93c5fd80;
+    border-radius: 50%;
+    color: #bfdbfe;
+    font-weight: 700;
+}
+
+.recovery-notice {
+    margin: 24px 0 18px;
+    padding: 20px;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    background: #eff6ff;
+    color: #234a7b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.recovery-notice svg {
+    width: 36px;
+    height: 36px;
+    color: #2563eb;
+}
+
+.recovery-notice p {
+    margin: 12px 0 0;
+}
+
+.recovery-notice p:first-child {
+    margin-top: 0;
+}
+
+.recovery-invalid {
+    border-color: #fde68a;
+    background: #fffbeb;
+    color: #854d0e;
+}
+
+.recovery-hint {
+    margin: 0 0 16px;
+    color: #69758a;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.recovery-page form .recovery-hint {
+    margin: 0;
+}
+
+.recovery-page .recovery-back {
+    margin-top: 24px;
+}
+
+.recovery-toggle {
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .recovery-page .auth-intro {
+        gap: 20px;
+    }
+
+    .recovery-steps {
+        display: none;
+    }
+}

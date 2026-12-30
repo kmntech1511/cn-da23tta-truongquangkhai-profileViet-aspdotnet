@@ -1,9 +1,25 @@
 using System.Security.Cryptography;
+using System.Text;
 
 namespace WebTimViec.Services;
 
 public static class PasswordService
 {
+    public const string SecurityStampClaim = "PasswordVersion";
+
+    public static string GetSecurityStamp(string storedPassword)
+    {
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(storedPassword)));
+    }
+
+    public static bool MatchesSecurityStamp(string? stamp, string storedPassword)
+    {
+        return stamp is { Length: 64 }
+            && CryptographicOperations.FixedTimeEquals(
+                Encoding.ASCII.GetBytes(stamp),
+                Encoding.ASCII.GetBytes(GetSecurityStamp(storedPassword)));
+    }
+
     public static string Hash(string password)
     {
         byte[] salt = RandomNumberGenerator.GetBytes(16);
